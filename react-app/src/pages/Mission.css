@@ -1,0 +1,148 @@
+.mission-container {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.mission-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+}
+
+.mission-title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.title-leaf {
+  opacity: 0.8;
+}
+
+.mission-intro {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* Pillars */
+.mission-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-bottom: 5rem;
+  text-align: center;
+}
+
+.pillar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pillar-icon-wrapper {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.pillar-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+}
+
+.pillar-item h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.pillar-item p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Community Section */
+.community-card {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.community-content {
+  flex: 1;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.community-text {
+  margin: 1.5rem 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.community-quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  margin-top: 1rem;
+}
+
+.quote-icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.community-quote p {
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.community-image {
+  flex: 1;
+}
+
+.community-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile Responsiveness for Mission */
+@media (max-width: 900px) {
+  .mission-pillars {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .community-card {
+    flex-direction: column;
+  }
+
+  .community-content {
+    padding: 2rem 1rem;
+    order: 2; /* Move text below image */
+  }
+
+  .community-image {
+    height: 300px;
+    order: 1; /* Move image above text */
+  }
+}

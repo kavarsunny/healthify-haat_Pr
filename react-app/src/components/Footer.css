@@ -1,0 +1,234 @@
+.premium-footer {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #113615 100%);
+  color: #ffffff;
+  padding-top: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background glow effect */
+.premium-footer::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -10%;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(198, 95, 41, 0.15) 0%, rgba(0,0,0,0) 70%);
+  z-index: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr;
+  gap: 4rem;
+  padding-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Brand Section */
+.footer-brand-name {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.footer-tagline {
+  font-size: 1.1rem;
+  color: #d1e5d4;
+  margin-bottom: 2rem;
+}
+
+.contact-link, .social-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  group: hover;
+}
+
+.contact-link:hover, .social-link:hover {
+  color: var(--color-accent);
+  transform: translateX(5px);
+}
+
+.contact-icon-wrapper, .social-icon-wrapper {
+  background: rgba(255, 255, 255, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-link:hover .contact-icon-wrapper,
+.social-link:hover .social-icon-wrapper {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.contact-text, .social-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Socials Section */
+.footer-heading {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #ffffff;
+  position: relative;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* QR Card Section */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.qr-card-content {
+  flex: 1;
+}
+
+.qr-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: var(--color-accent);
+}
+
+.qr-subtitle {
+  font-size: 0.95rem;
+  color: #b0c9b4;
+}
+
+.qr-image-wrapper {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.qr-code-img {
+  width: 90px;
+  height: 90px;
+  display: block;
+}
+
+/* Simulated laser scan line animation */
+.qr-scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(198, 95, 41, 0.8);
+  box-shadow: 0 0 10px rgba(198, 95, 41, 0.8);
+  animation: scan 2.5s infinite linear;
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Copyright Bar */
+.footer-copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem 0;
+  background: rgba(0, 0, 0, 0.15);
+  font-size: 0.95rem;
+  color: #9cb5a0;
+}
+
+.copyright-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.copyright-links a {
+  transition: color 0.2s ease;
+}
+
+.copyright-links a:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 968px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .premium-footer {
+    padding-top: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .copyright-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .copyright-links {
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .glass-panel {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+  
+  .footer-heading {
+    margin-bottom: 1rem;
+  }
+}
