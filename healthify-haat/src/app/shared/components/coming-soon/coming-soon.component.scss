@@ -1,0 +1,23 @@
+.coming-soon {
+  padding: 140px 0 120px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--color-green-50) 0%, var(--color-cream) 100%);
+}
+
+.coming-soon__inner {
+  max-width: 560px;
+}
+
+.leaf-icon {
+  font-size: 2.5rem;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 2.2rem;
+}
+
+.coming-soon__desc {
+  margin-bottom: 28px;
+}

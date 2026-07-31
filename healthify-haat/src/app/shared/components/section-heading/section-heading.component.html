@@ -1,0 +1,14 @@
+<div class="section-heading" [class.section-heading--center]="align === 'center'">
+  @if (eyebrow) {
+    <p class="eyebrow">{{ eyebrow }}</p>
+  }
+  <h2>
+    {{ title }}
+    @if (highlight) {
+      <span class="section-heading__highlight">{{ highlight }}</span>
+    }
+  </h2>
+  @if (subtitle) {
+    <p class="section-heading__subtitle">{{ subtitle }}</p>
+  }
+</div>

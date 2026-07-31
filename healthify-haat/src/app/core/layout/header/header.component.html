@@ -1,0 +1,53 @@
+<header class="site-header" [class.site-header--scrolled]="isScrolled">
+  <div class="container site-header__inner">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40">
+          <path d="M24 4c7 5 10 12 8 20-6-1-12-4-15-10-2-4-2-7 7-10z" fill="#2f7a2f"/>
+          <path d="M8 30c9-3 20-3 27 3 4 3 6 7 7 11-10 2-21 0-28-6-4-3-6-5-6-8z" fill="#c85a2e"/>
+          <circle cx="30" cy="18" r="6" fill="#e8a83c" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__title">
+          <span class="brand__healthify">Healthify</span>
+          <span class="brand__haat">Haat</span>
+        </span>
+        <span class="brand__tagline">सर्वे सन्तु निरामयाः।</span>
+      </span>
+    </a>
+
+    <nav class="nav" [class.nav--open]="isMenuOpen" aria-label="Primary">
+      <ul class="nav__list">
+        @for (link of navLinks; track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              (click)="closeMenu()"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a routerLink="/contact" class="btn btn--primary nav__cta" (click)="closeMenu()">
+        <span aria-hidden="true">👤</span> Get In Touch
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      [class.menu-toggle--open]="isMenuOpen"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

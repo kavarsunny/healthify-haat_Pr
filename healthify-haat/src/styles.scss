@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Healthify Haat — Global styles & design tokens
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Baloo+2:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Brand palette */
+  --color-green-900: #1f4d1f;
+  --color-green-700: #2d6a2d;
+  --color-green: #2f7a2f;
+  --color-green-600: #3a8f3a;
+  --color-green-100: #e7f2e3;
+  --color-green-50: #f2f7ee;
+
+  --color-terracotta-700: #8a3a1f;
+  --color-terracotta: #b5451f;
+  --color-terracotta-600: #c85a2e;
+  --color-terracotta-100: #fbe6dc;
+
+  --color-gold: #e8a83c;
+  --color-gold-light: #f4d58d;
+
+  --color-cream: #faf7f0;
+  --color-cream-dark: #f2ede1;
+  --color-ink: #23291f;
+  --color-ink-soft: #4b5346;
+  --color-line: #e3ddcc;
+  --color-white: #ffffff;
+
+  /* Type */
+  --font-display: 'Baloo 2', 'Poppins', sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+
+  /* Layout */
+  --max-width: 1180px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 12px 30px -12px rgba(31, 41, 25, 0.18);
+  --shadow-card: 0 8px 24px -10px rgba(31, 41, 25, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-green-900);
+  margin: 0 0 0.5em;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 1em;
+  color: var(--color-ink-soft);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+
+  &--tight {
+    padding: 56px 0;
+  }
+
+  &--alt {
+    background: var(--color-green-50);
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+  margin-bottom: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  &--primary {
+    background: var(--color-green);
+    color: var(--color-white);
+    box-shadow: var(--shadow-soft);
+
+    &:hover {
+      background: var(--color-green-700);
+      transform: translateY(-2px);
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: var(--color-green-900);
+    border: 1.5px solid var(--color-green-900);
+
+    &:hover {
+      background: var(--color-green-900);
+      color: var(--color-white);
+    }
+  }
+}
+
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  background: var(--color-green-900);
+  border-radius: var(--radius-lg);
+  padding: 32px 40px;
+  color: var(--color-white);
+
+  .stat {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 260px;
+  }
+
+  .stat__icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .stat__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+
+  .stat__label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-gold-light);
+  }
+
+  .stat__sub {
+    font-size: 0.8rem;
+    color: #cfe0cb;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .section { padding: 56px 0; }
+}

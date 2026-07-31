@@ -1,0 +1,24 @@
+.section-heading {
+  max-width: 640px;
+  margin-bottom: 40px;
+
+  &--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+}
+
+h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+}
+
+.section-heading__highlight {
+  color: var(--color-terracotta);
+}
+
+.section-heading__subtitle {
+  font-size: 1.02rem;
+  color: var(--color-ink-soft);
+  margin-top: 8px;
+}

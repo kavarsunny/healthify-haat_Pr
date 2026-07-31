@@ -1,0 +1,49 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1>
+        <span class="hero__healthify">Healthify</span>
+        <span class="hero__haat">Haat</span>
+      </h1>
+      <p class="hero__tagline">New Start of Healthy Generous</p>
+      <p class="hero__desc">
+        Building a healthier tomorrow by promoting wellness, nourishing
+        communities and inspiring a better way of living.
+      </p>
+      <a routerLink="/about-us" class="btn btn--primary">
+        Know More About Us <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="hero__gallery">
+      <div class="hero__tile hero__tile--grains">
+        <app-image-placeholder icon="🫘" tone="gold" alt="Bowls of grains, pulses and beans" />
+      </div>
+      <div class="hero__tile hero__tile--people">
+        <app-image-placeholder icon="🌅" tone="terracotta" alt="Community standing together at sunrise" />
+      </div>
+      <div class="hero__tile hero__tile--yoga">
+        <app-image-placeholder icon="🧘‍♀️" tone="green" alt="Person practicing yoga outdoors" />
+      </div>
+      <div class="hero__tile hero__tile--nuts">
+        <app-image-placeholder icon="🌾" tone="neutral" alt="Bowls of oats, nuts and grains" />
+      </div>
+      <div class="hero__badge" aria-hidden="true">🌿</div>
+    </div>
+  </div>
+</section>
+
+<section class="section features">
+  <div class="container">
+    <div class="features__grid">
+      @for (feature of features; track feature.title) {
+        <app-feature-card
+          [icon]="feature.icon"
+          [title]="feature.title"
+          [description]="feature.description"
+          [tone]="feature.tone"
+        />
+      }
+    </div>
+  </div>
+</section>
