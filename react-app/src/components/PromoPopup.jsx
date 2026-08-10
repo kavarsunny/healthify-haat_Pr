@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import './PromoPopup.css';
+import rakhiImg from '../assets/rakhi.jpeg';
 
 const PromoPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,13 +29,13 @@ const PromoPopup = () => {
         </button>
         
         <div className="promo-image-container">
-          <img src="/image/rakhdi.png" alt="Organic Rakhdi" className="promo-image" />
+          <img src={rakhiImg} alt="Gaumay Eco-Friendly Rakhi" className="promo-image" />
         </div>
         
         <div className="promo-content">
-          <h2 className="h2 text-primary mb-2">Celebrate with Organic Rakhdi</h2>
+          <h2 className="h2 text-primary mb-2">Celebrate Rakshabandhan With Gaumay Eco-Friendly Rakhi</h2>
           <p className="text-muted mb-4">
-            Embrace the purity of nature this Raksha Bandhan. Our handcrafted organic Rakhdis are made with love, natural seeds, and biodegradable materials.
+            Embrace the purity of nature this Raksha Bandhan. Our handicraft Gaumay Eco-Friendly Rakhadis are made with love and biodegradable materials.
           </p>
           
           <div className="promo-actions">

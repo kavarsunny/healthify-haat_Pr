@@ -45,8 +45,8 @@ const Contact = () => {
                 <div className="c-info-icon bg-primary"><Phone size={24} color="white" /></div>
                 <div>
                   <h4 className="font-bold text-dark">Phone</h4>
-                  <p className="text-sm text-muted">+91 98765 43210</p>
-                  <p className="text-xs text-muted">(Mon - Sat, 9:00 AM - 6:00 PM)</p>
+                  <p className="text-sm text-muted" style={{ marginBottom: '0.2rem' }}>+91 90355 15102</p>
+                  <p className="text-sm text-muted">+91 90160 11150</p>
                 </div>
               </div>
 
@@ -71,7 +71,7 @@ const Contact = () => {
                 <div className="c-info-icon bg-accent"><MessageCircle size={24} color="white" /></div>
                 <div>
                   <h4 className="font-bold text-dark">WhatsApp</h4>
-                  <p className="text-sm text-muted">+91 98765 43210</p>
+                  <p className="text-sm text-muted">+91 90160 11150</p>
                   <p className="text-xs text-muted">(Chat with us on WhatsApp)</p>
                 </div>
               </div>

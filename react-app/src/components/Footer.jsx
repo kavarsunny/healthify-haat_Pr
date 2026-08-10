@@ -13,7 +13,9 @@ const Footer = () => {
           <h2 className="footer-brand-name">
             Healthify <span className="text-accent">Haat</span>
           </h2>
-          <p className="footer-tagline">Building a healthier tomorrow, naturally.</p>
+          <p className="footer-tagline" style={{ fontSize: '1.2rem', marginTop: '0.2rem', fontStyle: 'italic', color: '#d1e5d4' }}>
+            सर्वे सन्तु निरामयाः ।
+          </p>
           
           <div className="footer-contact-info mt-4">
             <a href="tel:9016011150" className="contact-link">

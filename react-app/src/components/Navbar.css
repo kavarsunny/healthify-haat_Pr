@@ -1,10 +1,22 @@
 .navbar-container {
   background-color: #ffffff;
-  padding: 1rem 0;
+  padding: 0.5rem 1rem;
   position: sticky;
-  top: 0;
+  top: 1rem;
   z-index: 100;
-  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  border-radius: 50px;
+  width: 95%;
+  max-width: 1200px;
+  margin: 1rem auto;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--color-border);
+}
+
+.navbar-hidden {
+  transform: translateY(-150%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .navbar-inner {
@@ -26,28 +38,37 @@
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 2.5rem;
+  align-items: center;
 }
 
 .nav-links a {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-text-dark);
   position: relative;
+  padding: 0.2rem 0;
+  transition: color 0.3s ease;
 }
 
 .nav-links a:hover, .nav-links a.active {
   color: var(--color-primary);
 }
 
-.nav-links a.active::after {
+.nav-links a::after {
   content: '';
   position: absolute;
   bottom: -4px;
   left: 0;
-  width: 100%;
+  width: 0%;
   height: 2px;
   background-color: var(--color-primary);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+  width: 100%;
 }
 
 .nav-btn {
@@ -69,19 +90,18 @@
 .mobile-menu {
   display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 10px);
   left: 0;
   width: 100%;
   background-color: #ffffff;
   padding: 1.5rem 2rem 2.5rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
-  transform: translateY(-100%);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  border-radius: 30px;
+  transform: translateY(-20px);
   opacity: 0;
   pointer-events: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-top: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
   z-index: 99;
 }
 
