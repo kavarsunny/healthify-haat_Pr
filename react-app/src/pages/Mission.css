@@ -127,9 +127,24 @@
 
 /* Mobile Responsiveness for Mission */
 @media (max-width: 900px) {
+  .mission-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .mission-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .mission-intro {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
   .mission-pillars {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+    margin-bottom: 2.5rem;
   }
 
   .community-card {
@@ -137,12 +152,24 @@
   }
 
   .community-content {
-    padding: 2rem 1rem;
+    padding: 1.5rem 1.15rem;
     order: 2; /* Move text below image */
   }
 
+  .community-quote {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
   .community-image {
-    height: 300px;
+    height: 220px;
     order: 1; /* Move image above text */
+  }
+}
+
+@media (max-width: 520px) {
+  .mission-pillars {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 }

@@ -1,0 +1,431 @@
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  ShoppingCart, Search, Filter, Leaf, Star, MapPin, Eye,
+  LogOut, Heart, Wheat, Sparkles, Droplets, Flame,
+  ShieldCheck, Home, Grid, User, Check, ArrowRight, Plus, Package
+} from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
+import './Shop.css';
+
+// ── Categories: Simple Clean Names & Expanding Blocks (Matching Reference Image) ──
+const CATEGORIES = [
+  { id: 'all', label: 'All Products', image: '/image/hero-v-shape.jpg' },
+  { id: 'grains', label: 'Grains & Pulses', image: '/image/sharbati-wheat.jpg' },
+  { id: 'dairy', label: 'Dairy & Ghee', image: '/image/desi-ghee.jpg' },
+  { id: 'spices', label: 'Spices', image: '/image/red-chilli.jpg' },
+  { id: 'oils', label: 'Oils', image: '/image/groundnut-oil.jpg' },
+  { id: 'herbal', label: 'Herbs & Honey', image: '/image/raw-honey.jpg' }
+];
+
+const Shop = () => {
+  const { user, authFetch, logout } = useAuth();
+  const { cart, addToCart } = useCart();
+  const { wishlist, wishlistCount, toggleWishlist, isInWishlist } = useWishlist();
+  const navigate = useNavigate();
+
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('all');
+  const [addingId, setAddingId] = useState(null);
+  const [addedId, setAddedId] = useState(null);
+  const [toast, setToast] = useState('');
+
+  const fetchProducts = async () => {
+    setLoading(true);
+    const params = new URLSearchParams();
+    if (category !== 'all') params.set('category', category);
+    if (search) params.set('search', search);
+    params.set('limit', '100');
+
+    const data = await authFetch(`/products?${params}`);
+    if (data.success) {
+      // Exclude fruits & vegetables completely per requirement
+      const filtered = (data.data || []).filter(
+        p => p.category !== 'fruits' && p.category !== 'vegetables'
+      );
+      setProducts(filtered);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchProducts();
+  }, [category]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    fetchProducts();
+  };
+
+  const handleAddToCart = async (product) => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    if (user.role === 'superuser') {
+      showToast('Admin accounts cannot place customer orders.');
+      return;
+    }
+    setAddingId(product.productId);
+    const result = await addToCart(product.productId, 1);
+    if (result.success) {
+      setAddedId(product.productId);
+      showToast(`${product.name} added to cart!`);
+      setTimeout(() => setAddedId(null), 1800);
+    } else {
+      showToast(result.message || 'Failed to add item.');
+    }
+    setAddingId(null);
+  };
+
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3000);
+  };
+
+  const cartCount = cart?.count || 0;
+
+  return (
+    <div className="shop-page">
+      {/* Toast Notification */}
+      {toast && <div className="shop-toast">{toast}</div>}
+
+      {/* ── Top Header / App Bar (As in Screenshot) ── */}
+      <header className="shop-header-exact">
+        <div className="shop-container shop-header-inner-exact">
+          {/* Logo */}
+          <Link to="/" className="shop-brand-logo" aria-label="HealthifyHaat Home">
+            <img src="/image/logo.png" alt="HealthifyHaat Logo" className="shop-brand-logo-img" />
+          </Link>
+
+          {/* Search Bar with right-aligned search icon */}
+          <form onSubmit={handleSearch} className="shop-search-exact">
+            <input
+              id="shop-search-input"
+              type="text"
+              placeholder="Search for products, farmers, or categories..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+            />
+            <button type="submit" className="shop-search-icon-btn" aria-label="Search">
+              <Search size={18} />
+            </button>
+          </form>
+
+          {/* Right Header Actions */}
+          <div className="shop-header-actions-exact">
+            {/* Wishlist Link (Flipkart style) */}
+            <Link
+              to="/wishlist"
+              id="shop-wishlist-btn"
+              className="shop-icon-btn"
+              title="My Wishlist"
+            >
+              <Heart size={22} fill={wishlistCount > 0 ? '#ef4444' : 'none'} color={wishlistCount > 0 ? '#ef4444' : '#2b3b2c'} />
+              {wishlistCount > 0 && <span className="shop-badge-red">{wishlistCount}</span>}
+            </Link>
+
+            {/* Cart with Red Badge */}
+            <Link to="/cart" id="shop-cart-btn" className="shop-icon-btn" title="Cart">
+              <ShoppingCart size={22} />
+              {cartCount > 0 && <span className="shop-badge-red">{cartCount}</span>}
+            </Link>
+
+            {/* Orders Tracker Link */}
+            <Link to="/orders" id="shop-orders-btn" className="shop-icon-btn" title="Track Orders">
+              <Package size={22} />
+            </Link>
+
+            {/* Profile / Admin / Login */}
+            {user ? (
+              <div className="shop-user-menu">
+                {user.role === 'superuser' ? (
+                  <Link to="/admin" className="shop-admin-link-pill" title="Go to Admin Panel">
+                    👑 Admin
+                  </Link>
+                ) : (
+                  <span className="shop-user-name">Hi, {user.name?.split(' ')[0]}</span>
+                )}
+                <button
+                  onClick={() => { logout(); navigate('/login'); }}
+                  className="shop-logout-icon-btn"
+                  title="Sign Out"
+                >
+                  <LogOut size={16} />
+                </button>
+              </div>
+            ) : (
+              <Link to="/login" id="shop-login-btn" className="shop-user-icon-btn" title="Sign In">
+                <User size={22} />
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* Mobile Search Bar (Only shown on small screens) */}
+        <div className="shop-mobile-search-wrap">
+          <form onSubmit={handleSearch} className="shop-mobile-search-form">
+            <input
+              type="text"
+              placeholder="Search for products, farmers..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+            />
+            <button type="submit" className="shop-search-icon-btn">
+              <Search size={18} />
+            </button>
+          </form>
+        </div>
+      </header>
+
+      {/* ── Hero Banner (Exact match with V-Shape Product Range on Table) ── */}
+      <section className="shop-hero-exact-section">
+        <div className="shop-container">
+          <div className="shop-hero-exact-banner">
+            <div className="shop-hero-exact-overlay">
+              <div className="shop-hero-exact-text">
+                <div className="shop-hero-brand-pill">
+                  <img src="/image/logo.png" alt="Healthify Haat Logo" className="shop-hero-pill-logo" />
+                </div>
+                <h1 className="hero-exact-title">
+                  Natural & Organic<br />Products
+                </h1>
+                <p className="hero-exact-subtitle">
+                  Healthy Choices for a Better Tomorrow
+                </p>
+                <button
+                  className="hero-exact-btn"
+                  onClick={() => {
+                    const el = document.getElementById('best-selling-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  Shop Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Category Accordion Block (Matching Reference Image) ── */}
+      <section className="shop-categories-accordion-section">
+        <div className="shop-container">
+          <div className="category-accordion-header">
+            <h2 className="category-accordion-title">Explore by Category</h2>
+          </div>
+
+          <div className="category-accordion-row">
+            {CATEGORIES.map(cat => {
+              const isActive = category === cat.id;
+              return (
+                <div
+                  key={cat.id}
+                  id={`cat-block-${cat.id}`}
+                  className={`cat-accordion-card ${isActive ? 'is-expanded' : 'is-collapsed'}`}
+                  onClick={(e) => {
+                    setCategory(cat.id);
+                    e.currentTarget?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setCategory(cat.id); }}
+                >
+                  {/* Vertical Spine with Text and Plus Icon */}
+                  <div className="cat-card-spine">
+                    <span className="cat-spine-title">{cat.label}</span>
+                    <div className={`cat-spine-icon-btn ${isActive ? 'active' : ''}`}>
+                      <Plus size={18} className="cat-plus-icon" />
+                    </div>
+                  </div>
+
+                  {/* Expanded Visual Photo Panel (Matching reference image) */}
+                  {isActive && (
+                    <div
+                      className="cat-card-expanded-panel"
+                      style={{ backgroundImage: `url(${cat.image})` }}
+                    >
+                      <div className="cat-card-overlay">
+                        <div className="cat-card-content">
+                          <span className="cat-card-badge">Selected</span>
+                          <h3 className="cat-card-name">{cat.label}</h3>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Best Selling Products Section ── */}
+      <section id="best-selling-section" className="shop-products-exact-section">
+        <div className="shop-container">
+          {/* Header: Title on Left, View All on Right */}
+          <div className="products-exact-header">
+            <h2 className="products-exact-title">Best Selling Products</h2>
+            <button
+              type="button"
+              className="products-exact-view-all"
+              onClick={() => { setCategory('all'); setSearch(''); }}
+            >
+              View All <span className="arrow">→</span>
+            </button>
+          </div>
+
+          {/* Products Grid */}
+          {loading ? (
+            <div className="products-exact-grid">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="exact-card-skeleton">
+                  <div className="skeleton-exact-img" />
+                  <div className="skeleton-exact-title" />
+                  <div className="skeleton-exact-price" />
+                  <div className="skeleton-exact-btn" />
+                </div>
+              ))}
+            </div>
+          ) : products.length === 0 ? (
+            <div className="shop-exact-empty">
+              <Wheat size={48} color="#0f592f" />
+              <h3>No products found</h3>
+              <p>Try switching categories or view our full harvest range.</p>
+              <button onClick={() => { setCategory('all'); setSearch(''); }} className="hero-exact-btn">
+                Show All Produce
+              </button>
+            </div>
+          ) : (
+            <div className="products-exact-grid">
+              {products.map(product => (
+                <ExactProductCard
+                  key={product.productId}
+                  product={product}
+                  onAddToCart={handleAddToCart}
+                  isAdding={addingId === product.productId}
+                  isAdded={addedId === product.productId}
+                  isWishlisted={isInWishlist(product.productId)}
+                  onToggleWishlist={() => toggleWishlist(product)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Mobile 1st Bottom Navigation Bar (Matching Phone Mockup) ── */}
+      <nav className="shop-mobile-dock">
+        <Link to="/" className="mobile-dock-btn">
+          <Home size={20} />
+          <span>Home</span>
+        </Link>
+        <Link to="/shop" className="mobile-dock-btn active">
+          <Grid size={20} />
+          <span>Shop</span>
+        </Link>
+        <Link to="/wishlist" className="mobile-dock-btn">
+          <div className="dock-cart-wrap">
+            <Heart size={20} fill={wishlistCount > 0 ? '#ef4444' : 'none'} color={wishlistCount > 0 ? '#ef4444' : 'currentColor'} />
+            {wishlistCount > 0 && <span className="dock-badge">{wishlistCount}</span>}
+          </div>
+          <span>Wishlist</span>
+        </Link>
+        <Link to="/cart" className="mobile-dock-btn">
+          <div className="dock-cart-wrap">
+            <ShoppingCart size={20} />
+            {cartCount > 0 && <span className="dock-badge">{cartCount}</span>}
+          </div>
+          <span>Cart</span>
+        </Link>
+        <Link to="/orders" className="mobile-dock-btn">
+          <Package size={20} />
+          <span>Orders</span>
+        </Link>
+        {user?.role === 'superuser' ? (
+          <Link to="/admin" className="mobile-dock-btn">
+            <ShieldCheck size={20} />
+            <span>Admin</span>
+          </Link>
+        ) : (
+          <Link to={user ? "/shop" : "/login"} className="mobile-dock-btn">
+            <User size={20} />
+            <span>{user ? 'Account' : 'Login'}</span>
+          </Link>
+        )}
+      </nav>
+    </div>
+  );
+};
+
+// ── Single Product Card Component (Matching Exact Reference Screenshot) ──
+const ExactProductCard = ({
+  product,
+  onAddToCart,
+  isAdding,
+  isAdded,
+  isWishlisted,
+  onToggleWishlist
+}) => {
+  return (
+    <div className="exact-product-card" id={`product-card-${product.productId}`}>
+      {/* Top Wishlist Heart Icon */}
+      <button
+        type="button"
+        className={`exact-card-heart ${isWishlisted ? 'liked' : ''}`}
+        onClick={(e) => { e.preventDefault(); onToggleWishlist(product.productId); }}
+        title={isWishlisted ? 'Saved in Wishlist' : 'Add to Wishlist'}
+        aria-label="Wishlist"
+      >
+        <Heart size={16} fill={isWishlisted ? '#ef4444' : 'none'} color={isWishlisted ? '#ef4444' : '#9ca3af'} />
+      </button>
+
+      {/* Product Image */}
+      <Link to={`/shop/product/${product.productId}`} className="exact-card-img-wrap">
+        {product.images?.[0] ? (
+          <img src={product.images[0]} alt={product.name} className="exact-card-img" />
+        ) : (
+          <div className="exact-card-img-placeholder">
+            <Wheat size={44} color="#859b81" />
+          </div>
+        )}
+      </Link>
+
+      {/* Product Information */}
+      <div className="exact-card-details">
+        <Link to={`/shop/product/${product.productId}`} className="exact-card-title-link">
+          <h3 className="exact-card-name">{product.name}</h3>
+        </Link>
+
+        {/* Price in Bold Green */}
+        <div className="exact-card-price">
+          ₹{product.price.selling}<span className="price-unit">/{product.price.unit || 'kg'}</span>
+        </div>
+
+        {/* Full Width Green Button */}
+        <button
+          id={`add-btn-${product.productId}`}
+          className={`exact-card-add-btn ${isAdded ? 'added' : ''}`}
+          onClick={() => onAddToCart(product)}
+          disabled={isAdding || product.stock?.quantity === 0}
+        >
+          {isAdding ? (
+            'Adding...'
+          ) : isAdded ? (
+            <><Check size={16} /> Added</>
+          ) : product.stock?.quantity === 0 ? (
+            'Out of Stock'
+          ) : (
+            'Add to Cart'
+          )}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Shop;

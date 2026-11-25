@@ -2,8 +2,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100dvh;
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
   z-index: 10000;
@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: center;
   animation: fadeIn 0.3s ease-out;
-  padding: 1rem;
+  padding: 0.75rem;
 }
 
 .connect-modal {
@@ -24,8 +24,9 @@
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 2.5rem;
-  max-height: 90vh;
+  max-height: 92dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .connect-close-btn {
@@ -103,5 +104,28 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .connect-modal {
+    padding: 1.5rem 1.15rem;
+    border-radius: 18px;
+  }
+
+  .connect-header {
+    margin-bottom: 1.25rem;
+    padding-right: 1.5rem;
+  }
+
+  .connect-form {
+    gap: 0.9rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+    padding: 0.75rem 0.85rem;
   }
 }

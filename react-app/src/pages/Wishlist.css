@@ -1,0 +1,507 @@
+/* ==========================================================================
+   HEALTHIFY HAAT — FLIPKART STYLE WISHLIST
+   ========================================================================== */
+
+.wishlist-page {
+  min-height: 100dvh;
+  background-color: #f1f3f6; /* Flipkart background tone */
+  color: #212121;
+  font-family: inherit;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+.wishlist-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ── Topbar ── */
+.wishlist-topbar {
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.wishlist-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.wishlist-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #333333;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 99px;
+  background: #f4f5f7;
+  transition: all 0.2s;
+}
+
+.wishlist-back-link:hover {
+  background: #e5e7eb;
+  color: #1d5624;
+}
+
+.wishlist-brand-logo {
+  display: flex;
+  align-items: center;
+}
+
+.wishlist-logo-img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.wishlist-cart-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #2e382b;
+  padding: 0.45rem;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.wishlist-cart-link:hover {
+  background: #f0fdf4;
+  color: #1d5624;
+}
+
+.wishlist-cart-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #dc2626;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* ── Page Header Bar (Flipkart Style) ── */
+.wishlist-main {
+  padding-top: 1.5rem;
+}
+
+.wishlist-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 1.15rem 1.5rem;
+  border-radius: 12px 12px 0 0;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.wishlist-header-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.wishlist-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1a1f16;
+  margin: 0;
+}
+
+.wishlist-count-badge {
+  font-size: 0.9rem;
+  color: #878787;
+  font-weight: 600;
+}
+
+.wishlist-clear-all-btn {
+  background: none;
+  border: none;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.wishlist-clear-all-btn:hover {
+  background: #fee2e2;
+}
+
+/* ── Items List ── */
+.wishlist-items-list {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.wishlist-item-card {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 1.5rem;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.wishlist-item-card:hover {
+  background: #fafafa;
+}
+
+.wishlist-item-card:last-child {
+  border-bottom: none;
+}
+
+/* Left: Image */
+.wishlist-item-img-link {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  background: #fbfbfb;
+  border: 1px solid #eef1ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.wishlist-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.wishlist-item-img-link:hover .wishlist-item-img {
+  transform: scale(1.06);
+}
+
+.wishlist-organic-pill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(29, 86, 36, 0.9);
+  color: white;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  backdrop-filter: blur(2px);
+}
+
+/* Middle: Info */
+.wishlist-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wishlist-item-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #212121;
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+
+.wishlist-item-title:hover {
+  color: #1d5624;
+}
+
+/* Flipkart-style Rating Pill */
+.wishlist-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wishlist-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: #388e3c; /* Flipkart signature green pill */
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.wishlist-ratings-count {
+  font-size: 0.8rem;
+  color: #878787;
+  font-weight: 500;
+}
+
+/* Price Row */
+.wishlist-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+  flex-wrap: wrap;
+}
+
+.wishlist-selling-price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #212121;
+}
+
+.wishlist-mrp-price {
+  font-size: 0.9rem;
+  color: #878787;
+  text-decoration: line-through;
+}
+
+.wishlist-discount-pill {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #388e3c; /* Flipkart green discount text */
+  letter-spacing: -0.01em;
+}
+
+.wishlist-unit-text {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Farmer */
+.wishlist-farmer-tag {
+  font-size: 0.82rem;
+  color: #556353;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wishlist-stock-text {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.stock-dot {
+  width: 7px;
+  height: 7px;
+  background: #15803d;
+  border-radius: 50%;
+}
+
+/* Right / Actions */
+.wishlist-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-end;
+}
+
+.wishlist-move-to-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ff9f00; /* Flipkart Orange Move to Cart CTA */
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(255, 159, 0, 0.25);
+  white-space: nowrap;
+}
+
+.wishlist-move-to-cart-btn:hover:not(:disabled) {
+  background: #f39100;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 159, 0, 0.35);
+}
+
+.wishlist-move-to-cart-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wishlist-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  color: #878787;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.wishlist-remove-btn:hover {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* ── Empty State ── */
+.wishlist-empty-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.wishlist-empty-icon-wrap {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #fef2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+.wishlist-empty-card h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #212121;
+  margin-bottom: 0.5rem;
+}
+
+.wishlist-empty-card p {
+  color: #878787;
+  font-size: 0.95rem;
+  max-width: 440px;
+  margin: 0 auto 1.75rem;
+  line-height: 1.5;
+}
+
+.wishlist-explore-btn {
+  display: inline-block;
+  background: #2874f0; /* Flipkart Blue Shop CTA or HH Green */
+  color: #ffffff;
+  padding: 0.75rem 2.2rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(40, 116, 240, 0.25);
+}
+
+.wishlist-explore-btn:hover {
+  background: #1260e0;
+  transform: translateY(-1px);
+}
+
+/* ── Loading Spinner ── */
+.wishlist-loading-state {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: #878787;
+}
+
+.wishlist-spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #f0f0f0;
+  border-top-color: #388e3c;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  animation: spinWishlist 0.8s linear infinite;
+}
+
+@keyframes spinWishlist {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Mobile Responsive ── */
+@media (max-width: 768px) {
+  .wishlist-item-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .wishlist-item-img-link {
+    width: 100%;
+    height: 180px;
+  }
+  .wishlist-item-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 0.85rem;
+    margin-top: 0.5rem;
+  }
+  .wishlist-move-to-cart-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .wishlist-topbar-inner {
+    height: 56px;
+  }
+
+  .wishlist-back-link span {
+    display: none;
+  }
+
+  .wishlist-logo-img {
+    height: 32px;
+  }
+
+  .wishlist-header-bar {
+    padding: 0.9rem 1rem;
+  }
+
+  .wishlist-title {
+    font-size: 1.15rem;
+  }
+
+  .wishlist-item-card {
+    padding: 1rem;
+  }
+}

@@ -133,3 +133,9 @@ Thumbs.db
 
 # WebStorm / IntelliJ
 .idea/
+
+# Vercel
+.vercel
+
+# Server env
+server/.env

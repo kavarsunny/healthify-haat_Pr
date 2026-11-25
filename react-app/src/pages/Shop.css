@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   HEALTHIFY HAAT — EXACT SHOP HOMEPAGE STYLES
+   Pixel-perfect implementation matching user screenshot
+   ========================================================================== */
+
+:root {
+  --hh-green: #0f592f;
+  --hh-green-hover: #0c4725;
+  --hh-green-light: #edf5ea;
+  --hh-text-dark: #1a201c;
+  --hh-text-muted: #5e705b;
+  --hh-border: #eef1ec;
+  --hh-card-bg: #ffffff;
+  --hh-badge-red: #e53935;
+}
+
+/* Page Wrapper */
+.shop-page {
+  min-height: 100dvh;
+  background-color: #ffffff;
+  color: var(--hh-text-dark);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); /* Space for mobile bottom dock */
+}
+
+@media (min-width: 769px) {
+  .shop-page {
+    padding-bottom: 50px;
+  }
+}
+
+.shop-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .shop-container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* ── Toast Notification ─────────────────────────────────────────── */
+.shop-toast {
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  background: var(--hh-green);
+  color: #ffffff;
+  padding: 0.8rem 1.4rem;
+  border-radius: 99px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 2000;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  animation: slideToast 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideToast {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Top Header / App Bar (As in Screenshot) ────────────────────── */
+.shop-header-exact {
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  border-bottom: 1px solid #f0f2ef;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.shop-header-inner-exact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 1.5rem;
+}
+
+/* Brand Logo */
+.shop-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.shop-brand-logo-img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.shop-brand-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--hh-green);
+  letter-spacing: -0.4px;
+}
+
+/* Center Search Bar with Icon on Right */
+.shop-search-exact {
+  display: none;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  max-width: 580px;
+}
+
+@media (min-width: 768px) {
+  .shop-search-exact {
+    display: flex;
+  }
+}
+
+.shop-search-exact input {
+  width: 100%;
+  padding: 0.65rem 2.8rem 0.65rem 1.25rem;
+  border-radius: 99px;
+  border: 1px solid #d9e2d7;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--hh-text-dark);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.shop-search-exact input::placeholder {
+  color: #8c9c8a;
+  font-size: 0.88rem;
+}
+
+.shop-search-exact input:focus {
+  border-color: var(--hh-green);
+  box-shadow: 0 0 0 3px rgba(15, 89, 47, 0.1);
+}
+
+.shop-search-icon-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #7b8b7a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile Search Bar */
+.shop-mobile-search-wrap {
+  display: block;
+  padding: 0 1rem 0.75rem 1rem;
+  background: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .shop-mobile-search-wrap {
+    display: none;
+  }
+}
+
+.shop-mobile-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.shop-mobile-search-form input {
+  width: 100%;
+  padding: 0.6rem 2.5rem 0.6rem 1rem;
+  border-radius: 99px;
+  border: 1px solid #d9e2d7;
+  background: #ffffff;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+}
+
+.shop-mobile-search-form .shop-search-icon-btn {
+  position: absolute;
+  right: 10px;
+}
+
+/* Right Header Actions */
+.shop-header-actions-exact {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.shop-icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  color: #2b3b2c;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.shop-icon-btn:hover {
+  color: var(--hh-green);
+}
+
+.shop-badge-red {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--hh-badge-red);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.shop-user-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2b3b2c;
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+}
+.shop-user-icon-btn:hover {
+  color: var(--hh-green);
+}
+
+.shop-user-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.shop-admin-link-pill {
+  background: linear-gradient(135deg, #0f592f, #08381c);
+  color: #fef08a;
+  border: 1px solid #ca8a04;
+  padding: 0.35rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.shop-user-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hh-green);
+  background: #edf5ea;
+  padding: 0.35rem 0.75rem;
+  border-radius: 99px;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .shop-user-name {
+    display: inline-block;
+  }
+}
+
+.shop-logout-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shop-logout-icon-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ── Hero Banner (Exact match with V-Shape Product Range on Table) ── */
+.shop-hero-exact-section {
+  padding: 1.25rem 0 1.5rem 0;
+}
+
+.shop-hero-exact-banner {
+  width: 100%;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background-image: url('/image/hero-v-shape.jpg');
+  background-size: cover;
+  background-position: center right;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 768px) {
+  .shop-hero-exact-banner {
+    height: 340px;
+    border-radius: 20px;
+  }
+}
+
+.shop-hero-exact-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.92) 42%,
+    rgba(255, 255, 255, 0.35) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .shop-hero-exact-overlay {
+    padding: 2.5rem 3.5rem;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.90) 46%,
+      rgba(255, 255, 255, 0.25) 75%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+}
+
+.shop-hero-exact-text {
+  max-width: 480px;
+}
+
+.shop-hero-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 0.6rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shop-hero-pill-logo {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+}
+
+.hero-exact-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--hh-green);
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.5px;
+}
+
+@media (min-width: 768px) {
+  .hero-exact-title {
+    font-size: 2.4rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-hero-exact-banner {
+    height: 230px;
+    border-radius: 14px;
+  }
+  .shop-hero-exact-overlay {
+    padding: 1rem 1.25rem;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.92) 65%,
+      rgba(255, 255, 255, 0.4) 100%
+    );
+  }
+  .hero-exact-title {
+    font-size: 1.35rem;
+    margin-bottom: 0.35rem;
+  }
+  .hero-exact-subtitle {
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+  .hero-exact-btn {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.84rem;
+  }
+}
+
+.hero-exact-subtitle {
+  font-size: 0.9rem;
+  color: #3f5542;
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .hero-exact-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.hero-exact-btn {
+  background: var(--hh-green);
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.8rem;
+  border-radius: 99px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(15, 89, 47, 0.25);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.hero-exact-btn:hover {
+  background: var(--hh-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(15, 89, 47, 0.35);
+}
+
+/* ── Category Accordion Block (Exact Match with Reference Image) ── */
+.shop-categories-accordion-section {
+  padding: 1.25rem 0 2rem 0;
+}
+
+.category-accordion-header {
+  margin-bottom: 1.25rem;
+}
+
+.category-accordion-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--hh-text-dark);
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .category-accordion-title {
+    font-size: 1.6rem;
+  }
+}
+
+/* Accordion Container Row */
+.category-accordion-row {
+  display: flex;
+  height: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8e0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 768px) {
+  .category-accordion-row {
+    height: 320px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .category-accordion-row::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Individual Accordion Card */
+.cat-accordion-card {
+  display: flex;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  border-right: 1px solid #e2e8e0;
+  transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  background: #f7f9f6;
+  flex-shrink: 0;
+}
+
+.cat-accordion-card:last-child {
+  border-right: none;
+}
+
+/* Collapsed State: Narrow vertical spine like in image */
+.cat-accordion-card.is-collapsed {
+  flex: 0 0 72px;
+  width: 72px;
+}
+
+@media (max-width: 768px) {
+  .cat-accordion-card.is-collapsed {
+    flex: 0 0 58px;
+    width: 58px;
+  }
+}
+
+.cat-accordion-card.is-collapsed:hover {
+  background: #edf5eb;
+}
+
+.cat-accordion-card.is-collapsed:hover .cat-spine-title {
+  color: var(--hh-green);
+}
+
+/* Expanded State: Takes large prominent width like in image */
+.cat-accordion-card.is-expanded {
+  flex: 1 1 500px;
+  min-width: 320px;
+  background: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .cat-accordion-card.is-expanded {
+    flex: 0 0 260px;
+    min-width: 260px;
+  }
+}
+
+/* ── Vertical Spine (Left vertical strip in screenshot) ── */
+.cat-card-spine {
+  width: 72px;
+  min-width: 72px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0.5rem 1.25rem;
+  position: relative;
+  z-index: 3;
+  background: #f7f9f6;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .cat-card-spine {
+    width: 58px;
+    min-width: 58px;
+    padding: 1.25rem 0.25rem 1rem;
+  }
+}
+
+.cat-accordion-card.is-expanded .cat-card-spine {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+/* Vertical Text (Rotated to read upwards like in screenshot) */
+.cat-spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  margin-top: auto;
+  margin-bottom: auto;
+  transition: color 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .cat-spine-title {
+    font-size: 0.85rem;
+  }
+}
+
+.cat-accordion-card.is-expanded .cat-spine-title {
+  color: var(--hh-green);
+  font-weight: 800;
+}
+
+/* Plus Icon Button at bottom (Exact match with screenshot) */
+.cat-spine-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  background: transparent;
+  transition: all 0.25s ease;
+  margin-top: auto;
+}
+
+.cat-spine-icon-btn.active {
+  background: var(--hh-green);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 89, 47, 0.35);
+  transform: rotate(45deg);
+}
+
+.cat-accordion-card:hover .cat-spine-icon-btn:not(.active) {
+  background: #e2ede0;
+  color: var(--hh-green);
+}
+
+.cat-plus-icon {
+  transition: transform 0.25s ease;
+}
+
+/* ── Expanded Photo Panel (Matching reference image) ── */
+.cat-card-expanded-panel {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  animation: fadeInPanel 0.4s ease forwards;
+}
+
+@keyframes fadeInPanel {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cat-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(15, 89, 47, 0.9) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 1.75rem 2rem;
+}
+
+@media (max-width: 768px) {
+  .cat-card-overlay {
+    padding: 1.25rem 1.25rem;
+  }
+}
+
+.cat-card-content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.cat-card-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+  margin-bottom: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.cat-card-name {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .cat-card-name {
+    font-size: 1.25rem;
+  }
+}
+
+/* ── Best Selling Products Section ──────────────────────────────── */
+.shop-products-exact-section {
+  padding-bottom: 2.5rem;
+}
+
+.products-exact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.products-exact-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--hh-text-dark);
+  letter-spacing: -0.3px;
+}
+
+@media (min-width: 768px) {
+  .products-exact-title {
+    font-size: 1.55rem;
+  }
+}
+
+.products-exact-view-all {
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hh-green);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.products-exact-view-all:hover {
+  color: var(--hh-green-hover);
+  transform: translateX(2px);
+}
+
+/* ── Products Grid (2 columns on mobile, 4 columns on desktop) ─── */
+.products-exact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .products-exact-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-exact-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
+  }
+}
+
+/* ── Single Product Card (Exact Match) ──────────────────────────── */
+.exact-product-card {
+  background: #ffffff;
+  border: 1px solid var(--hh-border);
+  border-radius: 14px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 480px) {
+  .products-exact-grid {
+    gap: 0.65rem;
+  }
+  .exact-product-card {
+    border-radius: 12px;
+    padding: 0.65rem 0.55rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .exact-product-card {
+    border-radius: 16px;
+    padding: 1.1rem;
+  }
+}
+
+.exact-product-card:hover {
+  transform: translateY(-4px);
+  border-color: #cbdcc8;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* Heart Icon top right */
+.exact-card-heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: transform 0.2s ease;
+}
+
+.exact-card-heart:hover {
+  transform: scale(1.15);
+}
+
+/* Product Image Area */
+.exact-card-img-wrap {
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exact-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.exact-product-card:hover .exact-card-img {
+  transform: scale(1.05);
+}
+
+.exact-card-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #f7faf6;
+}
+
+/* Details */
+.exact-card-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.exact-card-title-link {
+  text-decoration: none;
+}
+
+.exact-card-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--hh-text-dark);
+  line-height: 1.25;
+  height: 2.5em;
+  margin-bottom: 0.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+}
+
+@media (min-width: 768px) {
+  .exact-card-name {
+    font-size: 0.95rem;
+    height: 2.5em;
+  }
+}
+
+.exact-card-title-link:hover .exact-card-name {
+  color: var(--hh-green);
+}
+
+/* Price in bold green */
+.exact-card-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--hh-green);
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .exact-card-price {
+    font-size: 1.08rem;
+  }
+}
+
+.price-unit {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #7b8b7a;
+}
+
+/* Full Width Green Button */
+.exact-card-add-btn {
+  width: 100%;
+  margin-top: auto;
+  background: var(--hh-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  height: 36px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+@media (min-width: 768px) {
+  .exact-card-add-btn {
+    height: 40px;
+    font-size: 0.88rem;
+  }
+}
+
+.exact-card-add-btn:hover:not(:disabled) {
+  background: var(--hh-green-hover);
+  box-shadow: 0 4px 12px rgba(15, 89, 47, 0.25);
+}
+
+.exact-card-add-btn.added {
+  background: #15803d;
+}
+
+.exact-card-add-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Skeletons & Empty ──────────────────────────────────────────── */
+.exact-card-skeleton {
+  background: #ffffff;
+  border: 1px solid var(--hh-border);
+  border-radius: 14px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skeleton-exact-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f0f3ef;
+  border-radius: 10px;
+}
+
+.skeleton-exact-title {
+  height: 14px;
+  width: 75%;
+  background: #edf1ec;
+  border-radius: 4px;
+}
+
+.skeleton-exact-price {
+  height: 16px;
+  width: 45%;
+  background: #edf1ec;
+  border-radius: 4px;
+}
+
+.skeleton-exact-btn {
+  height: 36px;
+  width: 100%;
+  background: #edf1ec;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.shop-exact-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.shop-exact-empty h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.shop-exact-empty p {
+  color: var(--hh-text-muted);
+  margin-bottom: 1.2rem;
+}
+
+/* Mobile bottom dock styles are defined globally in index.css */
+
+@media (max-width: 480px) {
+  .shop-toast {
+    left: 16px;
+    right: 16px;
+    text-align: center;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .shop-header-inner-exact {
+    height: 58px;
+    gap: 0.5rem;
+  }
+
+  .shop-brand-logo-img {
+    height: 34px;
+  }
+
+  .shop-header-actions-exact {
+    gap: 0.25rem;
+  }
+
+  .shop-icon-btn,
+  .shop-user-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .shop-admin-link-pill {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .category-accordion-row {
+    height: 260px;
+  }
+
+  .cat-accordion-card.is-collapsed {
+    flex: 0 0 48px;
+    width: 48px;
+  }
+
+  .cat-card-spine {
+    width: 48px;
+    min-width: 48px;
+    padding: 1rem 0.2rem 0.75rem;
+  }
+
+  .cat-accordion-card.is-expanded {
+    flex: 0 0 220px;
+    min-width: 220px;
+  }
+}

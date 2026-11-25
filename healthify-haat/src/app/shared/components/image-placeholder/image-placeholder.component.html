@@ -1,7 +1,0 @@
-@if (src) {
-  <img [src]="src" [alt]="alt" class="real-image" />
-} @else {
-  <div class="img-placeholder" [class]="'img-placeholder--' + tone" [attr.role]="'img'" [attr.aria-label]="alt">
-    <span class="img-placeholder__icon" aria-hidden="true">{{ icon }}</span>
-  </div>
-}

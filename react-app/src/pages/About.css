@@ -155,6 +155,15 @@
 
 /* Mobile Responsiveness for About */
 @media (max-width: 900px) {
+  .about-container {
+    padding-bottom: 2rem;
+  }
+
+  .about-hero {
+    padding: 2rem 0 1.25rem;
+    margin-bottom: 1rem;
+  }
+
   .about-hero-inner {
     flex-direction: column;
     text-align: center;
@@ -165,7 +174,7 @@
   }
 
   .about-hero-content {
-    padding: 2rem 1rem 0;
+    padding: 1rem 0 0;
     background: none;
     max-width: 100%;
   }
@@ -190,19 +199,19 @@
   }
 
   .grains-img {
-    height: 250px;
-    border-radius: 20px;
+    height: 220px;
+    border-radius: 16px;
     width: 100%;
   }
 
   .beliefs-badge {
-    padding: 1.5rem;
-    border-radius: 20px;
-    font-size: 1.1rem;
-    margin-top: -3rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    margin-top: -2.25rem;
     z-index: 2;
     position: relative;
-    width: 90%;
+    width: 92%;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
@@ -210,14 +219,14 @@
   }
 
   .badge-icon {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
     margin-left: auto;
     margin-right: auto;
     display: block;
   }
 
   .beliefs-content {
-    padding: 1rem 1rem 2rem;
+    padding: 1rem 1rem 1.75rem;
     text-align: center;
   }
   
@@ -228,6 +237,7 @@
   
   .belief-item {
     text-align: left; /* Keep the actual list items left-aligned for readability */
+    gap: 1rem;
   }
 
   .belief-icon {

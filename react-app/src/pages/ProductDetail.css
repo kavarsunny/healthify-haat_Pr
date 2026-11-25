@@ -1,0 +1,786 @@
+/* ==========================================================================
+   HEALTHIFY HAAT — PRODUCT DETAIL STYLES (MOBILE-FIRST RESPONSIVE)
+   ========================================================================== */
+
+:root {
+  --hh-green: #0f592f;
+  --hh-green-hover: #0c4725;
+  --hh-green-light: #edf5ea;
+  --hh-text-dark: #1a201c;
+  --hh-text-muted: #5e705b;
+  --hh-border: #eef1ec;
+  --hh-badge-red: #e53935;
+}
+
+.pd-page {
+  min-height: 100dvh;
+  background-color: #ffffff;
+  color: var(--hh-text-dark);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); /* Space for mobile sticky action bar + dock */
+}
+
+@media (min-width: 769px) {
+  .pd-page {
+    padding-bottom: 60px;
+  }
+}
+
+.pd-container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .pd-container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* ── Topbar / App Header ────────────────────────────────────────── */
+.pd-topbar {
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  border-bottom: 1px solid #f0f2ef;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.pd-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.pd-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.pd-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #2b3b2c;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.pd-back-link:hover {
+  background: #f0f4ee;
+  color: var(--hh-green);
+}
+
+.pd-back-text {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .pd-back-text {
+    display: inline;
+  }
+}
+
+.pd-brand-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.pd-logo-img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.pd-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pd-icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  color: #2b3b2c;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.pd-icon-btn:hover {
+  background: #f0f4ee;
+}
+
+.pd-badge-red {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--hh-badge-red);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+/* ── Loading & Not Found ────────────────────────────────────────── */
+.pd-loading {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3.5px solid #e5e7eb;
+  border-top-color: var(--hh-green);
+  border-radius: 50%;
+  animation: pdSpin 0.8s linear infinite;
+}
+
+@keyframes pdSpin {
+  to { transform: rotate(360deg); }
+}
+
+.pd-notfound {
+  text-align: center;
+  padding: 5rem 1.5rem;
+}
+
+.pd-notfound h2 {
+  font-size: 1.4rem;
+  color: #4b5563;
+  margin-bottom: 1rem;
+}
+
+.pd-back-btn {
+  display: inline-block;
+  background: var(--hh-green);
+  color: #ffffff;
+  padding: 0.6rem 1.4rem;
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ── Toast ──────────────────────────────────────────────────────── */
+.pd-toast {
+  position: fixed;
+  bottom: 135px;
+  right: 20px;
+  background: var(--hh-green);
+  color: #ffffff;
+  padding: 0.75rem 1.3rem;
+  border-radius: 99px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 2000;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  animation: pdToastSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 769px) {
+  .pd-toast {
+    bottom: 85px;
+  }
+}
+
+@keyframes pdToastSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Content Layout ─────────────────────────────────────────────── */
+.pd-content {
+  padding-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .pd-content {
+    padding-top: 2rem;
+  }
+}
+
+.pd-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .pd-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3.5rem;
+  }
+}
+
+/* Product Image Area */
+.pd-image-section {
+  width: 100%;
+}
+
+.pd-main-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 1px solid var(--hh-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 768px) {
+  .pd-main-img {
+    border-radius: 20px;
+  }
+}
+
+.pd-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+.pd-img-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hh-green);
+  opacity: 0.3;
+}
+
+.pd-discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--hh-badge-red);
+  color: #ffffff;
+  padding: 0.3rem 0.65rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pd-floating-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+
+.pd-floating-heart:hover {
+  transform: scale(1.1);
+}
+
+/* Product Info */
+.pd-info-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pd-category {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.pd-organic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pd-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--hh-text-dark);
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+}
+
+@media (min-width: 768px) {
+  .pd-name {
+    font-size: 1.85rem;
+  }
+}
+
+.pd-product-id {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-family: monospace;
+  margin-bottom: 1rem;
+}
+
+.pd-product-id strong {
+  color: #6b7280;
+}
+
+.pd-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.pd-selling {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--hh-green);
+}
+
+@media (min-width: 768px) {
+  .pd-selling {
+    font-size: 2.1rem;
+  }
+}
+
+.pd-unit {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #7b8b7a;
+}
+
+.pd-mrp {
+  font-size: 1.05rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.pd-save-pill {
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+}
+
+.pd-desc {
+  font-size: 0.92rem;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.pd-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #166534;
+  background: #edf5ea;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1.4rem;
+  width: fit-content;
+}
+
+/* Desktop Buy Area */
+.pd-buy {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 769px) {
+  .pd-buy {
+    display: flex;
+  }
+}
+
+.pd-qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d9e2d7;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pd-qty button {
+  width: 40px;
+  height: 44px;
+  background: #f9fbf8;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--hh-green);
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.pd-qty button:hover {
+  background: #edf5ea;
+}
+
+.pd-qty span {
+  width: 48px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--hh-text-dark);
+}
+
+.pd-add-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--hh-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  height: 44px;
+  padding: 0 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.pd-add-btn:hover:not(:disabled) {
+  background: var(--hh-green-hover);
+  box-shadow: 0 6px 20px rgba(15, 89, 47, 0.3);
+  transform: translateY(-1px);
+}
+
+.pd-add-btn.added {
+  background: #166534;
+}
+
+.pd-add-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* WhatsApp Direct Button */
+.pd-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #25d366;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+@media (min-width: 769px) {
+  .pd-wa-btn {
+    width: fit-content;
+  }
+}
+
+.pd-wa-btn:hover {
+  background: #1ebe57;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+}
+
+/* ── Farmer Profile Section ─────────────────────────────────────── */
+.pd-farmer-section {
+  margin-top: 2rem;
+}
+
+.pd-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--hh-text-dark);
+  margin-bottom: 0.85rem;
+}
+
+.pd-farmer-card {
+  background: #ffffff;
+  border: 1px solid var(--hh-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+@media (min-width: 640px) {
+  .pd-farmer-card {
+    flex-direction: row;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    border-radius: 16px;
+  }
+}
+
+.pd-farmer-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--hh-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.pd-farmer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-farmer-info {
+  flex: 1;
+}
+
+.pd-farmer-info h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--hh-text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.pd-farmer-id {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #9ca3af;
+  margin-bottom: 0.45rem;
+}
+
+.pd-farmer-location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: #4b5563;
+  margin-bottom: 0.6rem;
+}
+
+.pd-farming-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.pd-farmer-bio {
+  font-size: 0.85rem;
+  color: #4b5563;
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
+.pd-certs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.pd-cert-tag {
+  background: #eff6ff;
+  color: #1e40af;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ── Sticky Mobile Action Bar (Bottom of screen above dock) ─────── */
+.pd-mobile-sticky-action {
+  position: fixed;
+  bottom: calc(60px + env(safe-area-inset-bottom, 0px)); /* Right above the mobile dock */
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid #edf1eb;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  z-index: 900;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 480px) {
+  .pd-topbar-inner {
+    height: 58px;
+  }
+
+  .pd-logo-img {
+    height: 32px;
+  }
+
+  .pd-toast {
+    left: 16px;
+    right: 16px;
+    text-align: center;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 769px) {
+  .pd-mobile-sticky-action {
+    display: none;
+  }
+}
+
+.pd-sticky-price {
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-sticky-amount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--hh-green);
+  line-height: 1.1;
+}
+
+.pd-sticky-unit {
+  font-size: 0.72rem;
+  color: #7b8b7a;
+  font-weight: 600;
+}
+
+.pd-sticky-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pd-sticky-qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d9e2d7;
+  border-radius: 8px;
+  background: #ffffff;
+  height: 38px;
+}
+
+.pd-sticky-qty button {
+  width: 30px;
+  height: 100%;
+  background: #f9fbf8;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--hh-green);
+  font-weight: 700;
+}
+
+.pd-sticky-qty span {
+  width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.pd-sticky-add-btn {
+  background: var(--hh-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 1rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: inherit;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.pd-sticky-add-btn.added {
+  background: #166534;
+}
+
+.pd-sticky-add-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

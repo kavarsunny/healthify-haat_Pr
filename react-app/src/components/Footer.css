@@ -209,6 +209,21 @@
 }
 
 @media (max-width: 600px) {
+  .footer-brand-name {
+    font-size: 1.9rem;
+  }
+
+  .contact-text, .social-text {
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+
+  .contact-icon-wrapper, .social-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
   .copyright-inner {
     flex-direction: column;
     text-align: center;
@@ -216,7 +231,7 @@
   }
 
   .copyright-links {
-    gap: 0.8rem;
+    gap: 1rem;
     flex-wrap: wrap;
     justify-content: center;
   }
@@ -230,5 +245,6 @@
   
   .footer-heading {
     margin-bottom: 1rem;
+    font-size: 1.25rem;
   }
 }

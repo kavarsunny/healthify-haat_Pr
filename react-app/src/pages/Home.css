@@ -168,12 +168,13 @@
   .hero-section {
     flex-direction: column;
     text-align: center;
-    padding: 3rem 1rem 2rem;
-    gap: 2rem;
+    padding: 2rem 1rem 1.5rem;
+    gap: 1.5rem;
   }
 
   .hero-content {
     order: 2;
+    max-width: 100%;
   }
 
   .hero-images {
@@ -182,22 +183,45 @@
   }
 
   .hero-title {
-    font-size: 3rem;
+    font-size: clamp(2rem, 8vw, 3rem);
   }
 
   .hero-subtitle {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-btn {
+    font-size: 1rem;
+    padding: 0.85rem 1.5rem;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .features-section {
+    padding: 1.5rem 1.15rem;
+    margin-top: 1rem;
   }
 
   .features-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem;
     position: relative;
     border-left: 2px solid #e0e0e0;
-    margin-left: 1rem;
+    margin-left: 0.5rem;
     padding-left: 1.5rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
   }
 
   .feature-card:not(:last-child)::after {
@@ -214,7 +238,7 @@
   .feature-card::before {
     content: '';
     position: absolute;
-    left: -1.95rem; /* center on the 2px border (1.5rem padding + ~0.45rem half-width) */
+    left: calc(-1.5rem - 9px);
     top: 5px;
     width: 16px;
     height: 16px;
@@ -231,5 +255,16 @@
   .feature-content h3 {
     min-height: auto;
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btn {
+    width: 100%;
   }
 }

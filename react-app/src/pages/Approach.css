@@ -180,9 +180,18 @@
 
 /* Mobile Responsiveness for Approach */
 @media (max-width: 900px) {
+  .approach-container {
+    padding-bottom: 2rem;
+  }
+
   .approach-hero {
     flex-direction: column;
     padding: 2rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .approach-hero-content {
+    max-width: 100%;
   }
 
   .approach-main-img {
@@ -195,18 +204,25 @@
     right: auto;
     transform: none;
     width: 100%;
-    margin-top: 2rem;
+    margin-top: 1rem;
+    gap: 1rem;
+  }
+
+  .floating-card {
+    border-radius: 18px;
+    padding: 1rem;
   }
 
   .steps-section {
-    grid-template-columns: 1fr;
-    margin-bottom: 4rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.25rem;
+    margin-bottom: 2.5rem;
   }
 
   .stats-banner {
     flex-direction: column;
-    padding: 2rem 1rem;
-    gap: 2rem;
+    padding: 1.5rem 1.15rem;
+    gap: 1.5rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
@@ -214,9 +230,26 @@
   .stats-items {
     flex-direction: column;
     width: 100%;
+    gap: 1.25rem;
   }
 
   .stat-item {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .steps-section {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-quote {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .stats-quote p {
+    margin-left: 0;
   }
 }

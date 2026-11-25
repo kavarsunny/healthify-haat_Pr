@@ -49,3 +49,32 @@
 .legal-content li {
   margin-bottom: 0.5rem;
 }
+
+@media (max-width: 768px) {
+  .legal-container {
+    padding: 1.75rem 1.15rem;
+    margin: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .legal-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .legal-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .legal-header p {
+    font-size: 0.95rem;
+  }
+
+  .legal-content h2 {
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .legal-content ul {
+    margin-left: 1.25rem;
+  }
+}
