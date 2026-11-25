@@ -20,7 +20,9 @@ export const requestOTP = async (req, res) => {
       user = new User({ phone, name: `User-${phone.slice(-4)}`, isVerified: false });
     }
 
-    const otp = generateOTP();
+    const otp = (process.env.OTP_MOCK === 'true' && phone === '9898767698')
+      ? '123123'
+      : generateOTP();
     user.otp = {
       code: otp,
       expiresAt: new Date(Date.now() + OTP_EXPIRY_MS),
