@@ -22,6 +22,8 @@ const Admin = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [productCatFilter, setProductCatFilter] = useState('all');
+  const [orderStatusFilter, setOrderStatusFilter] = useState('all');
 
   // Modals (null = closed, {} = create, existing obj = edit)
   const [productModal, setProductModal] = useState(null);
@@ -192,17 +194,17 @@ const Admin = () => {
           </div>
         )}
 
-        {/* Products (Full CRUD) */}
+        {/* Products (E-Commerce Visual Catalog CRUD) */}
         {tab === 'products' && (
           <div>
             <div className="admin-tab-header">
-              <h1 className="admin-page-title">Products ({products.length})</h1>
+              <h1 className="admin-page-title">Product Catalog ({products.length})</h1>
               <div className="admin-tab-controls">
                 <div className="admin-search-box">
                   <Search size={15} />
                   <input
                     type="text"
-                    placeholder="Search products..."
+                    placeholder="Search products, IDs, sellers..."
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
                   />
@@ -212,41 +214,64 @@ const Admin = () => {
                 </button>
               </div>
             </div>
-            <div className="admin-table-wrap">
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Photo</th>
-                    <th>Product ID</th>
-                    <th>Name</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Stock</th>
-                    <th>Seller / Farmer</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {products
-                    .filter(p => !searchQuery.trim() || `${p.name} ${p.productId} ${p.category} ${p.farmer?.name || ''} ${p.farmer?.brandName || ''}`.toLowerCase().includes(searchQuery.toLowerCase()))
-                    .map(p => (
-                    <tr key={p.productId} id={`row-product-${p.productId}`}>
-                      <td>
+
+            <div className="admin-filter-pills">
+              <button
+                type="button"
+                className={`admin-filter-pill ${productCatFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setProductCatFilter('all')}
+              >
+                All ({products.length})
+              </button>
+              {categories.filter(c => c.slug !== 'all').map(c => (
+                <button
+                  key={c.slug}
+                  type="button"
+                  className={`admin-filter-pill ${productCatFilter === c.slug ? 'active' : ''}`}
+                  onClick={() => setProductCatFilter(c.slug)}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="admin-ecom-grid">
+              {products
+                .filter(p => productCatFilter === 'all' || p.category === productCatFilter)
+                .filter(p => !searchQuery.trim() || `${p.name} ${p.productId} ${p.category} ${p.farmer?.name || ''} ${p.farmer?.brandName || ''}`.toLowerCase().includes(searchQuery.toLowerCase()))
+                .map(p => {
+                  const stockQty = p.stock?.quantity ?? 0;
+                  const stockClass = stockQty === 0 ? 'out' : stockQty <= 10 ? 'low' : 'in';
+                  const stockLabel = stockQty === 0 ? 'Out of Stock' : `${stockQty} ${p.stock?.unit || ''} in stock`;
+                  return (
+                    <div key={p.productId} id={`row-product-${p.productId}`} className="admin-ecom-card">
+                      <div className="admin-ecom-img-wrap">
                         <img
                           src={p.images?.[0] || '/image/sharbati-wheat.jpg'}
                           alt={p.name}
-                          className="admin-thumb-img"
                           onError={(e) => { e.currentTarget.src = '/image/sharbati-wheat.jpg'; }}
                         />
-                      </td>
-                      <td><code className="id-code">{p.productId}</code></td>
-                      <td className="td-name"><Link to={`/shop/product/${p.productId}`}>{p.name}</Link></td>
-                      <td>{p.category}</td>
-                      <td>₹{p.price.selling}/{p.price.unit}</td>
-                      <td>{p.stock?.quantity} {p.stock?.unit}</td>
-                      <td>{p.farmer?.brandName ? `${p.farmer.brandName} (${p.farmer.name})` : (p.farmer?.name || '—')}</td>
-                      <td>
-                        <div className="admin-actions-cell">
+                        <span className="admin-ecom-cat-badge">{p.category}</span>
+                        {p.isOrganic && <span className="admin-ecom-org-badge">Organic</span>}
+                      </div>
+                      <div className="admin-ecom-body">
+                        <div className="admin-ecom-id-row">
+                          <code className="id-code">{p.productId}</code>
+                          <span className={`admin-stock-badge ${stockClass}`}>{stockLabel}</span>
+                        </div>
+                        <h3 className="admin-ecom-title">
+                          <Link to={`/shop/product/${p.productId}`}>{p.name}</Link>
+                        </h3>
+                        <div className="admin-ecom-price-row">
+                          <span className="admin-ecom-price">₹{p.price.selling}<small>/{p.price.unit}</small></span>
+                          {p.price.mrp > p.price.selling && (
+                            <span className="admin-ecom-mrp">₹{p.price.mrp}</span>
+                          )}
+                        </div>
+                        <div className="admin-ecom-seller">
+                          Seller: <strong>{p.farmer?.brandName || p.farmer?.name || '—'}</strong>
+                        </div>
+                        <div className="admin-actions-cell" style={{ marginTop: 'auto', paddingTop: '0.6rem' }}>
                           <button type="button" className="admin-edit-btn" onClick={() => setProductModal(p)}>
                             <Edit2 size={13} /> Edit
                           </button>
@@ -254,191 +279,173 @@ const Admin = () => {
                             <Trash2 size={13} /> Delete
                           </button>
                         </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      </div>
+                    </div>
+                  );
+                })}
             </div>
           </div>
         )}
 
-        {/* Categories (Full CRUD) */}
+        {/* Categories (E-Commerce Visual Grid CRUD) */}
         {tab === 'categories' && (
           <div>
             <div className="admin-tab-header">
-              <h1 className="admin-page-title">Product Categories</h1>
+              <h1 className="admin-page-title">Product Categories ({categories.length})</h1>
               <button className="admin-add-btn" onClick={() => setCategoryModal({})}>
                 <Plus size={16} /> Add Category
               </button>
             </div>
-            <div className="admin-table-wrap">
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Banner</th>
-                    <th>Slug</th>
-                    <th>Name</th>
-                    <th>Order</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {categories.map(cat => (
-                    <tr key={cat._id}>
-                      <td>
-                        <img
-                          src={cat.image || '/image/hero-v-shape.jpg'}
-                          alt={cat.label}
-                          className="admin-banner-preview"
-                        />
-                      </td>
-                      <td><code className="id-code">{cat.slug}</code></td>
-                      <td className="td-name">{cat.label}</td>
-                      <td>{cat.order}</td>
-                      <td>
-                        <span className={`status-pill ${cat.isActive ? 'active' : 'inactive'}`}>
-                          {cat.isActive ? 'Active' : 'Hidden'}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="admin-actions-cell">
-                          <button type="button" className="admin-edit-btn" onClick={() => setCategoryModal(cat)}>
-                            <Edit2 size={13} /> Edit
-                          </button>
-                          <button type="button" className="admin-delete-btn" onClick={() => handleDeleteCategory(cat)}>
-                            <Trash2 size={13} /> Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="admin-media-grid">
+              {categories.map(cat => (
+                <div key={cat._id} className="admin-media-card">
+                  <div className="admin-media-img-wrap">
+                    <img src={cat.image || '/image/hero-v-shape.jpg'} alt={cat.label} />
+                    <span className={`status-pill ${cat.isActive ? 'active' : 'inactive'} admin-media-status`}>
+                      {cat.isActive ? 'Active' : 'Hidden'}
+                    </span>
+                  </div>
+                  <div className="admin-media-body">
+                    <div className="admin-ecom-id-row">
+                      <code className="id-code">{cat.slug}</code>
+                      <span style={{ fontSize: '0.75rem', color: '#6b7280' }}>Order #{cat.order}</span>
+                    </div>
+                    <h3 className="admin-ecom-title" style={{ marginTop: '0.35rem' }}>{cat.label}</h3>
+                    <div className="admin-actions-cell" style={{ marginTop: '0.75rem' }}>
+                      <button type="button" className="admin-edit-btn" onClick={() => setCategoryModal(cat)}>
+                        <Edit2 size={13} /> Edit
+                      </button>
+                      <button type="button" className="admin-delete-btn" onClick={() => handleDeleteCategory(cat)}>
+                        <Trash2 size={13} /> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}
 
-        {/* About Sellers / Farmers (Full CRUD with complete profile fields) */}
+        {/* About Sellers / Farmers (E-Commerce Seller Profile Cards CRUD) */}
         {tab === 'farmers' && (
           <div>
             <div className="admin-tab-header">
-              <h1 className="admin-page-title">About Sellers &amp; Farmers</h1>
+              <h1 className="admin-page-title">Sellers &amp; Farmers ({farmers.length})</h1>
               <button id="add-farmer-btn" className="admin-add-btn" onClick={() => setSellerModal({})}>
                 <Plus size={16} /> Add Seller Profile
               </button>
             </div>
-            <div className="admin-table-wrap">
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Owner Photo</th>
-                    <th>Unique ID</th>
-                    <th>Owner Name</th>
-                    <th>Brand Name</th>
-                    <th>Products List</th>
-                    <th>Address</th>
-                    <th>Awards / Year</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {farmers.map(f => (
-                    <tr key={f.farmerId} id={`row-farmer-${f.farmerId}`}>
-                      <td>
-                        {f.photo ? (
-                          <img src={f.photo} alt={f.name} className="admin-thumb-img" />
-                        ) : (
-                          <div className="admin-thumb-img" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: '#1d5624' }}>
-                            {f.name?.charAt(0)}
-                          </div>
-                        )}
-                      </td>
-                      <td><code className="id-code">{f.farmerId}</code></td>
-                      <td className="td-name">{f.name}</td>
-                      <td>{f.brandName || '—'}</td>
-                      <td style={{ maxWidth: 200 }}>{f.productsList || '—'}</td>
-                      <td style={{ maxWidth: 200 }}>{f.fullAddress || [f.village, f.district, f.state].filter(Boolean).join(', ') || '—'}</td>
-                      <td>
-                        {[f.awards, f.chemicalFreeYear ? `Since ${f.chemicalFreeYear}` : ''].filter(Boolean).join(' • ') || '—'}
-                      </td>
-                      <td>
-                        <div className="admin-actions-cell">
-                          <button type="button" className="admin-edit-btn" onClick={() => setSellerModal(f)}>
-                            <Edit2 size={13} /> Edit
-                          </button>
-                          <button type="button" className="admin-delete-btn" onClick={() => handleDeleteSeller(f.farmerId)}>
-                            <Trash2 size={13} /> Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="admin-seller-grid">
+              {farmers.map(f => (
+                <div key={f.farmerId} id={`row-farmer-${f.farmerId}`} className="admin-seller-card">
+                  <div className="admin-seller-top">
+                    {f.photo ? (
+                      <img src={f.photo} alt={f.name} className="admin-seller-avatar" />
+                    ) : (
+                      <div className="admin-seller-avatar admin-seller-avatar-ph">
+                        {f.name?.charAt(0)}
+                      </div>
+                    )}
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <h3 className="admin-ecom-title" style={{ margin: 0 }}>{f.brandName || f.name}</h3>
+                      {f.brandName && <div style={{ fontSize: '0.8rem', color: '#4b5563' }}>Owner: {f.name}</div>}
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.35rem' }}>
+                        <code className="id-code">{f.farmerId}</code>
+                        {f.chemicalFreeYear && <span className="status-pill active">Since {f.chemicalFreeYear}</span>}
+                      </div>
+                    </div>
+                  </div>
+                  {f.awards && <div className="admin-seller-award">🏆 {f.awards}</div>}
+                  {f.productsList && (
+                    <div className="admin-seller-meta"><strong>Products:</strong> {f.productsList}</div>
+                  )}
+                  <div className="admin-seller-meta">
+                    <strong>Address:</strong> {f.fullAddress || [f.village, f.district, f.state].filter(Boolean).join(', ') || '—'}
+                  </div>
+                  {f.productPhotos?.filter(Boolean).length > 0 && (
+                    <div className="admin-seller-thumbs">
+                      {f.productPhotos.filter(Boolean).slice(0, 4).map((url, idx) => (
+                        <img key={idx} src={url} alt="" />
+                      ))}
+                    </div>
+                  )}
+                  <div className="admin-actions-cell" style={{ marginTop: 'auto', paddingTop: '0.6rem' }}>
+                    <button type="button" className="admin-edit-btn" onClick={() => setSellerModal(f)}>
+                      <Edit2 size={13} /> Edit Profile
+                    </button>
+                    <button type="button" className="admin-delete-btn" onClick={() => handleDeleteSeller(f.farmerId)}>
+                      <Trash2 size={13} /> Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}
 
-        {/* Site Banners & Photos (Full CRUD) */}
+        {/* Site Banners & Photos (E-Commerce Media Grid CRUD) */}
         {tab === 'media' && (
           <div>
             <div className="admin-tab-header">
-              <h1 className="admin-page-title">Website Banners &amp; Photos</h1>
+              <h1 className="admin-page-title">Website Banners &amp; Photos ({mediaItems.length})</h1>
               <button className="admin-add-btn" onClick={() => setMediaModal({})}>
                 <Plus size={16} /> Add Banner / Photo
               </button>
             </div>
-            <div className="admin-table-wrap">
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Preview</th>
-                    <th>Key</th>
-                    <th>Title</th>
-                    <th>Section</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {mediaItems.map(item => (
-                    <tr key={item._id}>
-                      <td>
-                        <img src={item.imageUrl} alt={item.title} className="admin-banner-preview" />
-                      </td>
-                      <td><code className="id-code">{item.key}</code></td>
-                      <td className="td-name">{item.title}</td>
-                      <td>{item.section}</td>
-                      <td>
-                        <span className={`status-pill ${item.isActive ? 'active' : 'inactive'}`}>
-                          {item.isActive ? 'Active' : 'Hidden'}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="admin-actions-cell">
-                          <button type="button" className="admin-edit-btn" onClick={() => setMediaModal(item)}>
-                            <Edit2 size={13} /> Edit
-                          </button>
-                          <button type="button" className="admin-delete-btn" onClick={() => handleDeleteMedia(item)}>
-                            <Trash2 size={13} /> Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="admin-media-grid">
+              {mediaItems.map(item => (
+                <div key={item._id} className="admin-media-card">
+                  <div className="admin-media-img-wrap">
+                    <img src={item.imageUrl} alt={item.title} />
+                    <span className={`status-pill ${item.isActive ? 'active' : 'inactive'} admin-media-status`}>
+                      {item.isActive ? 'Active' : 'Hidden'}
+                    </span>
+                  </div>
+                  <div className="admin-media-body">
+                    <div className="admin-ecom-id-row">
+                      <code className="id-code">{item.key}</code>
+                      <span className="admin-ecom-cat-badge" style={{ position: 'static' }}>{item.section}</span>
+                    </div>
+                    <h3 className="admin-ecom-title" style={{ marginTop: '0.35rem' }}>{item.title}</h3>
+                    <div className="admin-actions-cell" style={{ marginTop: '0.75rem' }}>
+                      <button type="button" className="admin-edit-btn" onClick={() => setMediaModal(item)}>
+                        <Edit2 size={13} /> Edit
+                      </button>
+                      <button type="button" className="admin-delete-btn" onClick={() => handleDeleteMedia(item)}>
+                        <Trash2 size={13} /> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}
 
-        {/* Orders */}
+        {/* Orders (with Status Pipeline Filter) */}
         {tab === 'orders' && (
           <div>
-            <h1 className="admin-page-title">All Orders</h1>
-            <OrdersTable orders={orders} onRefresh={loadAll} authFetch={authFetch} />
+            <h1 className="admin-page-title">All Orders ({orders.length})</h1>
+            <div className="admin-filter-pills">
+              {['all', ...STATUS_OPTIONS].map(st => {
+                const cnt = st === 'all' ? orders.length : orders.filter(o => o.status === st).length;
+                return (
+                  <button
+                    key={st}
+                    type="button"
+                    className={`admin-filter-pill ${orderStatusFilter === st ? 'active' : ''}`}
+                    onClick={() => setOrderStatusFilter(st)}
+                  >
+                    {st.charAt(0).toUpperCase() + st.slice(1)} ({cnt})
+                  </button>
+                );
+              })}
+            </div>
+            <OrdersTable
+              orders={orderStatusFilter === 'all' ? orders : orders.filter(o => o.status === orderStatusFilter)}
+              onRefresh={loadAll}
+              authFetch={authFetch}
+            />
           </div>
         )}
       </main>
