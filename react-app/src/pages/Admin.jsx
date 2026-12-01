@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Package, Users, ShoppingBag, Leaf, Plus, LogOut,
-  BarChart2, Edit2, Trash2, Grid, Image as ImageIcon, Search, RefreshCw
+  BarChart2, Edit2, Trash2, Grid, Image as ImageIcon, Search, RefreshCw, Menu, X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import BrandLoader from '../components/BrandLoader';
@@ -24,6 +24,7 @@ const Admin = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [productCatFilter, setProductCatFilter] = useState('all');
   const [orderStatusFilter, setOrderStatusFilter] = useState('all');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Modals (null = closed, {} = create, existing obj = edit)
   const [productModal, setProductModal] = useState(null);
@@ -83,79 +84,120 @@ const Admin = () => {
 
   if (loading) return <BrandLoader fullScreen label="Loading admin dashboard..." />;
 
-  const navTabs = [
-    { key: 'dashboard', icon: <BarChart2 size={18} />, label: 'Dashboard' },
-    { key: 'products', icon: <Package size={18} />, label: 'Products' },
-    { key: 'categories', icon: <Grid size={18} />, label: 'Categories' },
-    { key: 'farmers', icon: <Leaf size={18} />, label: 'About Sellers' },
-    { key: 'media', icon: <ImageIcon size={18} />, label: 'Banners & Photos' },
-    { key: 'orders', icon: <ShoppingBag size={18} />, label: 'Orders' },
+  const navGroups = [
+    {
+      group: 'OVERVIEW',
+      items: [
+        { key: 'dashboard', icon: <BarChart2 size={18} />, label: 'Dashboard', sub: 'Analytics & revenue' }
+      ]
+    },
+    {
+      group: 'CATALOG & SELLERS',
+      items: [
+        { key: 'products', icon: <Package size={18} />, label: 'Products', sub: 'Items, pricing & 4 photos', count: products.length },
+        { key: 'categories', icon: <Grid size={18} />, label: 'Categories', sub: 'Collections & banners', count: categories.length },
+        { key: 'farmers', icon: <Leaf size={18} />, label: 'About Sellers', sub: 'Profiles, stories & awards', count: farmers.length }
+      ]
+    },
+    {
+      group: 'STOREFRONT & ORDERS',
+      items: [
+        { key: 'media', icon: <ImageIcon size={18} />, label: 'Banners & Photos', sub: 'Website & hero visuals', count: mediaItems.length },
+        { key: 'orders', icon: <ShoppingBag size={18} />, label: 'Orders', sub: 'Track & fulfill orders', count: orders.length }
+      ]
+    }
   ];
+
+  const handleSelectTab = (key) => {
+    setTab(key);
+    setSidebarOpen(false);
+  };
 
   return (
     <div className="admin-page">
-      {/* Sidebar */}
-      <aside className="admin-sidebar">
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div className="admin-sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
+      )}
+
+      {/* 2-Line Grouped Sidebar */}
+      <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="admin-logo-wrap">
-          <Link to="/" title="Go to Website">
+          <Link to="/" title="Go to Website" className="admin-brand-link">
             <img src="/image/logo.png" alt="Healthify Haat Logo" className="admin-navbar-logo" />
+            <div>
+              <div className="admin-brand-name">Healthify Haat</div>
+              <div className="admin-brand-tag">Commerce Console</div>
+            </div>
           </Link>
+          <button type="button" className="admin-sidebar-close-btn" onClick={() => setSidebarOpen(false)} aria-label="Close menu">
+            <X size={18} />
+          </button>
         </div>
+
         <div className="admin-user-info">
           <div className="admin-avatar">{user?.name?.charAt(0)}</div>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div className="admin-name">{user?.name}</div>
-            <div className="admin-role">👑 Super Admin</div>
+            <div className="admin-role">Super Admin</div>
           </div>
         </div>
+
         <nav className="admin-nav">
-          {navTabs.map(item => (
-            <button
-              key={item.key}
-              id={`nav-${item.key}`}
-              className={`admin-nav-btn ${tab === item.key ? 'active' : ''}`}
-              onClick={() => setTab(item.key)}
-            >
-              {item.icon} {item.label}
-            </button>
+          {navGroups.map(grp => (
+            <div key={grp.group} className="admin-nav-group">
+              <div className="admin-nav-group-label">{grp.group}</div>
+              {grp.items.map(item => (
+                <button
+                  key={item.key}
+                  id={`nav-${item.key}`}
+                  className={`admin-nav-btn ${tab === item.key ? 'active' : ''}`}
+                  onClick={() => handleSelectTab(item.key)}
+                >
+                  <span className="admin-nav-icon-box">{item.icon}</span>
+                  <span className="admin-nav-text">
+                    <span className="admin-nav-title-row">
+                      <span className="admin-nav-title">{item.label}</span>
+                      {typeof item.count === 'number' && (
+                        <span className="admin-nav-count">{item.count}</span>
+                      )}
+                    </span>
+                    <span className="admin-nav-sub">{item.sub}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
-        <button className="admin-logout-btn" onClick={handleLogout}><LogOut size={16} /> Logout</button>
+
+        <button className="admin-logout-btn" onClick={handleLogout}><LogOut size={16} /> Sign Out</button>
       </aside>
 
       {/* Main */}
       <main className="admin-main">
         <header className="admin-topbar">
           <div className="admin-topbar-brand-mobile">
-            <Link to="/" title="Go to Website">
-              <img src="/image/logo.png" alt="Healthify Haat" className="admin-mobile-logo" />
-            </Link>
-            <span className="admin-mobile-title">Admin Panel</span>
+            <button
+              type="button"
+              className="admin-menu-toggle"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open admin menu"
+            >
+              <Menu size={20} />
+            </button>
+            <img src="/image/logo.png" alt="Healthify Haat" className="admin-mobile-logo" />
+            <span className="admin-mobile-title">Console</span>
           </div>
           <div className="admin-topbar-actions">
             <button type="button" className="admin-topbar-refresh-btn" onClick={loadAll} title="Refresh Data">
               <RefreshCw size={15} />
               <span>Refresh</span>
             </button>
-            <Link to="/shop" className="admin-topbar-shop-btn">🌿 View Shop</Link>
+            <Link to="/shop" className="admin-topbar-shop-btn">🌿 Storefront</Link>
             <button id="admin-topbar-logout" className="admin-topbar-logout-btn" onClick={handleLogout} title="Log Out">
               <LogOut size={16} />
               <span>Log Out</span>
             </button>
-          </div>
-          <div className="admin-topbar-left">
-            <div className="admin-mobile-nav">
-              {navTabs.map(item => (
-                <button
-                  key={item.key}
-                  className={`admin-mobile-tab-btn ${tab === item.key ? 'active' : ''}`}
-                  onClick={() => setTab(item.key)}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </button>
-              ))}
-            </div>
           </div>
         </header>
 
