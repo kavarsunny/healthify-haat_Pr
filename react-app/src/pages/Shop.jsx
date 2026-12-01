@@ -8,23 +8,25 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useLanguage } from '../context/LanguageContext';
 import BrandLoader from '../components/BrandLoader';
 import './Shop.css';
 
 // ── Categories: Simple Clean Names & Expanding Blocks (Matching Reference Image) ──
 const CATEGORIES = [
-  { id: 'all', label: 'All Products', image: '/image/hero-v-shape.jpg' },
-  { id: 'grains', label: 'Grains & Pulses', image: '/image/sharbati-wheat.jpg' },
-  { id: 'dairy', label: 'Dairy & Ghee', image: '/image/desi-ghee.jpg' },
-  { id: 'spices', label: 'Spices', image: '/image/red-chilli.jpg' },
-  { id: 'oils', label: 'Oils', image: '/image/groundnut-oil.jpg' },
-  { id: 'herbal', label: 'Herbs & Honey', image: '/image/raw-honey.jpg' }
+  { id: 'all', labelKey: 'catAll', image: '/image/hero-v-shape.jpg' },
+  { id: 'grains', labelKey: 'catGrains', image: '/image/sharbati-wheat.jpg' },
+  { id: 'dairy', labelKey: 'catDairy', image: '/image/desi-ghee.jpg' },
+  { id: 'spices', labelKey: 'catSpices', image: '/image/red-chilli.jpg' },
+  { id: 'oils', labelKey: 'catOils', image: '/image/groundnut-oil.jpg' },
+  { id: 'herbal', labelKey: 'catHerbal', image: '/image/raw-honey.jpg' }
 ];
 
 const Shop = () => {
   const { user, authFetch, logout } = useAuth();
   const { cart, addToCart } = useCart();
   const { wishlist, wishlistCount, toggleWishlist, isInWishlist } = useWishlist();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [products, setProducts] = useState([]);
@@ -218,12 +220,13 @@ const Shop = () => {
       <section className="shop-categories-accordion-section">
         <div className="shop-container">
           <div className="category-accordion-header">
-            <h2 className="category-accordion-title">Explore by Category</h2>
+            <h2 className="category-accordion-title">{t('exploreByCategory')}</h2>
           </div>
 
           <div className="category-accordion-row">
             {CATEGORIES.map(cat => {
               const isActive = expandedCat === cat.id;
+              const catLabel = t(cat.labelKey);
               const handleToggle = (el) => {
                 if (isActive) {
                   setExpandedCat(null);
@@ -252,7 +255,7 @@ const Shop = () => {
                 >
                   {/* Capsule Header with Text and Plus/Close Icon */}
                   <div className="cat-card-spine">
-                    <span className="cat-spine-title">{cat.label}</span>
+                    <span className="cat-spine-title">{catLabel}</span>
                     <div
                       className={`cat-spine-icon-btn ${isActive ? 'active' : ''}`}
                       title={isActive ? 'Close category' : 'Open category'}
@@ -270,7 +273,7 @@ const Shop = () => {
                       <div className="cat-card-overlay">
                         <div className="cat-card-content">
                           <span className="cat-card-badge">Selected</span>
-                          <h3 className="cat-card-name">{cat.label}</h3>
+                          <h3 className="cat-card-name">{catLabel}</h3>
                         </div>
                       </div>
                     </div>

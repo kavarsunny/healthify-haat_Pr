@@ -4,6 +4,7 @@ import mainImg from '../assets/main.png';
 import { ArrowRight, Leaf, ShoppingBag } from 'lucide-react';
 import About from './About';
 import Contact from './Contact';
+import { useLanguage } from '../context/LanguageContext';
 import './Home.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -44,6 +45,7 @@ const FALLBACK_PRODUCTS = [
 ];
 
 const Home = ({ onOpenConnect }) => {
+  const { t } = useLanguage();
   const [previewProducts, setPreviewProducts] = useState(FALLBACK_PRODUCTS);
   const [hasLiveProducts, setHasLiveProducts] = useState(false);
 
@@ -73,18 +75,18 @@ const Home = ({ onOpenConnect }) => {
       <section className="hero-section container">
         <div className="hero-content">
           <h1 className="hero-title">
-            <span className="text-primary">A New Beginning to </span>
-            <span className="text-accent">Healthy Living</span>
+            <span className="text-primary">{t('heroTitle1')}</span>
+            <span className="text-accent">{t('heroTitle2')}</span>
           </h1>
           <p className="hero-text">
-            Building a healthier tomorrow by promoting wellness, nourishing communities and inspiring a better way of living.
+            {t('heroText')}
           </p>
           <div className="hero-actions mt-4 flex gap-2 flex-wrap">
             <button onClick={() => onOpenConnect('Buyer')} className="btn btn-primary hero-btn">
-              Register as Buyer <ArrowRight size={18} />
+              {t('registerBuyer')} <ArrowRight size={18} />
             </button>
             <button onClick={() => onOpenConnect('Seller/Farmer')} className="btn hero-btn" style={{ background: 'white', color: 'var(--color-primary)', border: '2px solid var(--color-primary)' }}>
-              Register as Seller
+              {t('registerSeller')}
             </button>
           </div>
         </div>
@@ -101,29 +103,29 @@ const Home = ({ onOpenConnect }) => {
         <div className="features-grid">
           <div className="feature-card">
             <div className="feature-content">
-              <h3>Nourishing Lives</h3>
-              <p>Promoting natural and balanced living for long-term well-being.</p>
+              <h3>{t('feat1Title')}</h3>
+              <p>{t('feat1Desc')}</p>
             </div>
           </div>
 
           <div className="feature-card">
             <div className="feature-content">
-              <h3 className="text-accent">Strengthening Communities</h3>
-              <p>Empowering communities through awareness, support and togetherness.</p>
+              <h3 className="text-accent">{t('feat2Title')}</h3>
+              <p>{t('feat2Desc')}</p>
             </div>
           </div>
 
           <div className="feature-card">
             <div className="feature-content">
-              <h3>Inspiring Wellness</h3>
-              <p>Encouraging healthy habits for a fitter, happier and healthier life.</p>
+              <h3>{t('feat3Title')}</h3>
+              <p>{t('feat3Desc')}</p>
             </div>
           </div>
 
           <div className="feature-card">
             <div className="feature-content">
-              <h3 className="text-accent">Creating Impact</h3>
-              <p>Working towards a sustainable and healthier future for all.</p>
+              <h3 className="text-accent">{t('feat4Title')}</h3>
+              <p>{t('feat4Desc')}</p>
             </div>
           </div>
         </div>
@@ -134,14 +136,14 @@ const Home = ({ onOpenConnect }) => {
         <div className="home-shop-header">
           <div>
             <h2 className="h2 text-primary">
-              Our Organic <span className="text-accent">Haat</span>
+              {t('homeShopTitle1')}<span className="text-accent">{t('homeShopTitle2')}</span>
             </h2>
             <p className="text-muted mt-1">
-              Pure grains, cold-pressed oils, A2 bilona ghee, and spices sourced directly from trusted farmers &amp; sellers.
+              {t('homeShopDesc')}
             </p>
           </div>
           <Link to="/shop" className="btn btn-primary home-shop-btn">
-            <ShoppingBag size={18} /> Shop Now <ArrowRight size={18} />
+            <ShoppingBag size={18} /> {t('shopNow')} <ArrowRight size={18} />
           </Link>
         </div>
 
@@ -161,7 +163,7 @@ const Home = ({ onOpenConnect }) => {
                   />
                   {product.isOrganic && (
                     <span className="home-shop-badge">
-                      <Leaf size={12} /> Organic
+                      <Leaf size={12} /> {t('organicBadge')}
                     </span>
                   )}
                 </div>
@@ -185,7 +187,7 @@ const Home = ({ onOpenConnect }) => {
 
         <div className="home-shop-footer">
           <Link to="/shop" className="btn btn-primary home-shop-btn-lg">
-            Shop Now — Explore All Products <ArrowRight size={18} />
+            {t('shopNowExplore')} <ArrowRight size={18} />
           </Link>
         </div>
       </section>

@@ -6,23 +6,25 @@ import {
 import './About.css';
 import './Mission.css';
 import './Approach.css';
+import { useLanguage } from '../context/LanguageContext';
 
 const About = () => {
+  const { t } = useLanguage();
   return (
     <div id="about" className="about-container">
       {/* ── About Us Hero ── */}
       <section className="about-hero">
         <div className="container about-hero-inner">
           <div className="about-hero-content">
-            <h1 className="h1">About Us</h1>
+            <h1 className="h1">{t('aboutTitle')}</h1>
             <div className="title-divider">
               <span className="line"></span>
               <Leaf className="leaf-icon" size={24} />
               <span className="line"></span>
             </div>
-            <h2 className="h3 mt-4 text-primary">Building a Healthier, Transparent Food Ecosystem for India</h2>
+            <h2 className="h3 mt-4 text-primary">{t('aboutHeroSub')}</h2>
             <p className="mt-4 text-muted">
-              Healthify Haat is a movement to build a healthier and more transparent food ecosystem for India.
+              {t('aboutHeroDesc')}
             </p>
           </div>
           <div className="about-hero-bg">
@@ -46,11 +48,11 @@ const About = () => {
           </div>
 
           <div className="beliefs-content">
-            <h2 className="h2">Our Beliefs</h2>
+            <h2 className="h2">{t('beliefsTitle')}</h2>
             <div className="title-divider-small"></div>
 
             <p className="beliefs-intro text-muted">
-              We believe that every family deserves food they can trust, and every farmer and seller deserves recognition for the care and dedication behind what they grow and provide.
+              {t('beliefsIntro')}
             </p>
 
             <div className="belief-item">
@@ -58,7 +60,7 @@ const About = () => {
                 <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'var(--color-primary)' }}></i>
               </div>
               <p className="text-muted">
-                Today, consumers often don't know where their food comes from, while genuine farmers and sellers struggle to receive the identity, appreciation, and opportunities they truly deserve.
+                {t('belief1')}
               </p>
             </div>
 
@@ -67,7 +69,7 @@ const About = () => {
                 <i className="fa-regular fa-handshake" style={{ fontSize: '24px', color: 'var(--color-accent)' }}></i>
               </div>
               <p className="text-muted">
-                We believe this gap can be bridged through trust, transparency, and shared responsibility.
+                {t('belief2')}
               </p>
             </div>
           </div>
@@ -79,11 +81,11 @@ const About = () => {
         <section className="mission-header container">
           <div className="mission-title-wrapper">
             <Leaf className="title-leaf text-primary" size={24} />
-            <h2 className="h2">Our Mission</h2>
+            <h2 className="h2">{t('missionTitle')}</h2>
             <Leaf className="title-leaf text-primary" size={24} />
           </div>
           <p className="mission-intro text-muted">
-            To create a community where healthy living becomes a way of life not just a choice. Through awareness, education, and access to trusted chemical-free products, we aim to help people make informed decisions about their health while encouraging farming practices that protect our soil, our environment, and future generations.
+            {t('missionIntro')}
           </p>
         </section>
 
@@ -94,8 +96,8 @@ const About = () => {
                 <Sprout size={32} color="white" />
               </div>
             </div>
-            <h3 className="text-primary">Healthy Living</h3>
-            <p className="text-muted">Promoting natural and chemical-free food for better health.</p>
+            <h3 className="text-primary">{t('pillar1Title')}</h3>
+            <p className="text-muted">{t('pillar1Desc')}</p>
           </div>
 
           <div className="pillar-item">
@@ -104,8 +106,8 @@ const About = () => {
                 <HardHat size={32} color="white" />
               </div>
             </div>
-            <h3 className="text-accent">Empowering Farmers &amp; Sellers</h3>
-            <p className="text-muted">Supporting honest farmers and sellers and giving them the recognition they deserve.</p>
+            <h3 className="text-accent">{t('pillar2Title')}</h3>
+            <p className="text-muted">{t('pillar2Desc')}</p>
           </div>
 
           <div className="pillar-item">
@@ -114,8 +116,8 @@ const About = () => {
                 <Leaf size={32} color="white" />
               </div>
             </div>
-            <h3 className="text-primary">Sustainable Future</h3>
-            <p className="text-muted">Encouraging practices that protect our soil, environment and future.</p>
+            <h3 className="text-primary">{t('pillar3Title')}</h3>
+            <p className="text-muted">{t('pillar3Desc')}</p>
           </div>
 
           <div className="pillar-item">
@@ -124,25 +126,25 @@ const About = () => {
                 <Users size={32} color="white" />
               </div>
             </div>
-            <h3 className="text-accent">Stronger Together</h3>
-            <p className="text-muted">Bringing consumers, farmers, sellers and organizations together for positive change.</p>
+            <h3 className="text-accent">{t('pillar4Title')}</h3>
+            <p className="text-muted">{t('pillar4Desc')}</p>
           </div>
         </section>
 
         <section className="community-section container">
           <div className="community-card card">
             <div className="community-content">
-              <h2 className="h2 text-primary">More Than a Brand,</h2>
-              <h2 className="h2 text-accent">A Community</h2>
+              <h2 className="h2 text-primary">{t('communityTitle1')}</h2>
+              <h2 className="h2 text-accent">{t('communityTitle2')}</h2>
 
               <p className="community-text text-muted">
-                Healthify Haat is more than a brand. It is a community where conscious consumers, dedicated farmers, sellers, and responsible organizations come together with one common purpose - to create a healthier society, empower honest farmers and sellers, and build a future where trust is as important as the food on our plates.
+                {t('communityDesc')}
               </p>
 
               <div className="community-quote bg-green-light">
                 <Leaf className="quote-icon text-primary" size={24} />
                 <p className="text-primary">
-                  Together, we are not just changing the way food is sold, we are changing the way people connect with food, farmers, sellers, and health.
+                  {t('communityQuote')}
                 </p>
               </div>
             </div>
@@ -159,20 +161,20 @@ const About = () => {
         <section className="approach-hero container">
           <div className="approach-hero-content">
             <div className="approach-subtitle">
-              <span className="text-accent uppercase font-bold tracking-wider">OUR APPROACH</span>
+              <span className="text-accent uppercase font-bold tracking-wider">{t('approachEyebrow')}</span>
               <Leaf size={20} className="text-primary" />
             </div>
             <h2 className="h1 mt-2">
-              <span className="text-primary">We Work at</span><br />
-              <span className="text-accent">Ground Level</span>
+              <span className="text-primary">{t('approachTitle1')}</span><br />
+              <span className="text-accent">{t('approachTitle2')}</span>
             </h2>
-            <h3 className="h3 mt-2 text-primary">With Farmers &amp; Sellers. For Consumers. Together.</h3>
+            <h3 className="h3 mt-2 text-primary">{t('approachSub')}</h3>
 
             <p className="mt-4 text-muted">
-              We work closely with farmers and sellers at every step - from knowing their challenges to supporting natural and sustainable farming practices. By building strong relationships and understanding their needs, we help them grow better and live with dignity.
+              {t('approachP1')}
             </p>
             <p className="mt-2 text-muted">
-              At the same time, we empower consumers with the right knowledge and access to truly chemical-free products, ensuring transparency, trust, and better health for every family.
+              {t('approachP2')}
             </p>
           </div>
 
@@ -221,8 +223,8 @@ const About = () => {
             <div className="step-icon">
               <HandHeart size={24} color="white" />
             </div>
-            <h3 className="text-primary mt-2">Understanding Farmers &amp; Sellers</h3>
-            <p className="text-sm text-muted">We listen, learn and understand the real needs and challenges of farmers and sellers.</p>
+            <h3 className="text-primary mt-2">{t('step1Title')}</h3>
+            <p className="text-sm text-muted">{t('step1Desc')}</p>
           </div>
 
           <div className="step-card">
@@ -230,8 +232,8 @@ const About = () => {
             <div className="step-icon">
               <Presentation size={24} color="white" />
             </div>
-            <h3 className="text-primary mt-2">Training &amp; Guidance</h3>
-            <p className="text-sm text-muted">We provide knowledge and resources for natural and sustainable farming.</p>
+            <h3 className="text-primary mt-2">{t('step2Title')}</h3>
+            <p className="text-sm text-muted">{t('step2Desc')}</p>
           </div>
 
           <div className="step-card">
@@ -239,8 +241,8 @@ const About = () => {
             <div className="step-icon">
               <PackageOpen size={24} color="white" />
             </div>
-            <h3 className="text-primary mt-2">Bringing Goodness to You</h3>
-            <p className="text-sm text-muted">We connect healthy, chemical-free produce from farms to your homes.</p>
+            <h3 className="text-primary mt-2">{t('step3Title')}</h3>
+            <p className="text-sm text-muted">{t('step3Desc')}</p>
           </div>
 
           <div className="step-card">
@@ -248,8 +250,8 @@ const About = () => {
             <div className="step-icon">
               <Heart size={24} color="white" />
             </div>
-            <h3 className="text-primary mt-2">Healthier Families</h3>
-            <p className="text-sm text-muted">We help families make better food choices for a healthier tomorrow.</p>
+            <h3 className="text-primary mt-2">{t('step4Title')}</h3>
+            <p className="text-sm text-muted">{t('step4Desc')}</p>
           </div>
         </section>
 
@@ -270,8 +272,8 @@ const About = () => {
                 </div>
                 <div>
                   <h3 className="text-primary h3">100+</h3>
-                  <p className="text-sm font-bold text-dark">Farmers &amp; Sellers Connected</p>
-                  <p className="text-xs text-muted">Partnering with dedicated farmers and sellers across India.</p>
+                  <p className="text-sm font-bold text-dark">{t('statsConnectedTitle')}</p>
+                  <p className="text-xs text-muted">{t('statsConnectedDesc')}</p>
                 </div>
               </div>
 
@@ -280,8 +282,8 @@ const About = () => {
                   <Leaf size={32} className="text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-primary h3">Growing Together</h3>
-                  <p className="text-xs text-muted mt-1">Creating a sustainable and healthy future for all.</p>
+                  <h3 className="text-primary h3">{t('statsGrowingTitle')}</h3>
+                  <p className="text-xs text-muted mt-1">{t('statsGrowingDesc')}</p>
                 </div>
               </div>
             </div>

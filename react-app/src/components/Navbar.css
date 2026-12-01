@@ -183,6 +183,27 @@
   }
 }
 
+.nav-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid #d4e3d3;
+  background: #f4faf3;
+  color: var(--color-primary, #1d5624);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-lang-btn:hover {
+  background: var(--color-primary, #1d5624);
+  color: #ffffff;
+  border-color: var(--color-primary, #1d5624);
+}
+
 /* User & Logout Action in Navbar */
 .nav-user-actions {
   display: flex;

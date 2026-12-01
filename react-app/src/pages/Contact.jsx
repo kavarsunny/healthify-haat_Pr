@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Camera, Send, Leaf } from 'lucide-react';
 import { GUJARAT_CITIES, buildConnectWhatsAppUrl } from '../utils/connect';
+import { useLanguage } from '../context/LanguageContext';
 import './Contact.css';
 
 const Contact = () => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -40,18 +42,18 @@ const Contact = () => {
             <Leaf size={20} className="text-primary" />
           </div>
           <h1 className="h1 text-primary">
-            Contact &amp; <span className="text-accent">Connect</span>
+            {t('contactTitle1')}<span className="text-accent">{t('contactTitle2')}</span>
           </h1>
-          <h2 className="h3 mt-2 text-primary">We'd Love to Hear From You!</h2>
+          <h2 className="h3 mt-2 text-primary">{t('contactSub')}</h2>
           <p className="mt-4 text-muted">
-            Have a question, want to register as a buyer, seller, or farmer, or just want to say hello? Reach out or send us a message directly below.
+            {t('contactDesc')}
           </p>
 
           <div className="contact-hero-card bg-green-light mt-4">
             <div className="c-icon-wrap bg-primary">
               <Leaf size={24} color="white" />
             </div>
-            <p className="font-bold text-dark">Together, let's build a healthier and stronger community.</p>
+            <p className="font-bold text-dark">{t('contactBanner')}</p>
           </div>
         </div>
 
@@ -67,16 +69,16 @@ const Contact = () => {
           {/* Connect With Us Form Card (merged) */}
           <div className="contact-card">
             <h3 className="h3 mb-2 flex items-center gap-2">
-              Connect With Us <Leaf size={20} className="text-primary" />
+              {t('connectFormTitle')} <Leaf size={20} className="text-primary" />
             </h3>
             <p className="text-sm text-muted mb-4">
-              Fill out the form below to connect as a Buyer or Seller/Farmer via WhatsApp.
+              {t('connectFormSub')}
             </p>
 
             <form onSubmit={handleSubmit} className="contact-connect-form">
               <div className="contact-form-row">
                 <div className="contact-form-group">
-                  <label htmlFor="contact-name">Full Name *</label>
+                  <label htmlFor="contact-name">{t('fullName')}</label>
                   <input
                     type="text"
                     id="contact-name"
@@ -84,12 +86,12 @@ const Contact = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="Your full name"
+                    placeholder={t('fullName')}
                   />
                 </div>
 
                 <div className="contact-form-group">
-                  <label htmlFor="contact-phone">Phone Number *</label>
+                  <label htmlFor="contact-phone">{t('phoneLabel')}</label>
                   <input
                     type="tel"
                     id="contact-phone"
@@ -104,7 +106,7 @@ const Contact = () => {
 
               <div className="contact-form-row">
                 <div className="contact-form-group">
-                  <label htmlFor="contact-email">Email Address</label>
+                  <label htmlFor="contact-email">{t('emailLabel')}</label>
                   <input
                     type="email"
                     id="contact-email"
@@ -116,7 +118,7 @@ const Contact = () => {
                 </div>
 
                 <div className="contact-form-group">
-                  <label htmlFor="contact-city">City (Gujarat) *</label>
+                  <label htmlFor="contact-city">{t('cityLabel')}</label>
                   <select
                     id="contact-city"
                     name="city"
@@ -124,7 +126,7 @@ const Contact = () => {
                     value={formData.city}
                     onChange={handleChange}
                   >
-                    <option value="" disabled>Select your city</option>
+                    <option value="" disabled>{t('selectCity')}</option>
                     {GUJARAT_CITIES.map(city => (
                       <option key={city} value={city}>{city}</option>
                     ))}
@@ -133,7 +135,7 @@ const Contact = () => {
               </div>
 
               <div className="contact-form-group">
-                <label htmlFor="contact-type">I am a *</label>
+                <label htmlFor="contact-type">{t('iAmALabel')}</label>
                 <select
                   id="contact-type"
                   name="type"
@@ -148,7 +150,7 @@ const Contact = () => {
               </div>
 
               <div className="contact-form-group">
-                <label htmlFor="contact-inquiry">Your Inquiry *</label>
+                <label htmlFor="contact-inquiry">{t('inquiryLabel')}</label>
                 <textarea
                   id="contact-inquiry"
                   name="inquiry"
@@ -156,19 +158,19 @@ const Contact = () => {
                   rows="3"
                   value={formData.inquiry}
                   onChange={handleChange}
-                  placeholder="How can we help you?"
+                  placeholder={t('inquiryPlaceholder')}
                 />
               </div>
 
               <button type="submit" className="btn btn-primary w-full mt-2">
-                Submit via WhatsApp <Send size={18} />
+                {t('submitWhatsApp')} <Send size={18} />
               </button>
             </form>
           </div>
 
           {/* Get in Touch Card */}
           <div className="contact-card mt-4">
-            <h3 className="h3 mb-4 flex items-center gap-2">Get in Touch <Leaf size={20} className="text-primary" /></h3>
+            <h3 className="h3 mb-4 flex items-center gap-2">{t('getInTouch')} <Leaf size={20} className="text-primary" /></h3>
 
             <div className="contact-info-list">
               <div className="contact-info-item bg-green-light">

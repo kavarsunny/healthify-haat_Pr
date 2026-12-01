@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { User, Menu, X, LogOut } from 'lucide-react';
+import { User, Menu, X, LogOut, Globe } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Navbar.css';
 
 const Navbar = ({ onOpenConnect }) => {
   const { user, logout } = useAuth();
+  const { lang, openLangPopup, t } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -46,11 +48,20 @@ const Navbar = ({ onOpenConnect }) => {
         
         {/* Desktop Navigation */}
         <nav className="nav-links">
-          <a href="#home">Home</a>
-          <a href="/shop">Shop</a>
-          <a href="/orders">Orders</a>
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact &amp; Connect</a>
+          <a href="#home">{t('navHome')}</a>
+          <a href="/shop">{t('navShop')}</a>
+          <a href="/orders">{t('navOrders')}</a>
+          <a href="#about">{t('navAbout')}</a>
+          <a href="#contact">{t('navContact')}</a>
+          <button
+            type="button"
+            onClick={openLangPopup}
+            className="nav-lang-btn"
+            title="Change Language"
+          >
+            <Globe size={15} />
+            <span>{lang === 'hi' ? 'हिंदी' : lang === 'gu' ? 'ગુજરાતી' : 'EN'}</span>
+          </button>
 
           {user ? (
             <div className="nav-user-actions">
@@ -59,11 +70,11 @@ const Navbar = ({ onOpenConnect }) => {
               )}
               <button onClick={logout} className="nav-logout-btn" title="Log Out">
                 <LogOut size={15} />
-                <span>Logout</span>
+                <span>{t('navLogout')}</span>
               </button>
             </div>
           ) : (
-            <a href="/login" className="nav-login-link">Login</a>
+            <a href="/login" className="nav-login-link">{t('navLogin')}</a>
           )}
         </nav>
 
@@ -77,11 +88,20 @@ const Navbar = ({ onOpenConnect }) => {
       {/* Mobile Navigation Overlay */}
       <div className={`mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
         <nav className="mobile-nav-links">
-          <a href="#home" onClick={closeMobileMenu}>Home</a>
-          <a href="/shop" onClick={closeMobileMenu}>Shop</a>
-          <a href="/orders" onClick={closeMobileMenu}>Orders</a>
-          <a href="#about" onClick={closeMobileMenu}>About Us</a>
-          <a href="#contact" onClick={closeMobileMenu}>Contact &amp; Connect</a>
+          <a href="#home" onClick={closeMobileMenu}>{t('navHome')}</a>
+          <a href="/shop" onClick={closeMobileMenu}>{t('navShop')}</a>
+          <a href="/orders" onClick={closeMobileMenu}>{t('navOrders')}</a>
+          <a href="#about" onClick={closeMobileMenu}>{t('navAbout')}</a>
+          <a href="#contact" onClick={closeMobileMenu}>{t('navContact')}</a>
+          <button
+            type="button"
+            onClick={() => { openLangPopup(); closeMobileMenu(); }}
+            className="nav-lang-btn"
+            style={{ alignSelf: 'flex-start' }}
+          >
+            <Globe size={15} />
+            <span>{lang === 'hi' ? 'भाषा: हिंदी' : lang === 'gu' ? 'ભાષા: ગુજરાતી' : 'Language: English'}</span>
+          </button>
           {user ? (
             <>
               {user.role === 'superuser' && (
@@ -92,11 +112,11 @@ const Navbar = ({ onOpenConnect }) => {
                 className="btn btn-logout-mobile"
                 style={{ marginTop: '0.5rem', padding: '0.7rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
               >
-                <LogOut size={16} /> Logout ({user.name?.split(' ')[0]})
+                <LogOut size={16} /> {t('navLogout')} ({user.name?.split(' ')[0]})
               </button>
             </>
           ) : (
-            <a href="/login" onClick={closeMobileMenu} style={{ fontWeight: 600 }}>Login</a>
+            <a href="/login" onClick={closeMobileMenu} style={{ fontWeight: 600 }}>{t('navLogin')}</a>
           )}
         </nav>
       </div>

@@ -1,9 +1,11 @@
 import React from 'react';
 import { Phone, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import './Footer.css';
 
 const Footer = () => {
+  const { t } = useLanguage();
   return (
     <footer className="footer-container premium-footer">
       <div className="container footer-grid">
@@ -35,7 +37,7 @@ const Footer = () => {
 
         {/* Social & Email Section */}
         <div className="footer-social-section">
-          <h3 className="footer-heading">Connect With Us</h3>
+          <h3 className="footer-heading">{t('footerConnect')}</h3>
           
           <a href="mailto:healthifyhaat@gmail.com" className="social-link">
             <div className="social-icon-wrapper">
@@ -60,8 +62,8 @@ const Footer = () => {
         <div className="footer-qr-section">
           <div className="qr-card glass-panel">
             <div className="qr-card-content">
-              <h3 className="qr-title">Join Our Community</h3>
-              <p className="qr-subtitle">Scan to discover more</p>
+              <h3 className="qr-title">{t('footerCommunity')}</h3>
+              <p className="qr-subtitle">{t('footerScan')}</p>
             </div>
             <div className="qr-image-wrapper">
               <a href="https://chat.whatsapp.com/JxIsmiEVuDuFKXYO2Dl01h" target="_blank" rel="noopener noreferrer">
@@ -78,8 +80,8 @@ const Footer = () => {
         <div className="container flex justify-between items-center copyright-inner">
           <p>&copy; {new Date().getFullYear()} Healthify Haat. All rights reserved.</p>
           <div className="copyright-links">
-            <Link to="/privacy">Privacy Policy</Link>
-            <Link to="/terms">Terms of Service</Link>
+            <Link to="/privacy">{t('privacyPolicy')}</Link>
+            <Link to="/terms">{t('termsOfService')}</Link>
           </div>
         </div>
       </div>

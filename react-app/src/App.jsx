@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ConnectModal from './components/ConnectModal';
 import BrandLoader from './components/BrandLoader';
+import LanguagePopup from './components/LanguagePopup';
 import Home from './pages/Home';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -18,6 +19,7 @@ import Admin from './pages/Admin';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 // ── Protected Route ───────────────────────────────────────────
 const ProtectedRoute = ({ children, role }) => {
@@ -112,15 +114,18 @@ function AppInner() {
 // ── Root App ─────────────────────────────────────────────────
 function App() {
   return (
-    <AuthProvider>
-      <CartProvider>
-        <WishlistProvider>
-          <Router>
-            <AppInner />
-          </Router>
-        </WishlistProvider>
-      </CartProvider>
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <Router>
+              <LanguagePopup />
+              <AppInner />
+            </Router>
+          </WishlistProvider>
+        </CartProvider>
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 
