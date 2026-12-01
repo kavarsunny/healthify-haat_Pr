@@ -70,6 +70,7 @@ const Shop = () => {
           image: c.image || '/image/hero-v-shape.jpg'
         })));
       }
+    }).catch(() => {});
     authFetch('/farmers').then(res => {
       if (res?.success && Array.isArray(res.data)) {
         setSellers(res.data);
