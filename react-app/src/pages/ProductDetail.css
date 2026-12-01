@@ -241,13 +241,74 @@
   }
 }
 
-/* Product Image Area */
+/* Product Image Area (Amazon-style 4-image gallery) */
 .pd-image-section {
   width: 100%;
 }
 
+.pd-gallery {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+}
+
+.pd-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.pd-thumb-btn {
+  padding: 0;
+  border: 2px solid var(--hh-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.pd-thumb-btn:hover {
+  border-color: var(--hh-green);
+}
+
+.pd-thumb-btn.active {
+  border-color: var(--hh-green);
+  box-shadow: 0 0 0 2px rgba(15, 89, 47, 0.18);
+}
+
+.pd-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .pd-gallery {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .pd-thumbs {
+    display: flex;
+    flex-direction: column;
+    width: 72px;
+    flex-shrink: 0;
+    gap: 0.65rem;
+  }
+
+  .pd-thumb-btn {
+    width: 72px;
+    height: 72px;
+  }
+}
+
 .pd-main-img {
   position: relative;
+  flex: 1;
   width: 100%;
   aspect-ratio: 1 / 1;
   background: #ffffff;

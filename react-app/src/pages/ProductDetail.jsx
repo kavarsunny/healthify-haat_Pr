@@ -19,6 +19,7 @@ const ProductDetail = () => {
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [qty, setQty] = useState(1);
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
@@ -27,6 +28,7 @@ const ProductDetail = () => {
   const isWishlisted = isInWishlist(productId);
 
   useEffect(() => {
+    setActiveImgIdx(0);
     const fetch = async () => {
       const data = await authFetch(`/products/${productId}`);
       if (data.success) setProduct(data.data);
@@ -82,6 +84,23 @@ const ProductDetail = () => {
 
   const waUrl = `https://wa.me/919016011150?text=${encodeURIComponent(product.whatsappMessage || `I'm interested in ${product.name} (${product.productId})`)}`;
 
+  const baseImages = (product.images || []).filter(Boolean);
+  const fallbackExtras = [
+    baseImages[0] || '/image/sharbati-wheat.jpg',
+    '/image/farmer-hands.png',
+    '/image/home-grains.png',
+    '/image/hero-v-shape.jpg'
+  ];
+  const galleryImages = [...baseImages];
+  for (const extra of fallbackExtras) {
+    if (galleryImages.length >= 4) break;
+    if (!galleryImages.includes(extra)) galleryImages.push(extra);
+  }
+  while (galleryImages.length < 4) {
+    galleryImages.push(baseImages[0] || '/image/sharbati-wheat.jpg');
+  }
+  const activeImage = galleryImages[activeImgIdx] || galleryImages[0];
+
   return (
     <div className="pd-page">
       {/* Toast Notification */}
@@ -122,24 +141,49 @@ const ProductDetail = () => {
       {/* ── Main Product Content ── */}
       <main className="pd-container pd-content">
         <div className="pd-layout">
-          {/* Product Image Section */}
+          {/* Product Image Section (Amazon-style 4-image gallery) */}
           <div className="pd-image-section">
-            <div className="pd-main-img">
-              {product.images?.[0] ? (
-                <img src={product.images[0]} alt={product.name} />
-              ) : (
-                <div className="pd-img-ph"><Leaf size={72} /></div>
-              )}
-              {discount > 0 && <div className="pd-discount-badge">{discount}% OFF</div>}
-              <button
-                type="button"
-                className={`pd-floating-heart ${isWishlisted ? 'liked' : ''}`}
-                onClick={() => product && toggleWishlist(product)}
-                title={isWishlisted ? 'Saved in Wishlist' : 'Add to Wishlist'}
-                aria-label="Save to Wishlist"
-              >
-                <Heart size={18} fill={isWishlisted ? '#ef4444' : 'none'} color={isWishlisted ? '#ef4444' : '#6b7280'} />
-              </button>
+            <div className="pd-gallery">
+              <div className="pd-thumbs" role="list" aria-label="Product images">
+                {galleryImages.slice(0, 4).map((imgUrl, idx) => (
+                  <button
+                    key={`${imgUrl}-${idx}`}
+                    type="button"
+                    className={`pd-thumb-btn ${activeImgIdx === idx ? 'active' : ''}`}
+                    onClick={() => setActiveImgIdx(idx)}
+                    onMouseEnter={() => setActiveImgIdx(idx)}
+                    aria-label={`View image ${idx + 1}`}
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${product.name} view ${idx + 1}`}
+                      onError={(e) => { e.currentTarget.src = '/image/sharbati-wheat.jpg'; }}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div className="pd-main-img">
+                {activeImage ? (
+                  <img
+                    src={activeImage}
+                    alt={product.name}
+                    onError={(e) => { e.currentTarget.src = '/image/sharbati-wheat.jpg'; }}
+                  />
+                ) : (
+                  <div className="pd-img-ph"><Leaf size={72} /></div>
+                )}
+                {discount > 0 && <div className="pd-discount-badge">{discount}% OFF</div>}
+                <button
+                  type="button"
+                  className={`pd-floating-heart ${isWishlisted ? 'liked' : ''}`}
+                  onClick={() => product && toggleWishlist(product)}
+                  title={isWishlisted ? 'Saved in Wishlist' : 'Add to Wishlist'}
+                  aria-label="Save to Wishlist"
+                >
+                  <Heart size={18} fill={isWishlisted ? '#ef4444' : 'none'} color={isWishlisted ? '#ef4444' : '#6b7280'} />
+                </button>
+              </div>
             </div>
           </div>
 

@@ -442,9 +442,15 @@ const OrdersTable = ({ orders, onRefresh, authFetch }) => {
 };
 
 const AddProductModal = ({ farmers, authFetch, onClose, onSuccess }) => {
-  const [form, setForm] = useState({ name: '', description: '', category: 'grains', farmerId: farmers[0]?.farmerId || '', 'price.mrp': '', 'price.selling': '', 'price.unit': 'kg', 'stock.quantity': '', isOrganic: false, isFeatured: false });
+  const [form, setForm] = useState({ name: '', description: '', category: 'grains', farmerId: farmers[0]?.farmerId || '', 'price.mrp': '', 'price.selling': '', 'price.unit': 'kg', 'stock.quantity': '', images: ['', '', '', ''], isOrganic: false, isFeatured: false });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const updateImageAt = (index, value) => {
+    const next = [...form.images];
+    next[index] = value;
+    setForm({ ...form, images: next });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -456,6 +462,7 @@ const AddProductModal = ({ farmers, authFetch, onClose, onSuccess }) => {
       farmerId: form.farmerId,
       isOrganic: form.isOrganic,
       isFeatured: form.isFeatured,
+      images: form.images.map(url => url.trim()).filter(Boolean),
       price: { mrp: Number(form['price.mrp']), selling: Number(form['price.selling']), unit: form['price.unit'] },
       stock: { quantity: Number(form['stock.quantity']), unit: form['price.unit'] }
     };
@@ -489,6 +496,14 @@ const AddProductModal = ({ farmers, authFetch, onClose, onSuccess }) => {
             </select>
           </div>
           <input id="ap-stock" type="number" required placeholder="Stock Quantity" value={form['stock.quantity']} onChange={e => setForm({ ...form, 'stock.quantity': e.target.value })} />
+          <div className="modal-row">
+            <input placeholder="Image 1 URL (Main)" value={form.images[0]} onChange={e => updateImageAt(0, e.target.value)} />
+            <input placeholder="Image 2 URL" value={form.images[1]} onChange={e => updateImageAt(1, e.target.value)} />
+          </div>
+          <div className="modal-row">
+            <input placeholder="Image 3 URL" value={form.images[2]} onChange={e => updateImageAt(2, e.target.value)} />
+            <input placeholder="Image 4 URL" value={form.images[3]} onChange={e => updateImageAt(3, e.target.value)} />
+          </div>
           <div className="modal-checks">
             <label><input type="checkbox" id="ap-organic" checked={form.isOrganic} onChange={e => setForm({ ...form, isOrganic: e.target.checked })} /> Organic</label>
             <label><input type="checkbox" id="ap-featured" checked={form.isFeatured} onChange={e => setForm({ ...form, isFeatured: e.target.checked })} /> Featured</label>
