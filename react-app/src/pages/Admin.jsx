@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import BrandLoader from '../components/BrandLoader';
+import ImageUploader from '../components/ImageUploader';
 import './Admin.css';
 
 const Admin = () => {
@@ -643,12 +644,12 @@ const ProductFormModal = ({ initial, farmers, categories, authFetch, onClose, on
           <input id="ap-stock" type="number" required placeholder="Stock Quantity" value={form['stock.quantity']} onChange={e => setForm({ ...form, 'stock.quantity': e.target.value })} />
           <div className="modal-field-label">Product Images (4 Amazon-style Gallery Photos)</div>
           <div className="modal-row">
-            <input placeholder="Image 1 URL (Main)" value={form.images[0]} onChange={e => updateImageAt(0, e.target.value)} />
-            <input placeholder="Image 2 URL" value={form.images[1]} onChange={e => updateImageAt(1, e.target.value)} />
+            <ImageUploader label="Image 1 (Main)" value={form.images[0]} onChange={val => updateImageAt(0, val)} folder="healthify-haat/products" />
+            <ImageUploader label="Image 2" value={form.images[1]} onChange={val => updateImageAt(1, val)} folder="healthify-haat/products" />
           </div>
           <div className="modal-row">
-            <input placeholder="Image 3 URL" value={form.images[2]} onChange={e => updateImageAt(2, e.target.value)} />
-            <input placeholder="Image 4 URL" value={form.images[3]} onChange={e => updateImageAt(3, e.target.value)} />
+            <ImageUploader label="Image 3" value={form.images[2]} onChange={val => updateImageAt(2, val)} folder="healthify-haat/products" />
+            <ImageUploader label="Image 4" value={form.images[3]} onChange={val => updateImageAt(3, val)} folder="healthify-haat/products" />
           </div>
           <div className="modal-checks">
             <label><input type="checkbox" id="ap-organic" checked={form.isOrganic} onChange={e => setForm({ ...form, isOrganic: e.target.checked })} /> Organic</label>
@@ -746,15 +747,15 @@ const SellerFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
             value={form.bio}
             onChange={e => setForm({ ...form, bio: e.target.value })}
           />
-          <input placeholder="Owner Photo URL" value={form.photo} onChange={e => setForm({ ...form, photo: e.target.value })} />
-          <div className="modal-field-label">Seller Product Photos (Min. 4 IMG URLs)</div>
+          <ImageUploader label="Owner Photo" value={form.photo} onChange={val => setForm({ ...form, photo: val })} folder="healthify-haat/sellers" />
+          <div className="modal-field-label">Seller Product Photos (Min. 4 Photos from Device)</div>
           <div className="modal-row">
-            <input placeholder="Product Photo 1 URL" value={form.productPhotos[0]} onChange={e => updateProductPhotoAt(0, e.target.value)} />
-            <input placeholder="Product Photo 2 URL" value={form.productPhotos[1]} onChange={e => updateProductPhotoAt(1, e.target.value)} />
+            <ImageUploader label="Product Photo 1" value={form.productPhotos[0]} onChange={val => updateProductPhotoAt(0, val)} folder="healthify-haat/sellers" />
+            <ImageUploader label="Product Photo 2" value={form.productPhotos[1]} onChange={val => updateProductPhotoAt(1, val)} folder="healthify-haat/sellers" />
           </div>
           <div className="modal-row">
-            <input placeholder="Product Photo 3 URL" value={form.productPhotos[2]} onChange={e => updateProductPhotoAt(2, e.target.value)} />
-            <input placeholder="Product Photo 4 URL" value={form.productPhotos[3]} onChange={e => updateProductPhotoAt(3, e.target.value)} />
+            <ImageUploader label="Product Photo 3" value={form.productPhotos[2]} onChange={val => updateProductPhotoAt(2, val)} folder="healthify-haat/sellers" />
+            <ImageUploader label="Product Photo 4" value={form.productPhotos[3]} onChange={val => updateProductPhotoAt(3, val)} folder="healthify-haat/sellers" />
           </div>
           <div className="modal-actions">
             <button type="button" onClick={onClose} className="modal-cancel-btn">Cancel</button>
@@ -800,7 +801,7 @@ const CategoryFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
         <form onSubmit={handleSubmit} className="modal-form">
           <input required placeholder="Category Name (e.g. Millets)" value={form.label} onChange={e => setForm({ ...form, label: e.target.value })} />
           <input placeholder="Slug (e.g. millets — auto if blank)" value={form.slug} onChange={e => setForm({ ...form, slug: e.target.value })} />
-          <input placeholder="Category Banner Image URL" value={form.image} onChange={e => setForm({ ...form, image: e.target.value })} />
+          <ImageUploader label="Category Banner Photo" value={form.image} onChange={val => setForm({ ...form, image: val })} folder="healthify-haat/categories" />
           <input type="number" placeholder="Sort Order" value={form.order} onChange={e => setForm({ ...form, order: Number(e.target.value) })} />
           <div className="modal-checks">
             <label><input type="checkbox" checked={form.isActive} onChange={e => setForm({ ...form, isActive: e.target.checked })} /> Active on Shop</label>
@@ -856,7 +857,7 @@ const MediaFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
             <option value="promo">Promo Popup</option>
             <option value="product-banner">Product Banner</option>
           </select>
-          <input required placeholder="Image URL (e.g. /image/hero-v-shape.jpg or https://...)" value={form.imageUrl} onChange={e => setForm({ ...form, imageUrl: e.target.value })} />
+          <ImageUploader label="Banner / Website Photo *" value={form.imageUrl} onChange={val => setForm({ ...form, imageUrl: val })} folder="healthify-haat/banners" />
           <input placeholder="Optional Link URL (e.g. /shop)" value={form.linkUrl} onChange={e => setForm({ ...form, linkUrl: e.target.value })} />
           <div className="modal-checks">
             <label><input type="checkbox" checked={form.isActive} onChange={e => setForm({ ...form, isActive: e.target.checked })} /> Active</label>
