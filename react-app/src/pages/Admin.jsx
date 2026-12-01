@@ -64,7 +64,7 @@ const Admin = () => {
           {[
             { key: 'dashboard', icon: <BarChart2 size={18} />, label: 'Dashboard' },
             { key: 'products', icon: <Package size={18} />, label: 'Products' },
-            { key: 'farmers', icon: <Leaf size={18} />, label: 'Farmers' },
+            { key: 'farmers', icon: <Leaf size={18} />, label: 'Farmers & Sellers' },
             { key: 'orders', icon: <ShoppingBag size={18} />, label: 'Orders' },
           ].map(item => (
             <button
@@ -114,7 +114,7 @@ const Admin = () => {
               <StatCard icon={<Users size={24} />} label="Customers" value={dashboard.stats.users} color="#1d5624" />
               <StatCard icon={<Package size={24} />} label="Products" value={dashboard.stats.products} color="#c65f29" />
               <StatCard icon={<ShoppingBag size={24} />} label="Orders" value={dashboard.stats.orders} color="#7c3aed" />
-              <StatCard icon={<Leaf size={24} />} label="Farmers" value={dashboard.stats.farmers} color="#0891b2" />
+              <StatCard icon={<Leaf size={24} />} label="Farmers & Sellers" value={dashboard.stats.farmers} color="#0891b2" />
             </div>
             <div className="revenue-card">
               <h3>Confirmed Revenue</h3>
@@ -143,7 +143,7 @@ const Admin = () => {
                     <th>Category</th>
                     <th>Price</th>
                     <th>Stock</th>
-                    <th>Farmer</th>
+                    <th>Farmer / Seller</th>
                     <th>Status</th>
                   </tr>
                 </thead>
@@ -169,15 +169,15 @@ const Admin = () => {
         {tab === 'farmers' && (
           <div>
             <div className="admin-tab-header">
-              <h1 className="admin-page-title">Farmers</h1>
+              <h1 className="admin-page-title">Farmers &amp; Sellers</h1>
               <button id="add-farmer-btn" className="admin-add-btn" onClick={() => setShowAddFarmer(true)}>
-                <Plus size={16} /> Add Farmer
+                <Plus size={16} /> Add Farmer / Seller
               </button>
             </div>
             <div className="admin-table-wrap">
               <table className="admin-table">
                 <thead>
-                  <tr><th>Farmer ID</th><th>Name</th><th>Location</th><th>Farming Type</th><th>Phone</th></tr>
+                  <tr><th>ID</th><th>Name</th><th>Location</th><th>Farming Type</th><th>Phone</th></tr>
                 </thead>
                 <tbody>
                   {farmers.map(f => (
@@ -535,10 +535,10 @@ const AddFarmerModal = ({ authFetch, onClose, onSuccess }) => {
   return (
     <div className="modal-overlay">
       <div className="modal-card">
-        <h2>Add New Farmer</h2>
+        <h2>Add New Farmer / Seller</h2>
         {error && <div className="modal-error">{error}</div>}
         <form onSubmit={handleSubmit} className="modal-form">
-          <input id="af-name" required placeholder="Farmer Name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+          <input id="af-name" required placeholder="Farmer / Seller Name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           <input id="af-phone" placeholder="Phone Number" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
           <div className="modal-row">
             <input id="af-village" placeholder="Village" value={form.village} onChange={e => setForm({ ...form, village: e.target.value })} />
@@ -550,10 +550,10 @@ const AddFarmerModal = ({ authFetch, onClose, onSuccess }) => {
             <option value="natural">Natural</option>
             <option value="conventional">Conventional</option>
           </select>
-          <textarea id="af-bio" placeholder="Bio / About the farmer" value={form.bio} onChange={e => setForm({ ...form, bio: e.target.value })} />
+          <textarea id="af-bio" placeholder="Bio / About the farmer or seller" value={form.bio} onChange={e => setForm({ ...form, bio: e.target.value })} />
           <div className="modal-actions">
             <button type="button" onClick={onClose} className="modal-cancel-btn">Cancel</button>
-            <button type="submit" id="af-submit" className="modal-submit-btn" disabled={loading}>{loading ? 'Saving...' : 'Add Farmer'}</button>
+            <button type="submit" id="af-submit" className="modal-submit-btn" disabled={loading}>{loading ? 'Saving...' : 'Add Farmer / Seller'}</button>
           </div>
         </form>
       </div>

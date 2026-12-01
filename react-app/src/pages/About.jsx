@@ -39,7 +39,7 @@ const About = () => {
             <img src="/image/image-copy-2.png" alt="Grains field" className="grains-img" />
             <div className="beliefs-badge bg-primary">
               <p>Trust in Food.</p>
-              <p>Respect for Farmers.</p>
+              <p>Respect for Farmers &amp; Sellers.</p>
               <p>Healthier Future.</p>
               <Leaf size={24} className="badge-icon" />
             </div>
@@ -50,7 +50,7 @@ const About = () => {
             <div className="title-divider-small"></div>
 
             <p className="beliefs-intro text-muted">
-              We believe that every family deserves food they can trust, and every farmer deserves recognition for the care and dedication behind what they grow.
+              We believe that every family deserves food they can trust, and every farmer and seller deserves recognition for the care and dedication behind what they grow and provide.
             </p>
 
             <div className="belief-item">
@@ -58,7 +58,7 @@ const About = () => {
                 <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'var(--color-primary)' }}></i>
               </div>
               <p className="text-muted">
-                Today, consumers often don't know where their food comes from, while genuine farmers struggle to receive the identity, appreciation, and opportunities they truly deserve.
+                Today, consumers often don't know where their food comes from, while genuine farmers and sellers struggle to receive the identity, appreciation, and opportunities they truly deserve.
               </p>
             </div>
 
@@ -104,8 +104,8 @@ const About = () => {
                 <HardHat size={32} color="white" />
               </div>
             </div>
-            <h3 className="text-accent">Empowering Farmers</h3>
-            <p className="text-muted">Supporting honest farmers and giving them the recognition they deserve.</p>
+            <h3 className="text-accent">Empowering Farmers &amp; Sellers</h3>
+            <p className="text-muted">Supporting honest farmers and sellers and giving them the recognition they deserve.</p>
           </div>
 
           <div className="pillar-item">
@@ -125,7 +125,7 @@ const About = () => {
               </div>
             </div>
             <h3 className="text-accent">Stronger Together</h3>
-            <p className="text-muted">Bringing consumers, farmers and organizations together for positive change.</p>
+            <p className="text-muted">Bringing consumers, farmers, sellers and organizations together for positive change.</p>
           </div>
         </section>
 
@@ -136,13 +136,13 @@ const About = () => {
               <h2 className="h2 text-accent">A Community</h2>
 
               <p className="community-text text-muted">
-                Healthify Haat is more than a brand. It is a community where conscious consumers, dedicated farmers, and responsible organizations come together with one common purpose - to create a healthier society, empower honest farmers, and build a future where trust is as important as the food on our plates.
+                Healthify Haat is more than a brand. It is a community where conscious consumers, dedicated farmers, sellers, and responsible organizations come together with one common purpose - to create a healthier society, empower honest farmers and sellers, and build a future where trust is as important as the food on our plates.
               </p>
 
               <div className="community-quote bg-green-light">
                 <Leaf className="quote-icon text-primary" size={24} />
                 <p className="text-primary">
-                  Together, we are not just changing the way food is sold, we are changing the way people connect with food, farmers, and health.
+                  Together, we are not just changing the way food is sold, we are changing the way people connect with food, farmers, sellers, and health.
                 </p>
               </div>
             </div>
@@ -166,10 +166,10 @@ const About = () => {
               <span className="text-primary">We Work at</span><br />
               <span className="text-accent">Ground Level</span>
             </h2>
-            <h3 className="h3 mt-2 text-primary">With Farmers. For Consumers. Together.</h3>
+            <h3 className="h3 mt-2 text-primary">With Farmers &amp; Sellers. For Consumers. Together.</h3>
 
             <p className="mt-4 text-muted">
-              We work closely with farmers at every step - from knowing their challenges to supporting natural and sustainable farming practices. By building strong relationships and understanding their needs, we help them grow better and live with dignity.
+              We work closely with farmers and sellers at every step - from knowing their challenges to supporting natural and sustainable farming practices. By building strong relationships and understanding their needs, we help them grow better and live with dignity.
             </p>
             <p className="mt-2 text-muted">
               At the same time, we empower consumers with the right knowledge and access to truly chemical-free products, ensuring transparency, trust, and better health for every family.
@@ -187,8 +187,8 @@ const About = () => {
                   <Leaf size={20} color="white" />
                 </div>
                 <div>
-                  <h4 className="text-primary font-bold">Supporting Farmers</h4>
-                  <p className="text-xs text-muted">We guide and support farmers in adopting natural, chemical-free and sustainable farming.</p>
+                  <h4 className="text-primary font-bold">Supporting Farmers &amp; Sellers</h4>
+                  <p className="text-xs text-muted">We guide and support farmers and sellers in adopting natural, chemical-free and sustainable practices.</p>
                 </div>
               </div>
 
@@ -221,8 +221,8 @@ const About = () => {
             <div className="step-icon">
               <HandHeart size={24} color="white" />
             </div>
-            <h3 className="text-primary mt-2">Understanding Farmers</h3>
-            <p className="text-sm text-muted">We listen, learn and understand the real needs and challenges of farmers.</p>
+            <h3 className="text-primary mt-2">Understanding Farmers &amp; Sellers</h3>
+            <p className="text-sm text-muted">We listen, learn and understand the real needs and challenges of farmers and sellers.</p>
           </div>
 
           <div className="step-card">
@@ -270,8 +270,8 @@ const About = () => {
                 </div>
                 <div>
                   <h3 className="text-primary h3">100+</h3>
-                  <p className="text-sm font-bold text-dark">Farmers Connected</p>
-                  <p className="text-xs text-muted">Partnering with dedicated farmers across India.</p>
+                  <p className="text-sm font-bold text-dark">Farmers &amp; Sellers Connected</p>
+                  <p className="text-xs text-muted">Partnering with dedicated farmers and sellers across India.</p>
                 </div>
               </div>
 

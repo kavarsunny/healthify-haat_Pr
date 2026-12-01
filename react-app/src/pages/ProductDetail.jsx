@@ -268,7 +268,7 @@ const ProductDetail = () => {
         {/* ── Farmer Profile Section ── */}
         {product.farmer && (
           <section className="pd-farmer-section">
-            <h2 className="pd-section-title"><Info size={18} /> About the Farmer</h2>
+            <h2 className="pd-section-title"><Info size={18} /> About the Farmer / Seller</h2>
             <div className="pd-farmer-card">
               <div className="pd-farmer-avatar">
                 {product.farmer.photo ? (
@@ -279,7 +279,7 @@ const ProductDetail = () => {
               </div>
               <div className="pd-farmer-info">
                 <h3>{product.farmer.name}</h3>
-                <p className="pd-farmer-id">Farmer ID: <strong>{product.farmer.farmerId}</strong></p>
+                <p className="pd-farmer-id">Farmer / Seller ID: <strong>{product.farmer.farmerId}</strong></p>
                 <div className="pd-farmer-location">
                   <MapPin size={13} />
                   {[product.farmer.village, product.farmer.district, product.farmer.state].filter(Boolean).join(', ')}

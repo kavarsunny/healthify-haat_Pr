@@ -109,7 +109,7 @@ const Shop = () => {
             <input
               id="shop-search-input"
               type="text"
-              placeholder="Search for products, farmers, or categories..."
+              placeholder="Search for products, farmers, sellers, or categories..."
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
@@ -173,7 +173,7 @@ const Shop = () => {
           <form onSubmit={handleSearch} className="shop-mobile-search-form">
             <input
               type="text"
-              placeholder="Search for products, farmers..."
+              placeholder="Search for products, farmers, sellers..."
               value={search}
               onChange={e => setSearch(e.target.value)}
             />

@@ -41,7 +41,7 @@ const STATUS_CONFIG = {
     bg: '#eef2ff',
     border: '#c7d2fe',
     icon: <Package size={16} />,
-    headline: 'Our farmers are safely packaging your items'
+    headline: 'Our farmers & sellers are safely packaging your items'
   },
   shipped: {
     label: 'Out for Delivery',

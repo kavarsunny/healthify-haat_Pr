@@ -155,7 +155,7 @@ const Wishlist = () => {
                     {product.farmer && (
                       <div className="wishlist-farmer-tag">
                         <span>🌿</span>
-                        <span>Farmed by <strong>{product.farmer.name}</strong> • {[product.farmer.village, product.farmer.state].filter(Boolean).join(', ')}</span>
+                        <span>By <strong>{product.farmer.name}</strong> • {[product.farmer.village, product.farmer.state].filter(Boolean).join(', ')}</span>
                       </div>
                     )}
 

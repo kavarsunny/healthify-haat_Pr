@@ -137,7 +137,7 @@ const Home = ({ onOpenConnect }) => {
               Our Organic <span className="text-accent">Haat</span>
             </h2>
             <p className="text-muted mt-1">
-              Pure grains, cold-pressed oils, A2 bilona ghee, and spices sourced directly from trusted farmers.
+              Pure grains, cold-pressed oils, A2 bilona ghee, and spices sourced directly from trusted farmers &amp; sellers.
             </p>
           </div>
           <Link to="/shop" className="btn btn-primary home-shop-btn">

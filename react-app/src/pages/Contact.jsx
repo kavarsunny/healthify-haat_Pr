@@ -44,7 +44,7 @@ const Contact = () => {
           </h1>
           <h2 className="h3 mt-2 text-primary">We'd Love to Hear From You!</h2>
           <p className="mt-4 text-muted">
-            Have a question, want to register as a buyer or farmer, or just want to say hello? Reach out or send us a message directly below.
+            Have a question, want to register as a buyer, seller, or farmer, or just want to say hello? Reach out or send us a message directly below.
           </p>
 
           <div className="contact-hero-card bg-green-light mt-4">
@@ -220,7 +220,7 @@ const Contact = () => {
                 <div className="c-info-icon bg-accent"><Camera size={24} color="white" /></div>
                 <div className="flex-1">
                   <h4 className="font-bold text-dark text-sm">Follow Us on Instagram</h4>
-                  <p className="text-xs text-muted">Daily health tips, farmer stories, and updates.</p>
+                  <p className="text-xs text-muted">Daily health tips, farmer &amp; seller stories, and updates.</p>
                 </div>
                 <div className="arrow-btn"><Send size={16} className="text-accent" /></div>
               </a>

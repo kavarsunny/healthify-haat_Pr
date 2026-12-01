@@ -142,7 +142,7 @@ const Login = ({ adminOnly = false }) => {
           <p className="login-subtitle">
             {adminOnly
               ? 'Enter administrator credentials to manage inventory, orders, and system settings.'
-              : 'Log in to shop fresh organic products directly from farmers'}
+              : 'Log in to shop fresh organic products directly from farmers & sellers'}
           </p>
         </div>
 

@@ -78,7 +78,7 @@ const Cart = () => {
               <ShoppingCart size={54} color="#0f592f" />
             </div>
             <h2>Your cart is currently empty</h2>
-            <p>Explore our fresh harvest of grains, spices, ghee, and cold-pressed oils straight from our farmers.</p>
+            <p>Explore our fresh harvest of grains, spices, ghee, and cold-pressed oils straight from our farmers &amp; sellers.</p>
             <Link to="/shop" className="cart-shop-now-btn" id="go-shop-btn">
               Explore Products
             </Link>
@@ -230,7 +230,7 @@ const Cart = () => {
                 <span className="summary-val">₹{cart.total}</span>
               </div>
               <div className="cart-summary-row">
-                <span>Direct Farmer Delivery</span>
+                <span>Direct Farmer &amp; Seller Delivery</span>
                 <span className="summary-val free-delivery">FREE</span>
               </div>
               <div className="cart-summary-divider" />
@@ -306,7 +306,7 @@ const Cart = () => {
                 <div className="cart-form-group">
                   <textarea
                     id="order-notes"
-                    placeholder="Special delivery instructions or farmer notes (optional)"
+                    placeholder="Special delivery instructions or seller notes (optional)"
                     value={notes}
                     onChange={e => setNotes(e.target.value)}
                   />
