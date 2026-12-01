@@ -27,10 +27,8 @@ const productSchema = new mongoose.Schema(
     category: {
       type: String,
       required: [true, 'Category is required'],
-      enum: [
-        'grains', 'pulses', 'spices', 'oils', 'dairy',
-        'vegetables', 'fruits', 'dry-fruits', 'herbal', 'other'
-      ]
+      trim: true,
+      lowercase: true
     },
     price: {
       mrp: { type: Number, required: true, min: 0 },

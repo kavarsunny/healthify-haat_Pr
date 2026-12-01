@@ -286,3 +286,73 @@
   .modal-form input, .modal-form textarea, .modal-form select { font-size: 16px; }
 }
 
+/* Full CRUD action buttons & image thumbnails */
+.admin-actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.admin-edit-btn,
+.admin-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.admin-edit-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.admin-edit-btn:hover {
+  background: #dbeafe;
+}
+
+.admin-delete-btn {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.admin-delete-btn:hover {
+  background: #fee2e2;
+}
+
+.admin-thumb-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.admin-banner-preview {
+  width: 96px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.modal-card-wide {
+  max-width: 660px;
+}
+
+.modal-field-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4b5563;
+  margin-bottom: -0.35rem;
+}
+

@@ -30,6 +30,7 @@ const Shop = () => {
   const navigate = useNavigate();
 
   const [products, setProducts] = useState([]);
+  const [categoriesList, setCategoriesList] = useState(CATEGORIES);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
@@ -55,6 +56,20 @@ const Shop = () => {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    authFetch('/categories').then(res => {
+      if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+        const keyMap = { all: 'catAll', grains: 'catGrains', dairy: 'catDairy', spices: 'catSpices', oils: 'catOils', herbal: 'catHerbal' };
+        setCategoriesList(res.data.map(c => ({
+          id: c.slug,
+          labelKey: keyMap[c.slug],
+          label: c.label,
+          image: c.image || '/image/hero-v-shape.jpg'
+        })));
+      }
+    }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     fetchProducts();
@@ -224,9 +239,9 @@ const Shop = () => {
           </div>
 
           <div className="category-accordion-row">
-            {CATEGORIES.map(cat => {
+            {categoriesList.map(cat => {
               const isActive = expandedCat === cat.id;
-              const catLabel = t(cat.labelKey);
+              const catLabel = cat.labelKey ? t(cat.labelKey) : cat.label;
               const handleToggle = (el) => {
                 if (isActive) {
                   setExpandedCat(null);

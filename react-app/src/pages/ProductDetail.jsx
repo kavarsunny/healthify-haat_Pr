@@ -278,16 +278,41 @@ const ProductDetail = () => {
                 )}
               </div>
               <div className="pd-farmer-info">
-                <h3>{product.farmer.name}</h3>
-                <p className="pd-farmer-id">Farmer / Seller ID: <strong>{product.farmer.farmerId}</strong></p>
+                <h3>
+                  {product.farmer.brandName
+                    ? `${product.farmer.brandName} — ${product.farmer.name}`
+                    : product.farmer.name}
+                </h3>
+                <p className="pd-farmer-id">
+                  Farmer / Seller ID: <strong>{product.farmer.farmerId}</strong>
+                  {product.farmer.chemicalFreeYear && (
+                    <> • Chemical-Free Since <strong>{product.farmer.chemicalFreeYear}</strong></>
+                  )}
+                </p>
                 <div className="pd-farmer-location">
                   <MapPin size={13} />
-                  {[product.farmer.village, product.farmer.district, product.farmer.state].filter(Boolean).join(', ')}
+                  {product.farmer.fullAddress || [product.farmer.village, product.farmer.district, product.farmer.state].filter(Boolean).join(', ')}
                 </div>
-                {product.farmer.farmingType && (
-                  <span className="pd-farming-badge"><Award size={12} /> {product.farmer.farmingType} farming</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.45rem' }}>
+                  {product.farmer.farmingType && (
+                    <span className="pd-farming-badge"><Award size={12} /> {product.farmer.farmingType} farming</span>
+                  )}
+                  {product.farmer.awards && (
+                    <span className="pd-farming-badge" style={{ background: '#fef3c7', color: '#92400e' }}>
+                      🏆 {product.farmer.awards}
+                    </span>
+                  )}
+                </div>
+                {product.farmer.productsList && (
+                  <p style={{ fontSize: '0.86rem', color: '#374151', marginTop: '0.55rem' }}>
+                    <strong>Products:</strong> {product.farmer.productsList}
+                  </p>
                 )}
-                {product.farmer.bio && <p className="pd-farmer-bio">{product.farmer.bio}</p>}
+                {product.farmer.bio && (
+                  <p className="pd-farmer-bio" style={{ whiteSpace: 'pre-line' }}>
+                    {product.farmer.bio}
+                  </p>
+                )}
                 {product.farmer.certifications?.length > 0 && (
                   <div className="pd-certs">
                     {product.farmer.certifications.map(c => <span key={c} className="pd-cert-tag">{c}</span>)}

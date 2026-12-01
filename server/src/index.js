@@ -13,6 +13,8 @@ import orderRoutes from './routes/order.routes.js';
 import farmerRoutes from './routes/farmer.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import wishlistRoutes from './routes/wishlist.routes.js';
+import categoryRoutes from './routes/category.routes.js';
+import mediaRoutes from './routes/media.routes.js';
 
 dotenv.config();
 
@@ -49,6 +51,8 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/farmers', farmerRoutes);
 app.use('/api/wishlist', wishlistRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/media', mediaRoutes);
 
 // ── Health Check ────────────────────────────────────────────
 app.get('/api/health', (_req, res) => {
