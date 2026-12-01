@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import BrandLoader from '../components/BrandLoader';
 import './Orders.css';
 
 const STATUS_STEPS = [
@@ -296,10 +297,7 @@ const Orders = () => {
             </div>
 
             {loading ? (
-              <div className="orders-loading-state">
-                <div className="orders-spinner" />
-                <p>Loading your orders...</p>
-              </div>
+              <BrandLoader label="Loading your orders..." />
             ) : orders.length === 0 ? (
               <div className="orders-empty-state">
                 <div className="orders-empty-icon">🌾</div>

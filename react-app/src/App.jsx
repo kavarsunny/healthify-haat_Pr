@@ -4,6 +4,7 @@ import { MessageCircle } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ConnectModal from './components/ConnectModal';
+import BrandLoader from './components/BrandLoader';
 import Home from './pages/Home';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -21,11 +22,7 @@ import { WishlistProvider } from './context/WishlistContext';
 // ── Protected Route ───────────────────────────────────────────
 const ProtectedRoute = ({ children, role }) => {
   const { user, loading } = useAuth();
-  if (loading) return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', color: '#1d5624' }}>
-      Loading...
-    </div>
-  );
+  if (loading) return <BrandLoader fullScreen label="Loading..." />;
   if (!user) return <Navigate to="/login" replace />;
   if (role && user.role !== role) return <Navigate to={user.role === 'superuser' ? '/admin' : '/shop'} replace />;
   return children;

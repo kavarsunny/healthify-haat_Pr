@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Package, Users, ShoppingBag, Leaf, Plus, LogOut, BarChart2, Truck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import BrandLoader from '../components/BrandLoader';
 import './Admin.css';
 
 const Admin = () => {
@@ -41,7 +42,7 @@ const Admin = () => {
 
   const handleLogout = () => { logout(); navigate('/'); };
 
-  if (loading) return <div className="admin-loading"><div className="admin-spinner" /></div>;
+  if (loading) return <BrandLoader fullScreen label="Loading admin dashboard..." />;
 
   return (
     <div className="admin-page">

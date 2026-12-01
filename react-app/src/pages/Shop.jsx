@@ -8,6 +8,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import BrandLoader from '../components/BrandLoader';
 import './Shop.css';
 
 // ── Categories: Simple Clean Names & Expanding Blocks (Matching Reference Image) ──
@@ -298,16 +299,7 @@ const Shop = () => {
 
           {/* Products Grid */}
           {loading ? (
-            <div className="products-exact-grid">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="exact-card-skeleton">
-                  <div className="skeleton-exact-img" />
-                  <div className="skeleton-exact-title" />
-                  <div className="skeleton-exact-price" />
-                  <div className="skeleton-exact-btn" />
-                </div>
-              ))}
-            </div>
+            <BrandLoader label="Loading fresh organic products..." />
           ) : products.length === 0 ? (
             <div className="shop-exact-empty">
               <Wheat size={48} color="#0f592f" />

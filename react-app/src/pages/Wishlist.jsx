@@ -7,6 +7,7 @@ import {
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import BrandLoader from '../components/BrandLoader';
 import './Wishlist.css';
 
 const Wishlist = () => {
@@ -90,10 +91,7 @@ const Wishlist = () => {
 
         {/* ── Loading State ── */}
         {loading ? (
-          <div className="wishlist-loading-state">
-            <div className="wishlist-spinner" />
-            <p>Loading your favorite organic harvests...</p>
-          </div>
+          <BrandLoader label="Loading your favorite organic harvests..." />
         ) : products.length === 0 ? (
           /* ── Empty State (Flipkart Style) ── */
           <div className="wishlist-empty-card">

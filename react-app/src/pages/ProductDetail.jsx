@@ -7,6 +7,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import BrandLoader from '../components/BrandLoader';
 import './ProductDetail.css';
 
 const ProductDetail = () => {
@@ -63,11 +64,7 @@ const ProductDetail = () => {
   const cartCount = cart?.count || 0;
 
   if (loading) {
-    return (
-      <div className="pd-loading">
-        <div className="pd-spinner" />
-      </div>
-    );
+    return <BrandLoader fullScreen label="Loading product details..." />;
   }
 
   if (!product) {
