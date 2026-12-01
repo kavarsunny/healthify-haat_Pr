@@ -473,7 +473,8 @@
 .category-accordion-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  align-items: start;
+  grid-auto-flow: dense;
+  align-items: stretch;
   gap: 0.75rem;
   height: auto;
 }
@@ -523,9 +524,10 @@
   color: var(--hh-green);
 }
 
-/* Expanded State: Smoothly expands vertically to show photo panel */
+/* Expanded State: Spans full row cleanly so surrounding capsules pack 3 per row without gaps */
 .cat-accordion-card.is-expanded {
-  height: 210px;
+  grid-column: 1 / -1;
+  height: 220px;
   flex: none;
   width: 100%;
   background: #ffffff;
