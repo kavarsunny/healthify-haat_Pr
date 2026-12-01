@@ -469,128 +469,112 @@
   }
 }
 
-/* Accordion Container Row */
+/* Accordion Container Row (Horizontal Capsules) */
 .category-accordion-row {
   display: flex;
-  height: 380px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #e2e8e0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  flex-direction: column;
+  gap: 0.55rem;
+  height: auto;
 }
 
-@media (max-width: 768px) {
-  .category-accordion-row {
-    height: 320px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-  }
-  .category-accordion-row::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Individual Accordion Card */
+/* Individual Horizontal Capsule Card */
 .cat-accordion-card {
   display: flex;
+  flex-direction: column;
   position: relative;
   cursor: pointer;
   outline: none;
-  border-right: 1px solid #e2e8e0;
+  border: 1px solid #e2e8e0;
+  border-radius: 16px;
   transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
   overflow: hidden;
   background: #f7f9f6;
-  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  width: 100%;
 }
 
-.cat-accordion-card:last-child {
-  border-right: none;
-}
-
-/* Collapsed State: Narrow vertical spine like in image */
+/* Collapsed State: Compact horizontal capsule */
 .cat-accordion-card.is-collapsed {
-  flex: 0 0 72px;
-  width: 72px;
+  height: 52px;
+  flex: none;
+  width: 100%;
 }
 
 @media (max-width: 768px) {
   .cat-accordion-card.is-collapsed {
-    flex: 0 0 58px;
-    width: 58px;
+    height: 48px;
   }
 }
 
 .cat-accordion-card.is-collapsed:hover {
   background: #edf5eb;
+  border-color: #c7dec3;
 }
 
 .cat-accordion-card.is-collapsed:hover .cat-spine-title {
   color: var(--hh-green);
 }
 
-/* Expanded State: Takes large prominent width like in image */
+/* Expanded State: Smoothly expands vertically to show photo panel */
 .cat-accordion-card.is-expanded {
-  flex: 1 1 500px;
-  min-width: 320px;
+  height: 210px;
+  flex: none;
+  width: 100%;
   background: #ffffff;
+  border-color: var(--hh-green);
+  box-shadow: 0 8px 24px rgba(15, 89, 47, 0.12);
 }
 
 @media (max-width: 768px) {
   .cat-accordion-card.is-expanded {
-    flex: 0 0 260px;
-    min-width: 260px;
+    height: 175px;
   }
 }
 
-/* ── Vertical Spine (Left vertical strip in screenshot) ── */
+/* ── Horizontal Capsule Header Bar ── */
 .cat-card-spine {
-  width: 72px;
-  min-width: 72px;
-  height: 100%;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 1.5rem 0.5rem 1.25rem;
+  padding: 0 1.25rem;
   position: relative;
   z-index: 3;
   background: #f7f9f6;
-  border-right: 1px solid rgba(0, 0, 0, 0.05);
   user-select: none;
+  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
   .cat-card-spine {
-    width: 58px;
-    min-width: 58px;
-    padding: 1.25rem 0.25rem 1rem;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 1rem;
   }
 }
 
 .cat-accordion-card.is-expanded .cat-card-spine {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-/* Vertical Text (Rotated to read upwards like in screenshot) */
+/* Horizontal Capsule Title */
 .cat-spine-title {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
   font-size: 0.95rem;
   font-weight: 600;
   color: #374151;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
   white-space: nowrap;
-  margin-top: auto;
-  margin-bottom: auto;
   transition: color 0.2s ease;
 }
 
 @media (max-width: 768px) {
   .cat-spine-title {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
 }
 
@@ -599,18 +583,18 @@
   font-weight: 800;
 }
 
-/* Plus Icon Button at bottom (Exact match with screenshot) */
+/* Plus Icon Button on right */
 .cat-spine-icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #4b5563;
   background: transparent;
   transition: all 0.25s ease;
-  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .cat-spine-icon-btn.active {
@@ -629,10 +613,11 @@
   transition: transform 0.25s ease;
 }
 
-/* ── Expanded Photo Panel (Matching reference image) ── */
+/* ── Expanded Photo Panel ── */
 .cat-card-expanded-panel {
   flex: 1;
-  height: 100%;
+  width: 100%;
+  min-height: 0;
   position: relative;
   background-size: cover;
   background-position: center;
@@ -1046,23 +1031,17 @@
     padding: 0.25rem 0.55rem;
   }
 
-  .category-accordion-row {
-    height: 260px;
-  }
-
   .cat-accordion-card.is-collapsed {
-    flex: 0 0 48px;
-    width: 48px;
+    height: 46px;
   }
 
   .cat-card-spine {
-    width: 48px;
-    min-width: 48px;
-    padding: 1rem 0.2rem 0.75rem;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 0.9rem;
   }
 
   .cat-accordion-card.is-expanded {
-    flex: 0 0 220px;
-    min-width: 220px;
+    height: 165px;
   }
 }
