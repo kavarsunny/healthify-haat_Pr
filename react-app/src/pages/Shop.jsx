@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ShoppingCart, Search, Filter, Leaf, Star, MapPin, Eye,
   LogOut, Heart, Wheat, Sparkles, Droplets, Flame,
-  ShieldCheck, Home, Grid, User, Check, ArrowRight, Plus, Package
+  ShieldCheck, Home, Grid, User, Check, ArrowRight, Plus, Package, X, Award
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -30,6 +30,8 @@ const Shop = () => {
   const navigate = useNavigate();
 
   const [products, setProducts] = useState([]);
+  const [sellers, setSellers] = useState([]);
+  const [activeSeller, setActiveSeller] = useState(null);
   const [categoriesList, setCategoriesList] = useState(CATEGORIES);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -67,6 +69,10 @@ const Shop = () => {
           label: c.label,
           image: c.image || '/image/hero-v-shape.jpg'
         })));
+      }
+    authFetch('/farmers').then(res => {
+      if (res?.success && Array.isArray(res.data)) {
+        setSellers(res.data);
       }
     }).catch(() => {});
   }, []);
@@ -231,6 +237,39 @@ const Shop = () => {
         </div>
       </section>
 
+      {/* ── Instagram-style Seller Stories Strip ── */}
+      {sellers.length > 0 && (
+        <section className="seller-stories-section">
+          <div className="shop-container">
+            <div className="seller-stories-header">
+              <h2 className="seller-stories-title">Meet Our Sellers &amp; Farmers</h2>
+              <span className="seller-stories-hint">Tap to view story &amp; products</span>
+            </div>
+            <div className="seller-stories-row">
+              {sellers.map(s => (
+                <button
+                  key={s.farmerId}
+                  type="button"
+                  className="seller-story-item"
+                  onClick={() => setActiveSeller(s)}
+                >
+                  <div className="seller-story-ring">
+                    <div className="seller-story-avatar">
+                      {s.photo ? (
+                        <img src={s.photo} alt={s.brandName || s.name} />
+                      ) : (
+                        <span>{(s.brandName || s.name || 'S').charAt(0)}</span>
+                      )}
+                    </div>
+                  </div>
+                  <span className="seller-story-name">{s.brandName || s.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── Category Accordion Block (Matching Reference Image) ── */}
       <section className="shop-categories-accordion-section">
         <div className="shop-container">
@@ -344,6 +383,116 @@ const Shop = () => {
           )}
         </div>
       </section>
+
+      {/* ── Instagram-style Seller Profile Modal ── */}
+      {activeSeller && (
+        <div className="seller-modal-overlay" onClick={() => setActiveSeller(null)}>
+          <div className="seller-modal-card" onClick={e => e.stopPropagation()}>
+            <button
+              type="button"
+              className="seller-modal-close"
+              onClick={() => setActiveSeller(null)}
+              aria-label="Close seller profile"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="seller-modal-header">
+              <div className="seller-story-ring seller-modal-ring">
+                <div className="seller-story-avatar seller-modal-avatar">
+                  {activeSeller.photo ? (
+                    <img src={activeSeller.photo} alt={activeSeller.name} />
+                  ) : (
+                    <span>{(activeSeller.brandName || activeSeller.name || 'S').charAt(0)}</span>
+                  )}
+                </div>
+              </div>
+              <div className="seller-modal-title-block">
+                <h2 className="seller-modal-brand">{activeSeller.brandName || activeSeller.name}</h2>
+                {activeSeller.brandName && (
+                  <p className="seller-modal-owner">Owner: <strong>{activeSeller.name}</strong></p>
+                )}
+                <div className="seller-modal-badges">
+                  <span className="seller-id-pill">{activeSeller.farmerId}</span>
+                  {activeSeller.farmingType && (
+                    <span className="seller-type-pill">{activeSeller.farmingType}</span>
+                  )}
+                  {activeSeller.chemicalFreeYear && (
+                    <span className="seller-year-pill">Chemical-Free Since {activeSeller.chemicalFreeYear}</span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {activeSeller.awards && (
+              <div className="seller-modal-award">
+                <Award size={16} /> <span>{activeSeller.awards}</span>
+              </div>
+            )}
+
+            {(activeSeller.fullAddress || activeSeller.village || activeSeller.district) && (
+              <div className="seller-modal-info-row">
+                <MapPin size={15} />
+                <span>
+                  {activeSeller.fullAddress || [activeSeller.village, activeSeller.district, activeSeller.state].filter(Boolean).join(', ')}
+                </span>
+              </div>
+            )}
+
+            {activeSeller.productsList && (
+              <div className="seller-modal-products-list">
+                <strong>Products:</strong> {activeSeller.productsList}
+              </div>
+            )}
+
+            {activeSeller.bio && (
+              <div className="seller-modal-bio">
+                <h4>Story</h4>
+                <p>{activeSeller.bio}</p>
+              </div>
+            )}
+
+            {activeSeller.productPhotos?.filter(Boolean).length > 0 && (
+              <div className="seller-modal-gallery">
+                <h4>Product Photos</h4>
+                <div className="seller-modal-photos-grid">
+                  {activeSeller.productPhotos.filter(Boolean).map((photoUrl, idx) => (
+                    <img key={idx} src={photoUrl} alt={`${activeSeller.name} product ${idx + 1}`} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {products.filter(p => p.farmer?.farmerId === activeSeller.farmerId).length > 0 && (
+              <div className="seller-modal-shop-items">
+                <h4>Available in Shop</h4>
+                <div className="seller-modal-mini-list">
+                  {products
+                    .filter(p => p.farmer?.farmerId === activeSeller.farmerId)
+                    .map(p => (
+                      <Link
+                        key={p.productId}
+                        to={`/shop/product/${p.productId}`}
+                        className="seller-mini-product"
+                        onClick={() => setActiveSeller(null)}
+                      >
+                        <img
+                          src={p.images?.[0] || '/image/sharbati-wheat.jpg'}
+                          alt={p.name}
+                          onError={(e) => { e.currentTarget.src = '/image/sharbati-wheat.jpg'; }}
+                        />
+                        <div>
+                          <div className="seller-mini-name">{p.name}</div>
+                          <div className="seller-mini-price">₹{p.price?.selling}/{p.price?.unit}</div>
+                        </div>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* ── Mobile 1st Bottom Navigation Bar (Matching Phone Mockup) ── */}
       <nav className="shop-mobile-dock">
