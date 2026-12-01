@@ -133,10 +133,7 @@ const Home = ({ onOpenConnect }) => {
       <section id="shop-preview" className="home-shop-section container">
         <div className="home-shop-header">
           <div>
-            <span className="home-shop-eyebrow">
-              <Leaf size={16} /> FARM FRESH &amp; CHEMICAL-FREE
-            </span>
-            <h2 className="h2 text-primary mt-1">
+            <h2 className="h2 text-primary">
               Our Organic <span className="text-accent">Haat</span>
             </h2>
             <p className="text-muted mt-1">
