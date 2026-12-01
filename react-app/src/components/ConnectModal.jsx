@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send } from 'lucide-react';
+import { GUJARAT_CITIES, buildConnectWhatsAppUrl } from '../utils/connect';
 import './ConnectModal.css';
 
 const ConnectModal = ({ isOpen, onClose, initialType = 'Buyer' }) => {
@@ -24,21 +25,7 @@ const ConnectModal = ({ isOpen, onClose, initialType = 'Buyer' }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Construct WhatsApp message
-    const message = `*New Inquiry from Healthify Haat*
-*Name:* ${formData.name}
-*Phone:* ${formData.phone}
-*Email:* ${formData.email}
-*City:* ${formData.city}
-*I am a:* ${formData.type}
-*Message:* ${formData.inquiry}`;
-
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/919016011150?text=${encodedMessage}`;
-    
-    // Open in new tab
-    window.open(whatsappUrl, '_blank');
+    window.open(buildConnectWhatsAppUrl(formData), '_blank');
     onClose();
   };
 
@@ -74,30 +61,9 @@ const ConnectModal = ({ isOpen, onClose, initialType = 'Buyer' }) => {
             <label htmlFor="city">City (Gujarat) *</label>
             <select id="city" name="city" required value={formData.city} onChange={handleChange}>
               <option value="" disabled>Select your city</option>
-              <option value="Ahmedabad">Ahmedabad</option>
-              <option value="Amreli">Amreli</option>
-              <option value="Anand">Anand</option>
-              <option value="Bharuch">Bharuch</option>
-              <option value="Bhavnagar">Bhavnagar</option>
-              <option value="Bhuj">Bhuj</option>
-              <option value="Gandhidham">Gandhidham</option>
-              <option value="Gandhinagar">Gandhinagar</option>
-              <option value="Godhra">Godhra</option>
-              <option value="Jamnagar">Jamnagar</option>
-              <option value="Junagadh">Junagadh</option>
-              <option value="Morbi">Morbi</option>
-              <option value="Nadiad">Nadiad</option>
-              <option value="Navsari">Navsari</option>
-              <option value="Palanpur">Palanpur</option>
-              <option value="Patan">Patan</option>
-              <option value="Porbandar">Porbandar</option>
-              <option value="Rajkot">Rajkot</option>
-              <option value="Surat">Surat</option>
-              <option value="Surendranagar">Surendranagar</option>
-              <option value="Vadodara">Vadodara</option>
-              <option value="Valsad">Valsad</option>
-              <option value="Vapi">Vapi</option>
-              <option value="Other">Other</option>
+              {GUJARAT_CITIES.map(city => (
+                <option key={city} value={city}>{city}</option>
+              ))}
             </select>
           </div>
 

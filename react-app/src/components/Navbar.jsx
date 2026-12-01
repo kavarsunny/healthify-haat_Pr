@@ -47,11 +47,9 @@ const Navbar = ({ onOpenConnect }) => {
         {/* Desktop Navigation */}
         <nav className="nav-links">
           <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#mission">Our Mission</a>
-          <a href="#approach">Our Approach</a>
-          <a href="#contact">Contact</a>
           <a href="/shop">Shop</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
           <a href="/orders">Orders</a>
           <button onClick={onOpenConnect} className="btn btn-primary" style={{ padding: '0.45rem 1.1rem', fontSize: '0.9rem' }}>Connect With Us</button>
 
@@ -81,11 +79,9 @@ const Navbar = ({ onOpenConnect }) => {
       <div className={`mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
         <nav className="mobile-nav-links">
           <a href="#home" onClick={closeMobileMenu}>Home</a>
-          <a href="#about" onClick={closeMobileMenu}>About Us</a>
-          <a href="#mission" onClick={closeMobileMenu}>Our Mission</a>
-          <a href="#approach" onClick={closeMobileMenu}>Our Approach</a>
-          <a href="#contact" onClick={closeMobileMenu}>Contact</a>
           <a href="/shop" onClick={closeMobileMenu}>Shop</a>
+          <a href="#about" onClick={closeMobileMenu}>About Us</a>
+          <a href="#contact" onClick={closeMobileMenu}>Contact</a>
           <a href="/orders" onClick={closeMobileMenu}>Orders</a>
           {user ? (
             <>
