@@ -49,9 +49,8 @@ const Navbar = ({ onOpenConnect }) => {
           <a href="#home">Home</a>
           <a href="/shop">Shop</a>
           <a href="#about">About Us</a>
-          <a href="#contact">Contact</a>
+          <a href="#contact">Contact &amp; Connect</a>
           <a href="/orders">Orders</a>
-          <button onClick={onOpenConnect} className="btn btn-primary" style={{ padding: '0.45rem 1.1rem', fontSize: '0.9rem' }}>Connect With Us</button>
 
           {user ? (
             <div className="nav-user-actions">
@@ -81,7 +80,7 @@ const Navbar = ({ onOpenConnect }) => {
           <a href="#home" onClick={closeMobileMenu}>Home</a>
           <a href="/shop" onClick={closeMobileMenu}>Shop</a>
           <a href="#about" onClick={closeMobileMenu}>About Us</a>
-          <a href="#contact" onClick={closeMobileMenu}>Contact</a>
+          <a href="#contact" onClick={closeMobileMenu}>Contact &amp; Connect</a>
           <a href="/orders" onClick={closeMobileMenu}>Orders</a>
           {user ? (
             <>
@@ -99,7 +98,6 @@ const Navbar = ({ onOpenConnect }) => {
           ) : (
             <a href="/login" onClick={closeMobileMenu} style={{ fontWeight: 600 }}>Login</a>
           )}
-          <button onClick={() => { onOpenConnect(); closeMobileMenu(); }} className="btn btn-primary" style={{ marginTop: '0.5rem', padding: '0.8rem', justifyContent: 'center' }}>Connect With Us</button>
         </nav>
       </div>
     </header>
