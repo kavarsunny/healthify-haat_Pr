@@ -123,6 +123,19 @@ const Admin = () => {
       {/* Main */}
       <main className="admin-main">
         <header className="admin-topbar">
+          <div className="admin-topbar-brand-mobile">
+            <Link to="/" title="Go to Website">
+              <img src="/image/logo.png" alt="Healthify Haat" className="admin-mobile-logo" />
+            </Link>
+            <span className="admin-mobile-title">Admin Panel</span>
+          </div>
+          <div className="admin-topbar-actions">
+            <Link to="/shop" className="admin-topbar-shop-btn">🌿 View Shop</Link>
+            <button id="admin-topbar-logout" className="admin-topbar-logout-btn" onClick={handleLogout} title="Log Out">
+              <LogOut size={16} />
+              <span>Log Out</span>
+            </button>
+          </div>
           <div className="admin-topbar-left">
             <div className="admin-mobile-nav">
               {navTabs.map(item => (
@@ -131,17 +144,11 @@ const Admin = () => {
                   className={`admin-mobile-tab-btn ${tab === item.key ? 'active' : ''}`}
                   onClick={() => setTab(item.key)}
                 >
-                  {item.label}
+                  {item.icon}
+                  <span>{item.label}</span>
                 </button>
               ))}
             </div>
-          </div>
-          <div className="admin-topbar-actions">
-            <Link to="/shop" className="admin-topbar-shop-btn">🌿 View Shop</Link>
-            <button id="admin-topbar-logout" className="admin-topbar-logout-btn" onClick={handleLogout} title="Log Out">
-              <LogOut size={16} />
-              <span>Log Out</span>
-            </button>
           </div>
         </header>
 
