@@ -48,9 +48,9 @@ const Navbar = ({ onOpenConnect }) => {
         <nav className="nav-links">
           <a href="#home">Home</a>
           <a href="/shop">Shop</a>
+          <a href="/orders">Orders</a>
           <a href="#about">About Us</a>
           <a href="#contact">Contact &amp; Connect</a>
-          <a href="/orders">Orders</a>
 
           {user ? (
             <div className="nav-user-actions">
@@ -79,9 +79,9 @@ const Navbar = ({ onOpenConnect }) => {
         <nav className="mobile-nav-links">
           <a href="#home" onClick={closeMobileMenu}>Home</a>
           <a href="/shop" onClick={closeMobileMenu}>Shop</a>
+          <a href="/orders" onClick={closeMobileMenu}>Orders</a>
           <a href="#about" onClick={closeMobileMenu}>About Us</a>
           <a href="#contact" onClick={closeMobileMenu}>Contact &amp; Connect</a>
-          <a href="/orders" onClick={closeMobileMenu}>Orders</a>
           {user ? (
             <>
               {user.role === 'superuser' && (
