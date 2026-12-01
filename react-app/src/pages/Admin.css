@@ -87,9 +87,87 @@
 .stat-value { font-size: 2rem; font-weight: 800; color: #1a1f16; }
 .stat-label { font-size: 0.85rem; color: #6b7280; font-weight: 500; }
 
-.revenue-card { background: linear-gradient(135deg, #1d5624, #2c7a36); border-radius: 14px; padding: 1.25rem; color: white; margin-bottom: 1.5rem; }
-.revenue-card h3 { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 0.4rem; }
+.revenue-card {
+  background: linear-gradient(135deg, #1d5624, #2c7a36);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  color: white;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 8px 24px rgba(29, 86, 36, 0.18);
+}
+.revenue-card h3 { font-size: 0.85rem; color: rgba(255,255,255,0.75); margin-bottom: 0.35rem; }
 .revenue-amount { font-size: 2rem; font-weight: 800; }
+
+.admin-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.admin-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.admin-quick-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.admin-tab-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.admin-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  color: #6b7280;
+}
+.admin-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.85rem;
+  color: #1f2937;
+  min-width: 170px;
+}
+.admin-topbar-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.admin-topbar-refresh-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
 
 /* Tab Header */
 .admin-tab-header {
@@ -344,9 +422,52 @@
   .admin-topbar-brand-mobile { display: flex; }
   .admin-topbar-left { display: block; }
   .admin-topbar-actions { gap: 0.45rem; }
-  .admin-topbar-shop-btn, .admin-topbar-logout-btn { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
+  .admin-topbar-shop-btn, .admin-topbar-logout-btn, .admin-topbar-refresh-btn { padding: 0.4rem 0.65rem; font-size: 0.78rem; }
+  .admin-topbar-refresh-btn span { display: none; }
   .admin-tab-header { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .admin-tab-controls { width: 100%; flex-direction: column; align-items: stretch; }
+  .admin-search-box { width: 100%; }
+  .admin-search-box input { width: 100%; font-size: 16px; }
   .admin-add-btn { width: 100%; padding: 0.75rem 1rem; }
+  .admin-quick-actions { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+  .admin-quick-btn { justify-content: center; }
+
+  /* Card-based responsive table on phones — zero horizontal scroll */
+  .admin-table-wrap { background: transparent; box-shadow: none; overflow: visible; }
+  .admin-table, .admin-table tbody { display: block; width: 100%; }
+  .admin-table thead { display: none; }
+  .admin-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 0.9rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  .admin-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    border-bottom: none;
+    font-size: 0.85rem;
+    max-width: 100% !important;
+    word-break: break-word;
+  }
+  .admin-actions-cell {
+    width: 100%;
+    padding-top: 0.4rem;
+    border-top: 1px solid #f3f4f6;
+  }
+  .admin-edit-btn, .admin-delete-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.5rem;
+  }
   .admin-page-title { font-size: 1.25rem; margin-bottom: 0.85rem; }
   .stat-cards { gap: 0.65rem; }
   .stat-card { padding: 0.9rem; border-radius: 12px; }

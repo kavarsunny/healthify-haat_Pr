@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Package, Users, ShoppingBag, Leaf, Plus, LogOut,
-  BarChart2, Edit2, Trash2, Grid, Image as ImageIcon
+  BarChart2, Edit2, Trash2, Grid, Image as ImageIcon, Search, RefreshCw
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import BrandLoader from '../components/BrandLoader';
@@ -21,6 +21,7 @@ const Admin = () => {
   const [mediaItems, setMediaItems] = useState([]);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Modals (null = closed, {} = create, existing obj = edit)
   const [productModal, setProductModal] = useState(null);
@@ -130,6 +131,10 @@ const Admin = () => {
             <span className="admin-mobile-title">Admin Panel</span>
           </div>
           <div className="admin-topbar-actions">
+            <button type="button" className="admin-topbar-refresh-btn" onClick={loadAll} title="Refresh Data">
+              <RefreshCw size={15} />
+              <span>Refresh</span>
+            </button>
             <Link to="/shop" className="admin-topbar-shop-btn">🌿 View Shop</Link>
             <button id="admin-topbar-logout" className="admin-topbar-logout-btn" onClick={handleLogout} title="Log Out">
               <LogOut size={16} />
@@ -163,8 +168,24 @@ const Admin = () => {
               <StatCard icon={<Leaf size={24} />} label="Sellers & Farmers" value={dashboard.stats.farmers} color="#0891b2" />
             </div>
             <div className="revenue-card">
-              <h3>Confirmed Revenue</h3>
-              <div className="revenue-amount">₹{dashboard.revenue.toLocaleString()}</div>
+              <div>
+                <h3>Confirmed Revenue</h3>
+                <div className="revenue-amount">₹{dashboard.revenue.toLocaleString()}</div>
+              </div>
+              <div className="admin-quick-actions">
+                <button type="button" className="admin-quick-btn" onClick={() => setProductModal({})}>
+                  <Plus size={15} /> Product
+                </button>
+                <button type="button" className="admin-quick-btn" onClick={() => setSellerModal({})}>
+                  <Plus size={15} /> Seller
+                </button>
+                <button type="button" className="admin-quick-btn" onClick={() => setCategoryModal({})}>
+                  <Plus size={15} /> Category
+                </button>
+                <button type="button" className="admin-quick-btn" onClick={() => setMediaModal({})}>
+                  <Plus size={15} /> Banner
+                </button>
+              </div>
             </div>
             <h2 className="admin-section-title">Recent Orders</h2>
             <OrdersTable orders={dashboard.recentOrders} onRefresh={loadAll} authFetch={authFetch} />
@@ -175,10 +196,21 @@ const Admin = () => {
         {tab === 'products' && (
           <div>
             <div className="admin-tab-header">
-              <h1 className="admin-page-title">Products</h1>
-              <button id="add-product-btn" className="admin-add-btn" onClick={() => setProductModal({})}>
-                <Plus size={16} /> Add Product
-              </button>
+              <h1 className="admin-page-title">Products ({products.length})</h1>
+              <div className="admin-tab-controls">
+                <div className="admin-search-box">
+                  <Search size={15} />
+                  <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={e => setSearchQuery(e.target.value)}
+                  />
+                </div>
+                <button id="add-product-btn" className="admin-add-btn" onClick={() => setProductModal({})}>
+                  <Plus size={16} /> Add Product
+                </button>
+              </div>
             </div>
             <div className="admin-table-wrap">
               <table className="admin-table">
@@ -195,7 +227,9 @@ const Admin = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {products.map(p => (
+                  {products
+                    .filter(p => !searchQuery.trim() || `${p.name} ${p.productId} ${p.category} ${p.farmer?.name || ''} ${p.farmer?.brandName || ''}`.toLowerCase().includes(searchQuery.toLowerCase()))
+                    .map(p => (
                     <tr key={p.productId} id={`row-product-${p.productId}`}>
                       <td>
                         <img
