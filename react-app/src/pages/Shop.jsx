@@ -30,6 +30,7 @@ const Shop = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
+  const [expandedCat, setExpandedCat] = useState('all');
   const [addingId, setAddingId] = useState(null);
   const [addedId, setAddedId] = useState(null);
   const [toast, setToast] = useState('');
@@ -221,24 +222,40 @@ const Shop = () => {
 
           <div className="category-accordion-row">
             {CATEGORIES.map(cat => {
-              const isActive = category === cat.id;
+              const isActive = expandedCat === cat.id;
+              const handleToggle = (el) => {
+                if (isActive) {
+                  setExpandedCat(null);
+                  if (cat.id !== 'all') setCategory('all');
+                } else {
+                  setExpandedCat(cat.id);
+                  setCategory(cat.id);
+                  el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+              };
               return (
                 <div
                   key={cat.id}
                   id={`cat-block-${cat.id}`}
                   className={`cat-accordion-card ${isActive ? 'is-expanded' : 'is-collapsed'}`}
-                  onClick={(e) => {
-                    setCategory(cat.id);
-                    e.currentTarget?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                  }}
+                  onClick={(e) => handleToggle(e.currentTarget)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setCategory(cat.id); }}
+                  aria-expanded={isActive}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleToggle(e.currentTarget);
+                    }
+                  }}
                 >
-                  {/* Vertical Spine with Text and Plus Icon */}
+                  {/* Capsule Header with Text and Plus/Close Icon */}
                   <div className="cat-card-spine">
                     <span className="cat-spine-title">{cat.label}</span>
-                    <div className={`cat-spine-icon-btn ${isActive ? 'active' : ''}`}>
+                    <div
+                      className={`cat-spine-icon-btn ${isActive ? 'active' : ''}`}
+                      title={isActive ? 'Close category' : 'Open category'}
+                    >
                       <Plus size={18} className="cat-plus-icon" />
                     </div>
                   </div>
