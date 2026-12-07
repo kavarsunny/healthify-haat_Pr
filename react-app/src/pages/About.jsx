@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Leaf, Users, Sprout, HardHat, BookOpen,
   HandHeart, Presentation, PackageOpen, Heart, Quote
@@ -8,8 +8,25 @@ import './Mission.css';
 import './Approach.css';
 import { useLanguage } from '../context/LanguageContext';
 
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const About = () => {
   const { t } = useLanguage();
+  const [mediaMap, setMediaMap] = useState({});
+
+  useEffect(() => {
+    fetch(`${API}/media?section=about`)
+      .then(r => r.json())
+      .then(d => {
+        if (d?.success && Array.isArray(d.data)) {
+          const map = {};
+          d.data.forEach(m => { if (m.isActive && m.imageUrl) map[m.key] = m.imageUrl; });
+          setMediaMap(map);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div id="about" className="about-container">
       {/* ── About Us Hero ── */}
@@ -28,7 +45,7 @@ const About = () => {
             </p>
           </div>
           <div className="about-hero-bg">
-            <img src="/image/image-copy.png" alt="Farmer holding grain" />
+            <img src={mediaMap.about_hero_photo || '/image/image-copy.png'} alt="Farmer holding grain" />
             <div className="fade-overlay"></div>
           </div>
         </div>
@@ -38,7 +55,7 @@ const About = () => {
       <section className="beliefs-section container">
         <div className="beliefs-inner card">
           <div className="beliefs-image-wrapper">
-            <img src="/image/image-copy-2.png" alt="Grains field" className="grains-img" />
+            <img src={mediaMap.about_beliefs_photo || '/image/image-copy-2.png'} alt="Grains field" className="grains-img" />
             <div className="beliefs-badge bg-primary">
               <p>Trust in Food.</p>
               <p>Respect for Farmers &amp; Sellers.</p>
@@ -150,7 +167,7 @@ const About = () => {
             </div>
 
             <div className="community-image">
-              <img src="/image/image-copy-3.png" alt="Community watching sunset" />
+              <img src={mediaMap.mission_community_photo || '/image/image-copy-3.png'} alt="Community watching sunset" />
             </div>
           </div>
         </section>
@@ -180,7 +197,7 @@ const About = () => {
 
           <div className="approach-hero-visual">
             <div className="approach-main-img">
-              <img src="/image/image-copy-4.png" alt="Farmer and rep" />
+              <img src={mediaMap.approach_main_photo || '/image/image-copy-4.png'} alt="Farmer and rep" />
             </div>
 
             <div className="floating-cards">

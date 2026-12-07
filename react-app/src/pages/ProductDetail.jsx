@@ -82,7 +82,9 @@ const ProductDetail = () => {
     ? Math.round(((product.price.mrp - product.price.selling) / product.price.mrp) * 100)
     : 0;
 
-  const waUrl = `https://wa.me/919016011150?text=${encodeURIComponent(product.whatsappMessage || `I'm interested in ${product.name} (${product.productId})`)}`;
+  const sellerTag = product.farmer?.farmerId ? ` | Seller ID: ${product.farmer.farmerId}` : '';
+  const waText = `${product.whatsappMessage || `I'm interested in ${product.name} (ID: ${product.productId})`}${sellerTag}`;
+  const waUrl = `https://wa.me/919016011150?text=${encodeURIComponent(waText)}`;
 
   const baseImages = (product.images || []).filter(Boolean);
   const fallbackExtras = [
@@ -265,11 +267,19 @@ const ProductDetail = () => {
           </div>
         </div>
 
-        {/* ── Farmer Profile Section ── */}
+        {/* ── Farmer / Seller Profile Section (Click to open full Seller Profile & All Products) ── */}
         {product.farmer && (
           <section className="pd-farmer-section">
-            <h2 className="pd-section-title"><Info size={18} /> About the Farmer / Seller</h2>
-            <div className="pd-farmer-card">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+              <h2 className="pd-section-title" style={{ margin: 0 }}><Info size={18} /> About the Farmer / Seller</h2>
+              <Link
+                to={`/sellers/${product.farmer.farmerId}`}
+                style={{ fontSize: '0.86rem', fontWeight: 700, color: '#1d5624', textDecoration: 'none', background: '#eef6ed', padding: '0.35rem 0.85rem', borderRadius: 999, border: '1px solid #cfe3cc' }}
+              >
+                View Seller Profile &amp; All Products →
+              </Link>
+            </div>
+            <Link to={`/sellers/${product.farmer.farmerId}`} className="pd-farmer-card" style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
               <div className="pd-farmer-avatar">
                 {product.farmer.photo ? (
                   <img src={product.farmer.photo} alt={product.farmer.name} />
@@ -284,9 +294,9 @@ const ProductDetail = () => {
                     : product.farmer.name}
                 </h3>
                 <p className="pd-farmer-id">
-                  Farmer / Seller ID: <strong>{product.farmer.farmerId}</strong>
-                  {product.farmer.chemicalFreeYear && (
-                    <> • Chemical-Free Since <strong>{product.farmer.chemicalFreeYear}</strong></>
+                  Seller ID: <strong>{product.farmer.farmerId}</strong>
+                  {(product.farmer.computedChemicalFreeYears || product.farmer.chemicalFreeYear) && (
+                    <> • <strong>{product.farmer.computedChemicalFreeYears || product.farmer.chemicalFreeYear} Years</strong> Chemical-Free</>
                   )}
                 </p>
                 <div className="pd-farmer-location">
@@ -319,7 +329,7 @@ const ProductDetail = () => {
                   </div>
                 )}
               </div>
-            </div>
+            </Link>
           </section>
         )}
       </main>

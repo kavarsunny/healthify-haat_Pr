@@ -37,6 +37,9 @@ const Shop = () => {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [expandedCat, setExpandedCat] = useState('all');
+  const [sortBy, setSortBy] = useState('default');
+  const [stockFilter, setStockFilter] = useState('all');
+  const [shopBannerUrl, setShopBannerUrl] = useState('');
   const [addingId, setAddingId] = useState(null);
   const [addedId, setAddedId] = useState(null);
   const [toast, setToast] = useState('');
@@ -74,6 +77,12 @@ const Shop = () => {
     authFetch('/farmers').then(res => {
       if (res?.success && Array.isArray(res.data)) {
         setSellers(res.data);
+      }
+    }).catch(() => {});
+    authFetch('/media?section=shop').then(res => {
+      if (res?.success && Array.isArray(res.data)) {
+        const hero = res.data.find(m => m.key === 'shop_hero_banner' && m.isActive);
+        if (hero?.imageUrl) setShopBannerUrl(hero.imageUrl);
       }
     }).catch(() => {});
   }, []);
@@ -144,6 +153,9 @@ const Shop = () => {
 
           {/* Right Header Actions */}
           <div className="shop-header-actions-exact">
+            <Link to="/sellers" className="shop-seller-nav-pill">
+              Know Your Seller
+            </Link>
             {/* Wishlist Link (Flipkart style) */}
             <Link
               to="/wishlist"
@@ -211,7 +223,10 @@ const Shop = () => {
       {/* ── Hero Banner (Exact match with V-Shape Product Range on Table) ── */}
       <section className="shop-hero-exact-section">
         <div className="shop-container">
-          <div className="shop-hero-exact-banner">
+          <div
+            className="shop-hero-exact-banner"
+            style={shopBannerUrl ? { backgroundImage: `url(${shopBannerUrl})` } : undefined}
+          >
             <div className="shop-hero-exact-overlay">
               <div className="shop-hero-exact-text">
                 <div className="shop-hero-brand-pill">
@@ -349,39 +364,94 @@ const Shop = () => {
             <button
               type="button"
               className="products-exact-view-all"
-              onClick={() => { setCategory('all'); setSearch(''); }}
+              onClick={() => { setCategory('all'); setSearch(''); setSortBy('default'); setStockFilter('all'); }}
             >
               View All <span className="arrow">→</span>
             </button>
           </div>
 
+          {/* Sort & Stock Filters Bar */}
+          <div className="shop-filters-bar">
+            <div className="shop-filter-group">
+              <label htmlFor="shop-sort-select" className="shop-filter-label">Sort:</label>
+              <select
+                id="shop-sort-select"
+                className="shop-filter-select"
+                value={sortBy}
+                onChange={e => setSortBy(e.target.value)}
+              >
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+              </select>
+            </div>
+
+            <div className="shop-filter-group">
+              <button
+                type="button"
+                className={`shop-filter-pill ${stockFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setStockFilter('all')}
+              >
+                All Stock
+              </button>
+              <button
+                type="button"
+                className={`shop-filter-pill ${stockFilter === 'in-stock' ? 'active' : ''}`}
+                onClick={() => setStockFilter('in-stock')}
+              >
+                In Stock Only
+              </button>
+            </div>
+          </div>
+
           {/* Products Grid */}
           {loading ? (
             <BrandLoader label="Loading fresh organic products..." />
-          ) : products.length === 0 ? (
-            <div className="shop-exact-empty">
-              <Wheat size={48} color="#0f592f" />
-              <h3>No products found</h3>
-              <p>Try switching categories or view our full harvest range.</p>
-              <button onClick={() => { setCategory('all'); setSearch(''); }} className="hero-exact-btn">
-                Show All Produce
-              </button>
-            </div>
-          ) : (
-            <div className="products-exact-grid">
-              {products.map(product => (
-                <ExactProductCard
-                  key={product.productId}
-                  product={product}
-                  onAddToCart={handleAddToCart}
-                  isAdding={addingId === product.productId}
-                  isAdded={addedId === product.productId}
-                  isWishlisted={isInWishlist(product.productId)}
-                  onToggleWishlist={() => toggleWishlist(product)}
-                />
-              ))}
-            </div>
-          )}
+          ) : (() => {
+            const filteredList = products
+              .filter(p => stockFilter === 'all' || (p.stock?.quantity ?? 0) > 0)
+              .sort((a, b) => {
+                if (sortBy === 'price-asc') return (a.price?.selling || 0) - (b.price?.selling || 0);
+                if (sortBy === 'price-desc') return (b.price?.selling || 0) - (a.price?.selling || 0);
+                if (sortBy === 'name-asc') return (a.name || '').localeCompare(b.name || '');
+                if (sortBy === 'name-desc') return (b.name || '').localeCompare(a.name || '');
+                return 0;
+              });
+
+            if (filteredList.length === 0) {
+              return (
+                <div className="shop-exact-empty">
+                  <Wheat size={48} color="#0f592f" />
+                  <h3>No products found</h3>
+                  <p>Try switching categories, filters, or view our full harvest range.</p>
+                  <button
+                    onClick={() => { setCategory('all'); setSearch(''); setSortBy('default'); setStockFilter('all'); }}
+                    className="hero-exact-btn"
+                  >
+                    Show All Products
+                  </button>
+                </div>
+              );
+            }
+
+            return (
+              <div className="products-exact-grid">
+                {filteredList.map(product => (
+                  <ExactProductCard
+                    key={product.productId}
+                    product={product}
+                    onAddToCart={handleAddToCart}
+                    isAdding={addingId === product.productId}
+                    isAdded={addedId === product.productId}
+                    isWishlisted={isInWishlist(product.productId)}
+                    onToggleWishlist={() => toggleWishlist(product)}
+                  />
+                ))}
+              </div>
+            );
+          })()}
         </div>
       </section>
 

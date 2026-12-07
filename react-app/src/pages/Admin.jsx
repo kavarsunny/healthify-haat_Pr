@@ -714,24 +714,48 @@ const ProductFormModal = ({ initial, farmers, categories, authFetch, onClose, on
         <h2>{isEdit ? `Edit Product (${initial.productId})` : 'Add New Product'}</h2>
         {error && <div className="modal-error">{error}</div>}
         <form onSubmit={handleSubmit} className="modal-form">
-          <input id="ap-name" required placeholder="Product Name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-          <textarea id="ap-desc" required placeholder="Description" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
-          <div className="modal-row">
-            <select id="ap-category" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
-              {effectiveCats.map(c => <option key={c.slug} value={c.slug}>{c.label}</option>)}
-            </select>
-            <select id="ap-farmer" value={form.farmerId} onChange={e => setForm({ ...form, farmerId: e.target.value })}>
-              {farmers.map(f => <option key={f.farmerId} value={f.farmerId}>{f.brandName ? `${f.brandName} — ${f.name}` : f.name}</option>)}
-            </select>
+          <div className="modal-field">
+            <label htmlFor="ap-name">Product Name *</label>
+            <input id="ap-name" required placeholder="Product Name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+          </div>
+          <div className="modal-field">
+            <label htmlFor="ap-desc">Product Description *</label>
+            <textarea id="ap-desc" required placeholder="Description" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
           </div>
           <div className="modal-row">
-            <input id="ap-mrp" type="number" required placeholder="MRP (₹)" value={form['price.mrp']} onChange={e => setForm({ ...form, 'price.mrp': e.target.value })} />
-            <input id="ap-selling" type="number" required placeholder="Selling Price (₹)" value={form['price.selling']} onChange={e => setForm({ ...form, 'price.selling': e.target.value })} />
-            <select id="ap-unit" value={form['price.unit']} onChange={e => setForm({ ...form, 'price.unit': e.target.value })}>
-              {['kg', 'g', 'litre', 'ml', 'piece', 'dozen', 'packet'].map(u => <option key={u}>{u}</option>)}
-            </select>
+            <div className="modal-field">
+              <label htmlFor="ap-category">Category *</label>
+              <select id="ap-category" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
+                {effectiveCats.map(c => <option key={c.slug} value={c.slug}>{c.label}</option>)}
+              </select>
+            </div>
+            <div className="modal-field">
+              <label htmlFor="ap-farmer">Seller / Farmer *</label>
+              <select id="ap-farmer" value={form.farmerId} onChange={e => setForm({ ...form, farmerId: e.target.value })}>
+                {farmers.map(f => <option key={f.farmerId} value={f.farmerId}>{f.brandName ? `${f.brandName} — ${f.name}` : f.name}</option>)}
+              </select>
+            </div>
           </div>
-          <input id="ap-stock" type="number" required placeholder="Stock Quantity" value={form['stock.quantity']} onChange={e => setForm({ ...form, 'stock.quantity': e.target.value })} />
+          <div className="modal-row">
+            <div className="modal-field">
+              <label htmlFor="ap-mrp">MRP (₹) *</label>
+              <input id="ap-mrp" type="number" required placeholder="MRP (₹)" value={form['price.mrp']} onChange={e => setForm({ ...form, 'price.mrp': e.target.value })} />
+            </div>
+            <div className="modal-field">
+              <label htmlFor="ap-selling">Selling Price (₹) *</label>
+              <input id="ap-selling" type="number" required placeholder="Selling Price (₹)" value={form['price.selling']} onChange={e => setForm({ ...form, 'price.selling': e.target.value })} />
+            </div>
+            <div className="modal-field">
+              <label htmlFor="ap-unit">Unit *</label>
+              <select id="ap-unit" value={form['price.unit']} onChange={e => setForm({ ...form, 'price.unit': e.target.value })}>
+                {['kg', 'g', 'litre', 'ml', 'piece', 'dozen', 'packet'].map(u => <option key={u}>{u}</option>)}
+              </select>
+            </div>
+          </div>
+          <div className="modal-field">
+            <label htmlFor="ap-stock">Stock Quantity * (0 = Out of Stock)</label>
+            <input id="ap-stock" type="number" required placeholder="Stock Quantity" value={form['stock.quantity']} onChange={e => setForm({ ...form, 'stock.quantity': e.target.value })} />
+          </div>
           <div className="modal-field-label">Product Images (4 Amazon-style Gallery Photos)</div>
           <div className="modal-row">
             <ImageUploader label="Image 1 (Main)" value={form.images[0]} onChange={val => updateImageAt(0, val)} folder="healthify-haat/products" />
@@ -767,6 +791,10 @@ const SellerFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
     fullAddress: initial?.fullAddress || '',
     awards: initial?.awards || '',
     chemicalFreeYear: initial?.chemicalFreeYear || '',
+    chemicalFreeBaseYears: initial?.chemicalFreeBaseYears ?? (Number(initial?.chemicalFreeYear) || 1),
+    chemicalFreeStartDate: initial?.chemicalFreeStartDate
+      ? String(initial.chemicalFreeStartDate).slice(0, 10)
+      : new Date().toISOString().slice(0, 10),
     phone: initial?.phone || '',
     village: initial?.village || '',
     district: initial?.district || '',
@@ -807,36 +835,79 @@ const SellerFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
         {error && <div className="modal-error">{error}</div>}
         <form onSubmit={handleSubmit} className="modal-form">
           <div className="modal-row">
-            <input placeholder="Unique ID (auto if blank)" value={form.farmerId} disabled={isEdit} onChange={e => setForm({ ...form, farmerId: e.target.value })} />
-            <input id="af-name" required placeholder="Owner Name *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+            <div className="modal-field">
+              <label>Unique Seller ID</label>
+              <input placeholder="Auto-generated if blank" value={form.farmerId} disabled={isEdit} onChange={e => setForm({ ...form, farmerId: e.target.value })} />
+            </div>
+            <div className="modal-field">
+              <label htmlFor="af-name">Owner Name *</label>
+              <input id="af-name" required placeholder="Owner Name *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+            </div>
           </div>
           <div className="modal-row">
-            <input placeholder="Brand Name (optional)" value={form.brandName} onChange={e => setForm({ ...form, brandName: e.target.value })} />
-            <input id="af-phone" placeholder="Phone Number (10 digits)" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+            <div className="modal-field">
+              <label>Brand Name (optional)</label>
+              <input placeholder="e.g. Mehendi by Pooja" value={form.brandName} onChange={e => setForm({ ...form, brandName: e.target.value })} />
+            </div>
+            <div className="modal-field">
+              <label htmlFor="af-phone">Phone Number</label>
+              <input id="af-phone" placeholder="10-digit mobile" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+            </div>
           </div>
-          <input placeholder="Products List (e.g. Deshi Cow's Ghee, Bio-enzyme, Chyavanprash)" value={form.productsList} onChange={e => setForm({ ...form, productsList: e.target.value })} />
-          <input placeholder="Full Address (e.g. Chanod Colony, Vapi, 396195 - Gujarat)" value={form.fullAddress} onChange={e => setForm({ ...form, fullAddress: e.target.value })} />
+          <div className="modal-field">
+            <label>Products List</label>
+            <input placeholder="e.g. Deshi Cow's Ghee, Bio-enzyme, Chyavanprash" value={form.productsList} onChange={e => setForm({ ...form, productsList: e.target.value })} />
+          </div>
+          <div className="modal-field">
+            <label>Full Address</label>
+            <input placeholder="Full Address" value={form.fullAddress} onChange={e => setForm({ ...form, fullAddress: e.target.value })} />
+          </div>
           <div className="modal-row">
-            <input placeholder="Awards / Recognition (optional)" value={form.awards} onChange={e => setForm({ ...form, awards: e.target.value })} />
-            <input placeholder="Chemical-Free Since Year (optional)" value={form.chemicalFreeYear} onChange={e => setForm({ ...form, chemicalFreeYear: e.target.value })} />
+            <div className="modal-field">
+              <label>Awards / Recognition (optional)</label>
+              <input placeholder="e.g. 1000+ Satisfied Customers" value={form.awards} onChange={e => setForm({ ...form, awards: e.target.value })} />
+            </div>
+            <div className="modal-field">
+              <label>Chemical-Free Years (Base)</label>
+              <input type="number" min="0" placeholder="e.g. 1" value={form.chemicalFreeBaseYears} onChange={e => setForm({ ...form, chemicalFreeBaseYears: Number(e.target.value), chemicalFreeYear: String(e.target.value) })} />
+            </div>
+            <div className="modal-field">
+              <label>Portal Registration / Start Date (Auto +1/yr)</label>
+              <input type="date" value={form.chemicalFreeStartDate} onChange={e => setForm({ ...form, chemicalFreeStartDate: e.target.value })} />
+            </div>
           </div>
           <div className="modal-row">
-            <input id="af-village" placeholder="Village / City" value={form.village} onChange={e => setForm({ ...form, village: e.target.value })} />
-            <input id="af-district" placeholder="District" value={form.district} onChange={e => setForm({ ...form, district: e.target.value })} />
-            <input id="af-state" placeholder="State" value={form.state} onChange={e => setForm({ ...form, state: e.target.value })} />
+            <div className="modal-field">
+              <label htmlFor="af-village">Village / City</label>
+              <input id="af-village" placeholder="Village / City" value={form.village} onChange={e => setForm({ ...form, village: e.target.value })} />
+            </div>
+            <div className="modal-field">
+              <label htmlFor="af-district">District</label>
+              <input id="af-district" placeholder="District" value={form.district} onChange={e => setForm({ ...form, district: e.target.value })} />
+            </div>
+            <div className="modal-field">
+              <label htmlFor="af-state">State</label>
+              <input id="af-state" placeholder="State" value={form.state} onChange={e => setForm({ ...form, state: e.target.value })} />
+            </div>
           </div>
-          <select id="af-farming" value={form.farmingType} onChange={e => setForm({ ...form, farmingType: e.target.value })}>
-            <option value="organic">Organic</option>
-            <option value="natural">Natural</option>
-            <option value="conventional">Conventional</option>
-          </select>
-          <textarea
-            id="af-bio"
-            rows="4"
-            placeholder="Short Introduction / Seller Story (ટૂંકમાં પરિચય)"
-            value={form.bio}
-            onChange={e => setForm({ ...form, bio: e.target.value })}
-          />
+          <div className="modal-field">
+            <label htmlFor="af-farming">Farming / Production Type</label>
+            <select id="af-farming" value={form.farmingType} onChange={e => setForm({ ...form, farmingType: e.target.value })}>
+              <option value="organic">Organic</option>
+              <option value="natural">Natural</option>
+              <option value="conventional">Conventional</option>
+            </select>
+          </div>
+          <div className="modal-field">
+            <label htmlFor="af-bio">Short Introduction / Seller Story</label>
+            <textarea
+              id="af-bio"
+              rows="4"
+              placeholder="Short Introduction / Seller Story (ટૂંકમાં પરિચય)"
+              value={form.bio}
+              onChange={e => setForm({ ...form, bio: e.target.value })}
+            />
+          </div>
           <ImageUploader label="Owner Photo" value={form.photo} onChange={val => setForm({ ...form, photo: val })} folder="healthify-haat/sellers" />
           <div className="modal-field-label">Seller Product Photos (Min. 4 Photos from Device)</div>
           <div className="modal-row">
@@ -889,10 +960,19 @@ const CategoryFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
         <h2>{isEdit ? 'Edit Category' : 'Add Product Category'}</h2>
         {error && <div className="modal-error">{error}</div>}
         <form onSubmit={handleSubmit} className="modal-form">
-          <input required placeholder="Category Name (e.g. Millets)" value={form.label} onChange={e => setForm({ ...form, label: e.target.value })} />
-          <input placeholder="Slug (e.g. millets — auto if blank)" value={form.slug} onChange={e => setForm({ ...form, slug: e.target.value })} />
+          <div className="modal-field">
+            <label>Category Name *</label>
+            <input required placeholder="Category Name (e.g. Millets)" value={form.label} onChange={e => setForm({ ...form, label: e.target.value })} />
+          </div>
+          <div className="modal-field">
+            <label>Category Slug (auto if blank)</label>
+            <input placeholder="Slug (e.g. millets)" value={form.slug} onChange={e => setForm({ ...form, slug: e.target.value })} />
+          </div>
           <ImageUploader label="Category Banner Photo" value={form.image} onChange={val => setForm({ ...form, image: val })} folder="healthify-haat/categories" />
-          <input type="number" placeholder="Sort Order" value={form.order} onChange={e => setForm({ ...form, order: Number(e.target.value) })} />
+          <div className="modal-field">
+            <label>Sort Order</label>
+            <input type="number" placeholder="Sort Order" value={form.order} onChange={e => setForm({ ...form, order: Number(e.target.value) })} />
+          </div>
           <div className="modal-checks">
             <label><input type="checkbox" checked={form.isActive} onChange={e => setForm({ ...form, isActive: e.target.checked })} /> Active on Shop</label>
           </div>
@@ -937,18 +1017,30 @@ const MediaFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
         <h2>{isEdit ? 'Edit Banner / Photo' : 'Add Website Banner / Photo'}</h2>
         {error && <div className="modal-error">{error}</div>}
         <form onSubmit={handleSubmit} className="modal-form">
-          <input required placeholder="Unique Key (e.g. shop_hero_banner)" value={form.key} disabled={isEdit} onChange={e => setForm({ ...form, key: e.target.value })} />
-          <input required placeholder="Title (e.g. Shop Top Banner)" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} />
-          <select value={form.section} onChange={e => setForm({ ...form, section: e.target.value })}>
-            <option value="home">Home</option>
-            <option value="shop">Shop</option>
-            <option value="about">About Us</option>
-            <option value="contact">Contact</option>
-            <option value="promo">Promo Popup</option>
-            <option value="product-banner">Product Banner</option>
-          </select>
+          <div className="modal-field">
+            <label>Banner Key *</label>
+            <input required placeholder="Unique Key (e.g. shop_hero_banner)" value={form.key} disabled={isEdit} onChange={e => setForm({ ...form, key: e.target.value })} />
+          </div>
+          <div className="modal-field">
+            <label>Banner Title *</label>
+            <input required placeholder="Title (e.g. Shop Top Banner)" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} />
+          </div>
+          <div className="modal-field">
+            <label>Website Section</label>
+            <select value={form.section} onChange={e => setForm({ ...form, section: e.target.value })}>
+              <option value="home">Home</option>
+              <option value="shop">Shop</option>
+              <option value="about">About Us</option>
+              <option value="contact">Contact</option>
+              <option value="promo">Promo Popup</option>
+              <option value="product-banner">Product Banner</option>
+            </select>
+          </div>
           <ImageUploader label="Banner / Website Photo *" value={form.imageUrl} onChange={val => setForm({ ...form, imageUrl: val })} folder="healthify-haat/banners" />
-          <input placeholder="Optional Link URL (e.g. /shop)" value={form.linkUrl} onChange={e => setForm({ ...form, linkUrl: e.target.value })} />
+          <div className="modal-field">
+            <label>Redirect Link URL (optional)</label>
+            <input placeholder="Optional Link URL (e.g. /shop)" value={form.linkUrl} onChange={e => setForm({ ...form, linkUrl: e.target.value })} />
+          </div>
           <div className="modal-checks">
             <label><input type="checkbox" checked={form.isActive} onChange={e => setForm({ ...form, isActive: e.target.checked })} /> Active</label>
           </div>

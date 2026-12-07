@@ -103,27 +103,33 @@ export const clearCart = async (req, res) => {
 export const checkout = async (req, res) => {
   try {
     const { deliveryAddress, notes } = req.body;
-    const user = await User.findById(req.user._id).populate('cart.productId');
+    const user = await User.findById(req.user._id).populate({
+      path: 'cart.productId',
+      populate: { path: 'farmer', select: 'farmerId name brandName' }
+    });
 
     if (!user.cart.length) {
       return res.status(400).json({ success: false, message: 'Cart is empty.' });
     }
 
-    const items = user.cart
-      .filter(i => i.productId?.isActive)
-      .map(i => ({
-        product: i.productId._id,
-        productId: i.productId.productId,
-        name: i.productId.name,
-        price: i.productId.price.selling,
-        quantity: i.quantity,
-        subtotal: i.productId.price.selling * i.quantity
-      }));
+    const activeCartItems = user.cart.filter(i => i.productId?.isActive);
+    const items = activeCartItems.map(i => ({
+      product: i.productId._id,
+      productId: i.productId.productId,
+      name: i.productId.name,
+      price: i.productId.price.selling,
+      quantity: i.quantity,
+      subtotal: i.productId.price.selling * i.quantity
+    }));
 
     const totalAmount = items.reduce((s, i) => s + i.subtotal, 0);
 
-    // Build WhatsApp message
-    const waLines = items.map(i => `- ${i.name} (ID: ${i.productId}) x${i.quantity} = ₹${i.subtotal}`);
+    // Build WhatsApp message with Seller ID
+    const waLines = activeCartItems.map(i => {
+      const p = i.productId;
+      const sellerTag = p.farmer?.farmerId ? ` | Seller ID: ${p.farmer.farmerId}` : '';
+      return `- ${p.name} (ID: ${p.productId}${sellerTag}) x${i.quantity} = ₹${p.price.selling * i.quantity}`;
+    });
     const waMsg = encodeURIComponent(
       `🌿 Healthify Haat Order\n\nCustomer: ${user.name} (${user.phone})\n\nItems:\n${waLines.join('\n')}\n\nTotal: ₹${totalAmount}\n\nAddress: ${deliveryAddress?.street || ''}, ${deliveryAddress?.city || ''}\n\nNotes: ${notes || 'None'}`
     );

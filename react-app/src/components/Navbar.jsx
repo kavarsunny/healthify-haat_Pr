@@ -50,6 +50,7 @@ const Navbar = ({ onOpenConnect }) => {
         <nav className="nav-links">
           <a href="#home">{t('navHome')}</a>
           <a href="/shop">{t('navShop')}</a>
+          <a href="/sellers">Know Your Seller</a>
           <a href="/orders">{t('navOrders')}</a>
           <a href="#about">{t('navAbout')}</a>
           <a href="#contact">{t('navContact')}</a>
@@ -90,6 +91,7 @@ const Navbar = ({ onOpenConnect }) => {
         <nav className="mobile-nav-links">
           <a href="#home" onClick={closeMobileMenu}>{t('navHome')}</a>
           <a href="/shop" onClick={closeMobileMenu}>{t('navShop')}</a>
+          <a href="/sellers" onClick={closeMobileMenu}>Know Your Seller</a>
           <a href="/orders" onClick={closeMobileMenu}>{t('navOrders')}</a>
           <a href="#about" onClick={closeMobileMenu}>{t('navAbout')}</a>
           <a href="#contact" onClick={closeMobileMenu}>{t('navContact')}</a>

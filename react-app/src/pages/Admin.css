@@ -717,6 +717,18 @@
   margin-bottom: -0.35rem;
 }
 
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.modal-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #374151;
+}
+
 /* ── E-Commerce Catalog, Category, Seller & Media Grids ── */
 .admin-filter-pills {
   display: flex;

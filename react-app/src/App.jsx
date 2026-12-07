@@ -16,6 +16,7 @@ import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
 import Orders from './pages/Orders';
 import Admin from './pages/Admin';
+import KnowYourSeller from './pages/KnowYourSeller';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -86,6 +87,8 @@ function AppInner() {
         {/* ── Shop (public) ── */}
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/product/:productId" element={<ProductDetail />} />
+        <Route path="/sellers" element={<KnowYourSeller />} />
+        <Route path="/sellers/:farmerId" element={<KnowYourSeller />} />
 
         {/* ── Wishlist (Flipkart style) ── */}
         <Route path="/wishlist" element={<Wishlist />} />

@@ -1,11 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Camera, Send, Leaf } from 'lucide-react';
 import { GUJARAT_CITIES, buildConnectWhatsAppUrl } from '../utils/connect';
 import { useLanguage } from '../context/LanguageContext';
 import './Contact.css';
 
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const Contact = () => {
   const { t } = useLanguage();
+  const [heroPhoto, setHeroPhoto] = useState('/image/image-copy-9.png');
+
+  useEffect(() => {
+    fetch(`${API}/media?section=contact`)
+      .then(r => r.json())
+      .then(d => {
+        if (d?.success && Array.isArray(d.data)) {
+          const item = d.data.find(m => m.key === 'contact_hero_photo' && m.isActive);
+          if (item?.imageUrl) setHeroPhoto(item.imageUrl);
+        }
+      })
+      .catch(() => {});
+  }, []);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -58,7 +73,7 @@ const Contact = () => {
         </div>
 
         <div className="contact-hero-image">
-          <img src="/image/image-copy-9.png" alt="Farmers smiling" />
+          <img src={heroPhoto} alt="Farmers smiling" />
           <div className="fade-overlay-right"></div>
         </div>
       </section>

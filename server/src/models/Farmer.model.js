@@ -34,6 +34,15 @@ const farmerSchema = new mongoose.Schema(
       type: String,
       trim: true
     },
+    chemicalFreeBaseYears: {
+      type: Number,
+      default: 1,
+      min: 0
+    },
+    chemicalFreeStartDate: {
+      type: Date,
+      default: Date.now
+    },
     phone: {
       type: String,
       match: [/^[6-9]\d{9}$/, 'Invalid phone number']
@@ -52,8 +61,24 @@ const farmerSchema = new mongoose.Schema(
     certifications: [String],
     isActive: { type: Boolean, default: true }
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true }
+  }
 );
+
+farmerSchema.virtual('computedChemicalFreeYears').get(function () {
+  const base = Number(this.chemicalFreeBaseYears ?? this.chemicalFreeYear) || 1;
+  const start = this.chemicalFreeStartDate || this.createdAt || new Date();
+  const now = new Date();
+  let elapsed = now.getFullYear() - start.getFullYear();
+  const mDiff = now.getMonth() - start.getMonth();
+  if (mDiff < 0 || (mDiff === 0 && now.getDate() < start.getDate())) {
+    elapsed -= 1;
+  }
+  return Math.max(base, base + Math.max(0, elapsed));
+});
 
 const Farmer = mongoose.model('Farmer', farmerSchema);
 export default Farmer;
