@@ -1,0 +1,114 @@
+HEALTHIFY HAAT - CHANGES & CHECKLIST SUMMARY
+============================================
+Latest Commit: 36687e5 (origin/main)
+Date: 2026-12-07
+
+--------------------------------------------
+1. @SUNNY KAVAR CHECKLIST STATUS
+--------------------------------------------
+
+[READY] 1. Signup / Login
+  - Mobile OTP login auto-creates user accounts.
+  - Mock OTP 123123 works for phone 9898767698 when OTP_MOCK=true.
+  - Admin email login is also active.
+
+[READY] 2. Logo Corrected (No Background)
+  - Extracted transparent PNG (391x178) from uploaded logo image.
+  - Saved at: react-app/public/image/logo.png
+
+[READY] 3. Know Your Seller Page in Top Navbar
+  - Added "Know Your Seller" link in Navbar near Shop & Orders.
+  - Routes added: /sellers and /sellers/:farmerId
+
+[READY] 4. Shop (/shop) - Explore Category in 1 Line on Mobile
+  - On mobile (<= 768px), each category renders as a full-width single row with text wrapping enabled so long category names do not get cut off.
+
+[NOTE]  5. Shop (/shop) - AI Product Image Logo
+  - Any product image can be replaced directly from Admin using the "Choose from Device" Cloudinary uploader.
+
+[READY] 6. Shop (/shop) - Filters Added
+  - Sort options: Featured, Price: Low to High, Price: High to Low, Name: A to Z, Name: Z to A.
+  - Stock filter: All Stock, In Stock Only.
+  - Dynamic Category filter loaded from /api/categories.
+
+[READY] 7. Product Detail (/shop/product/:id) - About Seller -> Full Profile
+  - Clicking "About the Farmer / Seller" opens /sellers/:farmerId showing the seller's profile and all of their products (similar to Instagram post -> profile).
+
+[DECISION NEEDED] 8. Certified Organic Badge
+  - Currently displays only when "isOrganic" is checked for a product in Admin.
+  - Confirm whether to keep as "Certified Organic", rename (e.g., "100% Chemical-Free"), or remove it.
+
+[READY] 9. WhatsApp Order Message Includes Seller ID
+  - Seller ID is included in both single-product WhatsApp inquiry messages and cart checkout WhatsApp order messages.
+
+[ANSWERED] 10. Admin - Minimum Stock for "Out of Stock"
+  - Minimum stock for "Out of Stock" is 0 (quantity <= 0) on Shop and Product Detail.
+  - Admin highlights stock <= 10 with a "Low Stock" warning badge.
+
+[READY] 11. Admin - Auto-Incrementing Chemical-Free Year on Seller Profile
+  - Added chemicalFreeBaseYears + chemicalFreeStartDate + computedChemicalFreeYears virtual.
+  - Automatically increases by +1 year every year from the registration/start date.
+
+[READY] 12. Admin - Labels on Edit Modal Inputs
+  - Added clear field labels (<label>) to all Add/Edit modals (Products, Categories, Sellers, Banners) so every input box is clearly identified when editing existing records.
+
+[READY] 13. Admin - Banners & Photos Feature
+  - Full CRUD for website banners and photos with device upload to Cloudinary.
+  - Wired live to Shop (shop_hero_banner), About Us, and Contact pages.
+
+--------------------------------------------
+2. COMPLETE LIST OF FILES CHANGED / ADDED
+--------------------------------------------
+
+BRANDING, NAVIGATION & MULTI-LANGUAGE
+- react-app/public/image/logo.png
+  Transparent Healthify Haat logo (background removed).
+- react-app/src/components/Navbar.jsx & Navbar.css
+  Updated navigation order: Home -> Shop -> Know Your Seller -> Orders -> About Us -> Contact & Connect -> Language Switcher -> Login/Logout.
+- react-app/src/components/BrandLoader.jsx & BrandLoader.css
+  Branded loading spinner with logo and Healthify Haat name.
+- react-app/src/pages/Home.jsx & Home.css
+  Reordered sections: Hero -> Shop Preview -> Merged About Us -> Merged Contact & Connect.
+- react-app/src/i18n/translations.js, LanguageContext.jsx, LanguagePopup.jsx & LanguagePopup.css
+  Added 3-language support (English, Hindi, Gujarati) with startup language selector popup.
+
+STOREFRONT (SHOP, SELLERS & PRODUCT DETAIL)
+- react-app/src/pages/KnowYourSeller.jsx & KnowYourSeller.css
+  Dedicated Know Your Seller directory and individual seller profile view (/sellers and /sellers/:farmerId).
+- react-app/src/App.jsx
+  Added /sellers and /sellers/:farmerId routes and BrandLoader integration.
+- react-app/src/pages/Shop.jsx & Shop.css
+  Added Instagram-style Seller Stories strip + modal, 1-line mobile category capsules, Sort & Stock filters, dynamic categories, and live shop_hero_banner.
+- react-app/src/pages/ProductDetail.jsx & ProductDetail.css
+  Added 4-image gallery, clickable About Seller card linking to /sellers/:farmerId, and Seller ID in direct WhatsApp inquiry message.
+- server/src/controllers/cart.controller.js
+  Populates farmer details on cart products and includes Seller ID in WhatsApp checkout message.
+
+ADMIN PANEL, MEDIA UPLOAD & BACKEND
+- react-app/src/pages/Admin.jsx & Admin.css
+  Redesigned e-commerce Admin console (slate-navy & emerald theme, 2-line grouped sidebar, mobile slide-out drawer, search/category/order filters, and labeled Add/Edit modal fields).
+- react-app/src/components/ImageUploader.jsx & ImageUploader.css
+  Client-side image compression + Cloudinary device upload component.
+- server/src/controllers/upload.controller.js & server/src/routes/upload.routes.js
+  POST /api/upload endpoint for Cloudinary uploads.
+- server/src/models/Farmer.model.js, farmer.controller.js & farmer.routes.js
+  Extended seller profile fields, DELETE /api/farmers/:farmerId, and auto-incrementing computedChemicalFreeYears.
+- server/src/models/Category.model.js, category.controller.js, category.routes.js & Product.model.js
+  Dynamic category CRUD API and removed restrictive category enum.
+- server/src/models/SiteMedia.model.js, media.controller.js & media.routes.js
+  Site media/banners CRUD API wired into Shop, About.jsx, and Contact.jsx.
+- server/src/controllers/auth.controller.js
+  Fixed mock OTP 123123 support for 9898767698 when OTP_MOCK=true.
+- server/src/index.js, render.yaml, react-app/vercel.json
+  Production CORS_ORIGIN, morgan('combined') logging, and deployment configs.
+
+--------------------------------------------
+3. PRODUCTION ENV REMINDER (RENDER)
+--------------------------------------------
+Ensure these environment variables are set in Render:
+- MONGO_URI
+- CORS_ORIGIN
+- OTP_MOCK=true
+- CLOUDINARY_CLOUD_NAME
+- CLOUDINARY_API_KEY
+- CLOUDINARY_API_SECRET

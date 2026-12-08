@@ -195,7 +195,7 @@ const ProductDetail = () => {
               <span className="pd-category">{product.category}</span>
               {product.isOrganic && (
                 <span className="pd-organic-badge">
-                  <Leaf size={12} /> Certified Organic
+                  <Leaf size={12} /> Verified
                 </span>
               )}
             </div>

@@ -128,7 +128,7 @@ const KnowYourSeller = () => {
 
           {selectedSeller.productPhotos?.filter(Boolean).length > 0 && (
             <section className="kys-section-card">
-              <h2>Gallery</h2>
+              <h2>From Field</h2>
               <div className="kys-gallery-grid">
                 {selectedSeller.productPhotos.filter(Boolean).map((url, idx) => (
                   <img key={idx} src={url} alt={`${selectedSeller.name} ${idx + 1}`} />
@@ -170,9 +170,10 @@ const KnowYourSeller = () => {
   }
 
   const filteredSellers = sellers.filter(s => {
-    if (!search.trim()) return true;
-    const hay = `${s.name} ${s.brandName || ''} ${s.productsList || ''} ${s.fullAddress || ''} ${s.village || ''} ${s.district || ''}`.toLowerCase();
-    return hay.includes(search.toLowerCase());
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    const hay = `${s.farmerId || ''} ${s.name || ''} ${s.brandName || ''} ${s.productsList || ''} ${s.fullAddress || ''} ${s.village || ''} ${s.district || ''}`.toLowerCase();
+    return hay.includes(q);
   });
 
   return (
@@ -202,7 +203,7 @@ const KnowYourSeller = () => {
             <Search size={16} />
             <input
               type="text"
-              placeholder="Search seller, brand, city, or product..."
+              placeholder="Search seller, ID (SLR-...), brand, city, or product..."
               value={search}
               onChange={e => setSearch(e.target.value)}
             />

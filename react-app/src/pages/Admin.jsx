@@ -837,7 +837,7 @@ const SellerFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
           <div className="modal-row">
             <div className="modal-field">
               <label>Unique Seller ID</label>
-              <input placeholder="Auto-generated if blank" value={form.farmerId} disabled={isEdit} onChange={e => setForm({ ...form, farmerId: e.target.value })} />
+              <input placeholder="Auto-generated if blank (SLR-...)" value={form.farmerId} disabled={isEdit} onChange={e => setForm({ ...form, farmerId: e.target.value })} />
             </div>
             <div className="modal-field">
               <label htmlFor="af-name">Owner Name *</label>
@@ -909,14 +909,14 @@ const SellerFormModal = ({ initial, authFetch, onClose, onSuccess }) => {
             />
           </div>
           <ImageUploader label="Owner Photo" value={form.photo} onChange={val => setForm({ ...form, photo: val })} folder="healthify-haat/sellers" />
-          <div className="modal-field-label">Seller Product Photos (Min. 4 Photos from Device)</div>
+          <div className="modal-field-label">From Field Photos (Min. 4 Photos from Device)</div>
           <div className="modal-row">
-            <ImageUploader label="Product Photo 1" value={form.productPhotos[0]} onChange={val => updateProductPhotoAt(0, val)} folder="healthify-haat/sellers" />
-            <ImageUploader label="Product Photo 2" value={form.productPhotos[1]} onChange={val => updateProductPhotoAt(1, val)} folder="healthify-haat/sellers" />
+            <ImageUploader label="Field Photo 1" value={form.productPhotos[0]} onChange={val => updateProductPhotoAt(0, val)} folder="healthify-haat/sellers" />
+            <ImageUploader label="Field Photo 2" value={form.productPhotos[1]} onChange={val => updateProductPhotoAt(1, val)} folder="healthify-haat/sellers" />
           </div>
           <div className="modal-row">
-            <ImageUploader label="Product Photo 3" value={form.productPhotos[2]} onChange={val => updateProductPhotoAt(2, val)} folder="healthify-haat/sellers" />
-            <ImageUploader label="Product Photo 4" value={form.productPhotos[3]} onChange={val => updateProductPhotoAt(3, val)} folder="healthify-haat/sellers" />
+            <ImageUploader label="Field Photo 3" value={form.productPhotos[2]} onChange={val => updateProductPhotoAt(2, val)} folder="healthify-haat/sellers" />
+            <ImageUploader label="Field Photo 4" value={form.productPhotos[3]} onChange={val => updateProductPhotoAt(3, val)} folder="healthify-haat/sellers" />
           </div>
           <div className="modal-actions">
             <button type="button" onClick={onClose} className="modal-cancel-btn">Cancel</button>

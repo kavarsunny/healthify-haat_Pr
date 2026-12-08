@@ -525,7 +525,7 @@ const Shop = () => {
 
             {activeSeller.productPhotos?.filter(Boolean).length > 0 && (
               <div className="seller-modal-gallery">
-                <h4>Product Photos</h4>
+                <h4>From Field</h4>
                 <div className="seller-modal-photos-grid">
                   {activeSeller.productPhotos.filter(Boolean).map((photoUrl, idx) => (
                     <img key={idx} src={photoUrl} alt={`${activeSeller.name} product ${idx + 1}`} />

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ConnectModal from './components/ConnectModal';
 import BrandLoader from './components/BrandLoader';
 import LanguagePopup from './components/LanguagePopup';
+import PromoPopup from './components/PromoPopup';
 import Home from './pages/Home';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -54,6 +55,7 @@ function MarketingLayout({ children, onOpenConnect, isConnectOpen, setIsConnectO
 
 // ── App inner (needs router context for location) ────────────
 function AppInner() {
+  const { pathname } = useLocation();
   const [isConnectOpen, setIsConnectOpen] = useState(false);
   const [connectType, setConnectType] = useState('Buyer');
 
@@ -63,9 +65,11 @@ function AppInner() {
   };
 
   const layoutProps = { onOpenConnect: openConnect, isConnectOpen, setIsConnectOpen, connectType };
+  const showPromo = !pathname.startsWith('/admin') && !pathname.startsWith('/login');
 
   return (
     <div className="app-wrapper">
+      {showPromo && <PromoPopup />}
       <Routes>
         {/* ── Marketing / public pages ── */}
         <Route path="/" element={

@@ -5,7 +5,7 @@ const farmerSchema = new mongoose.Schema(
   {
     farmerId: {
       type: String,
-      default: () => `FRM-${uuidv4().slice(0, 8).toUpperCase()}`,
+      default: () => `SLR-${uuidv4().slice(0, 8).toUpperCase()}`,
       unique: true,
       trim: true
     },
