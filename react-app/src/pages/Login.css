@@ -341,3 +341,54 @@
   background: #2c7a36;
 }
 
+/* ── Set Password Popup Modal ── */
+.pwd-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.pwd-modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.pwd-modal-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.pwd-modal-card h2 {
+  margin: 0 0 0.4rem;
+  color: #14532d;
+  font-size: 1.35rem;
+}
+
+.pwd-modal-sub {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.pwd-modal-card .login-form {
+  text-align: left;
+}
+

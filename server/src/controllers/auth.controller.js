@@ -155,7 +155,7 @@ export const verifyEmailOTP = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Email and OTP are required.' });
     }
 
-    const user = await User.findOne({ email }).select('+otp');
+    const user = await User.findOne({ email }).select('+otp +password');
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found. Request OTP first.' });
     }
@@ -178,6 +178,7 @@ export const verifyEmailOTP = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid OTP.' });
     }
 
+    const needsPassword = !user.password;
     user.isVerified = true;
     if (name && name.trim()) user.name = name.trim();
     user.otp = undefined;
@@ -188,6 +189,7 @@ export const verifyEmailOTP = async (req, res) => {
       success: true,
       message: 'Login successful.',
       token,
+      needsPassword,
       user: {
         userId: user.userId,
         name: user.name,
@@ -198,6 +200,32 @@ export const verifyEmailOTP = async (req, res) => {
     });
   } catch (err) {
     console.error('[verifyEmailOTP]', err);
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// ──────────────────────────────────────────────────────────────
+// Set Password after OTP Signup / Login
+// POST /api/auth/set-password  (protected)
+// ──────────────────────────────────────────────────────────────
+export const setPassword = async (req, res) => {
+  try {
+    const { password } = req.body;
+    if (!password || typeof password !== 'string' || password.length < 6) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters.' });
+    }
+
+    const user = await User.findById(req.user._id).select('+password');
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found.' });
+    }
+
+    user.password = password;
+    await user.save();
+
+    return res.json({ success: true, message: 'Password saved successfully!' });
+  } catch (err) {
+    console.error('[setPassword]', err);
     return res.status(500).json({ success: false, message: err.message });
   }
 };

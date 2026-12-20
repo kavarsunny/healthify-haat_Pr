@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requestOTP, verifyOTP, requestEmailOTP, verifyEmailOTP, emailLogin, getMe, updateProfile } from '../controllers/auth.controller.js';
+import { requestOTP, verifyOTP, requestEmailOTP, verifyEmailOTP, setPassword, emailLogin, getMe, updateProfile } from '../controllers/auth.controller.js';
 import { protect } from '../middleware/auth.middleware.js';
 import rateLimit from 'express-rate-limit';
 
@@ -24,6 +24,7 @@ router.post('/email-otp/verify', verifyEmailOTP);
 router.post('/login', emailLogin);
 
 // Protected
+router.post('/set-password', protect, setPassword);
 router.get('/me', protect, getMe);
 router.patch('/me', protect, updateProfile);
 

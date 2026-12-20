@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Phone, Mail, Lock, ArrowRight, RefreshCw, Leaf, Shield, KeyRound } from 'lucide-react';
+import { Mail, Lock, ArrowRight, RefreshCw, Shield, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
@@ -10,8 +10,8 @@ const Login = ({ adminOnly = false }) => {
   const navigate = useNavigate();
   const { user, login } = useAuth();
 
-  const [mode, setMode] = useState(adminOnly ? 'email' : 'email-otp'); // 'email-otp' | 'otp' | 'email'
-  const [step, setStep] = useState(1);     // OTP: step 1 = contact, step 2 = verify
+  const [mode, setMode] = useState(adminOnly ? 'email' : 'email-otp'); // 'email-otp' | 'email'
+  const [step, setStep] = useState(1);     // Email OTP: step 1 = email, step 2 = verify
 
   // Redirect if already logged in as superuser
   useEffect(() => {
@@ -20,68 +20,27 @@ const Login = ({ adminOnly = false }) => {
     }
   }, [adminOnly, user, navigate]);
 
-  // OTP form
-  const [phone, setPhone] = useState(adminOnly ? '9999999999' : '');
+  // Email OTP state
   const [otp, setOtp] = useState('');
   const [name, setName] = useState('');
   const [isNewUser, setIsNewUser] = useState(false);
 
-  // Email form
+  // Email & Password state
   const [email, setEmail] = useState(adminOnly ? 'admin@healthifyhaat.com' : '');
   const [password, setPassword] = useState('');
+
+  // Set Password popup state (for new OTP users)
+  const [showSetPwdModal, setShowSetPwdModal] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [pwdError, setPwdError] = useState('');
+  const [pwdSaving, setPwdSaving] = useState(false);
+  const [pendingToken, setPendingToken] = useState('');
+  const [pendingDest, setPendingDest] = useState('/shop');
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-
-  // ── OTP: Request ──────────────────────────────────────────
-  const handleRequestOTP = async (e) => {
-    e.preventDefault();
-    setError(''); setLoading(true);
-    try {
-      const res = await fetch(`${API}/auth/otp/request`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone })
-      });
-      const data = await res.json();
-      if (!data.success) { setError(data.message); return; }
-      setIsNewUser(data.isNewUser);
-      setSuccess('OTP sent to your mobile via SMS!');
-      setStep(2);
-    } catch {
-      setError('Server error. Make sure the backend is running.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // ── OTP: Verify ───────────────────────────────────────────
-  const handleVerifyOTP = async (e) => {
-    e.preventDefault();
-    setError(''); setLoading(true);
-    try {
-      const res = await fetch(`${API}/auth/otp/verify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone, otp, name: name || undefined })
-      });
-      const data = await res.json();
-      if (!data.success) { setError(data.message); return; }
-
-      if (adminOnly && data.user?.role !== 'superuser') {
-        setError('Access denied. This portal is for Super Admin accounts only.');
-        return;
-      }
-
-      login(data.token, data.user);
-      navigate(data.user.role === 'superuser' ? '/admin' : '/shop');
-    } catch {
-      setError('Server error.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   // ── Email OTP: Request ────────────────────────────────────
   const handleRequestEmailOTP = async (e) => {
@@ -132,7 +91,16 @@ const Login = ({ adminOnly = false }) => {
       }
 
       login(data.token, data.user);
-      navigate(data.user.role === 'superuser' ? '/admin' : '/shop');
+      const dest = data.user.role === 'superuser' ? '/admin' : '/shop';
+
+      if (data.needsPassword) {
+        setPendingToken(data.token);
+        setPendingDest(dest);
+        setShowSetPwdModal(true);
+        return;
+      }
+
+      navigate(dest);
     } catch {
       setError('Server error.');
     } finally {
@@ -140,7 +108,43 @@ const Login = ({ adminOnly = false }) => {
     }
   };
 
-  // ── Email Login ───────────────────────────────────────────
+  // ── Set Password Modal Submit ─────────────────────────────
+  const handleSetPassword = async (e) => {
+    e.preventDefault();
+    setPwdError('');
+    if (newPassword.length < 6) {
+      setPwdError('Password must be at least 6 characters.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwdError('Passwords do not match.');
+      return;
+    }
+    setPwdSaving(true);
+    try {
+      const res = await fetch(`${API}/auth/set-password`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${pendingToken}`
+        },
+        body: JSON.stringify({ password: newPassword })
+      });
+      const data = await res.json();
+      if (!data.success) {
+        setPwdError(data.message || 'Could not save password.');
+        return;
+      }
+      setShowSetPwdModal(false);
+      navigate(pendingDest);
+    } catch {
+      setPwdError('Server error while saving password.');
+    } finally {
+      setPwdSaving(false);
+    }
+  };
+
+  // ── Email + Password Login ────────────────────────────────
   const handleEmailLogin = async (e) => {
     e.preventDefault();
     setError(''); setLoading(true);
@@ -213,13 +217,6 @@ const Login = ({ adminOnly = false }) => {
             <Mail size={16} /> Email OTP
           </button>
           <button
-            id="tab-otp"
-            className={`login-tab ${mode === 'otp' ? 'active' : ''}`}
-            onClick={() => { setMode('otp'); setStep(1); setOtp(''); setError(''); setSuccess(''); }}
-          >
-            <Phone size={16} /> Mobile OTP
-          </button>
-          <button
             id="tab-email"
             className={`login-tab ${mode === 'email' ? 'active' : ''}`}
             onClick={() => { setMode('email'); setError(''); setSuccess(''); }}
@@ -232,7 +229,7 @@ const Login = ({ adminOnly = false }) => {
         {error && <div className="login-alert error">{error}</div>}
         {success && <div className="login-alert success">{success}</div>}
 
-        {/* ── Email OTP Mode (Brevo SMTP) ── */}
+        {/* ── Email OTP Mode (Brevo) ── */}
         {mode === 'email-otp' && (
           <>
             {step === 1 && (
@@ -306,84 +303,7 @@ const Login = ({ adminOnly = false }) => {
           </>
         )}
 
-        {/* ── OTP Mode ── */}
-        {mode === 'otp' && (
-          <>
-            {step === 1 && (
-              <form onSubmit={handleRequestOTP} className="login-form">
-                <div className="form-group">
-                  <label htmlFor="phone-input">Mobile Number</label>
-                  <div className="input-wrap">
-                    <span className="input-prefix">+91</span>
-                    <input
-                      id="phone-input"
-                      type="tel"
-                      placeholder="9876543210"
-                      value={phone}
-                      onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                      required
-                      maxLength={10}
-                      pattern="[6-9][0-9]{9}"
-                    />
-                  </div>
-                  <span className="form-hint">Enter your 10-digit Indian mobile number</span>
-                </div>
-                <button id="send-otp-btn" type="submit" className="login-btn" disabled={loading || phone.length !== 10}>
-                  {loading ? <RefreshCw size={18} className="spin" /> : <><ArrowRight size={18} /> Send OTP</>}
-                </button>
-              </form>
-            )}
-
-            {step === 2 && (
-              <form onSubmit={handleVerifyOTP} className="login-form">
-                <div className="otp-phone-show">
-                  OTP sent to <strong>+91 {phone}</strong>
-                  <button type="button" onClick={() => { setStep(1); setSuccess(''); setOtp(''); }} className="change-link">Change</button>
-                </div>
-
-                {isNewUser && (
-                  <div className="form-group">
-                    <label htmlFor="name-input">Your Name</label>
-                    <input
-                      id="name-input"
-                      type="text"
-                      placeholder="e.g. Ananya Sharma"
-                      value={name}
-                      onChange={e => setName(e.target.value)}
-                      required
-                    />
-                  </div>
-                )}
-
-                <div className="form-group">
-                  <label htmlFor="otp-input">Enter OTP</label>
-                  <input
-                    id="otp-input"
-                    type="text"
-                    placeholder="6-digit OTP"
-                    value={otp}
-                    onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    required
-                    maxLength={6}
-                    className="otp-input"
-                    autoFocus
-                  />
-                  <span className="form-hint">Enter the 6-digit OTP sent to your mobile number</span>
-                </div>
-
-                <button id="verify-otp-btn" type="submit" className="login-btn" disabled={loading || otp.length !== 6}>
-                  {loading ? <RefreshCw size={18} className="spin" /> : <><ArrowRight size={18} /> Verify & Login</>}
-                </button>
-
-                <button type="button" className="resend-link" onClick={handleRequestOTP} disabled={loading}>
-                  Resend OTP
-                </button>
-              </form>
-            )}
-          </>
-        )}
-
-        {/* ── Email Mode ── */}
+        {/* ── Email + Password Mode ── */}
         {mode === 'email' && (
           <form onSubmit={handleEmailLogin} className="login-form">
             <div className="form-group">
@@ -415,7 +335,7 @@ const Login = ({ adminOnly = false }) => {
               </div>
             </div>
             <button id="email-login-btn" type="submit" className="login-btn" disabled={loading}>
-              {loading ? <RefreshCw size={18} className="spin" /> : <><ArrowRight size={18} /> Login to Admin Panel</>}
+              {loading ? <RefreshCw size={18} className="spin" /> : <><ArrowRight size={18} /> {adminOnly ? 'Login to Admin Panel' : 'Login with Password'}</>}
             </button>
           </form>
         )}
@@ -443,6 +363,70 @@ const Login = ({ adminOnly = false }) => {
           By logging in, you agree to our <Link to="/terms">Terms</Link> & <Link to="/privacy">Privacy Policy</Link>
         </p>
       </div>
+
+      {/* ── Set Password Popup for New OTP Users ── */}
+      {showSetPwdModal && (
+        <div className="pwd-modal-overlay">
+          <div className="pwd-modal-card">
+            <div className="pwd-modal-icon">
+              <Lock size={24} />
+            </div>
+            <h2>Set Your Password</h2>
+            <p className="pwd-modal-sub">
+              Welcome to Healthify Haat! Set a password so you can also log in directly anytime.
+            </p>
+
+            {pwdError && <div className="login-alert error">{pwdError}</div>}
+
+            <form onSubmit={handleSetPassword} className="login-form">
+              <div className="form-group">
+                <label htmlFor="new-pwd-input">New Password</label>
+                <div className="input-wrap">
+                  <Lock size={16} className="input-icon" />
+                  <input
+                    id="new-pwd-input"
+                    type="password"
+                    placeholder="Min. 6 characters"
+                    value={newPassword}
+                    onChange={e => setNewPassword(e.target.value)}
+                    required
+                    minLength={6}
+                    autoFocus
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="confirm-pwd-input">Confirm Password</label>
+                <div className="input-wrap">
+                  <Lock size={16} className="input-icon" />
+                  <input
+                    id="confirm-pwd-input"
+                    type="password"
+                    placeholder="Re-enter password"
+                    value={confirmPassword}
+                    onChange={e => setConfirmPassword(e.target.value)}
+                    required
+                    minLength={6}
+                  />
+                </div>
+              </div>
+
+              <button type="submit" className="login-btn" disabled={pwdSaving}>
+                {pwdSaving ? <RefreshCw size={18} className="spin" /> : <><ArrowRight size={18} /> Save Password</>}
+              </button>
+
+              <button
+                type="button"
+                className="resend-link"
+                onClick={() => { setShowSetPwdModal(false); navigate(pendingDest); }}
+              >
+                Skip for now
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
