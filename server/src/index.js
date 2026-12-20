@@ -20,6 +20,7 @@ import uploadRoutes from './routes/upload.routes.js';
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
