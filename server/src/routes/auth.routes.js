@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requestOTP, verifyOTP, emailLogin, getMe, updateProfile } from '../controllers/auth.controller.js';
+import { requestOTP, verifyOTP, requestEmailOTP, verifyEmailOTP, emailLogin, getMe, updateProfile } from '../controllers/auth.controller.js';
 import { protect } from '../middleware/auth.middleware.js';
 import rateLimit from 'express-rate-limit';
 
@@ -14,6 +14,10 @@ const otpLimiter = rateLimit({
 // Mobile OTP flow
 router.post('/otp/request', otpLimiter, requestOTP);
 router.post('/otp/verify', verifyOTP);
+
+// Email OTP flow (Brevo SMTP)
+router.post('/email-otp/request', otpLimiter, requestEmailOTP);
+router.post('/email-otp/verify', verifyEmailOTP);
 
 // Email + Password login
 router.post('/login', emailLogin);

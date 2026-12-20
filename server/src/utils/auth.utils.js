@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import nodemailer from 'nodemailer';
 
 /**
  * Generate a signed JWT for a given user id and role
@@ -59,6 +60,58 @@ export const sendOTP = async (phone, otp) => {
   }
 
   return { success: true, mock: false, provider: 'brevo', messageId: data?.messageId };
+};
+
+/**
+ * Send OTP via Brevo SMTP (smtp-relay.brevo.com:587)
+ */
+export const sendEmailOTP = async (email, otp) => {
+  const smtpHost = (process.env.SMTP_HOST || 'smtp-relay.brevo.com').trim();
+  const smtpPort = parseInt(process.env.SMTP_PORT, 10) || 587;
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.trim();
+  const fromEmail = (process.env.SMTP_FROM_EMAIL || 'noreply@healthifyhaat.com').trim();
+  const fromName = (process.env.SMTP_FROM_NAME || 'Healthify Haat').trim();
+  const isMock = process.env.OTP_MOCK === 'true' || process.env.NODE_ENV === 'test';
+
+  if ((!smtpUser || !smtpPass) && isMock) {
+    console.log(`\n📧 [MOCK EMAIL OTP] Email: ${email}  OTP: ${otp}\n`);
+    return { success: true, mock: true, provider: 'mock' };
+  }
+
+  if (!smtpUser || !smtpPass) {
+    throw new Error('Brevo SMTP not configured. Add SMTP_USER and SMTP_PASS in server/.env.');
+  }
+
+  const expiryMinutes = parseInt(process.env.OTP_EXPIRY_MINUTES, 10) || 5;
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpPort === 465,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass
+    }
+  });
+
+  const info = await transporter.sendMail({
+    from: `"${fromName}" <${fromEmail}>`,
+    to: email,
+    subject: `${otp} is your Healthify Haat login OTP`,
+    text: `Your Healthify Haat login OTP is ${otp}. Valid for ${expiryMinutes} minutes. Do not share it with anyone.`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
+        <h2 style="color: #166534; margin: 0 0 12px;">Healthify Haat</h2>
+        <p style="color: #374151; font-size: 15px;">Use the OTP below to log in to your account:</p>
+        <div style="background: #f0fdf4; border: 1px dashed #16a34a; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0;">
+          <span style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #14532d;">${otp}</span>
+        </div>
+        <p style="color: #6b7280; font-size: 13px; margin: 0;">This OTP is valid for ${expiryMinutes} minutes. Do not share it with anyone.</p>
+      </div>
+    `
+  });
+
+  return { success: true, mock: false, provider: 'brevo-smtp', messageId: info.messageId };
 };
 
 /**

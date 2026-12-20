@@ -23,6 +23,7 @@
     "mongoose": "^8.4.5",
     "morgan": "^1.10.0",
     "nanoid": "^5.0.7",
+    "nodemailer": "^10.6.8",
     "uuid": "^10.0.0"
   },
   "devDependencies": {
@@ -33,6 +34,8 @@
   "jest": {
     "transform": {},
     "testEnvironment": "node",
-    "testMatch": ["**/__tests__/**/*.test.js"]
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ]
   }
 }

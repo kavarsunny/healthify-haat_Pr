@@ -1,5 +1,5 @@
 import User from '../models/User.model.js';
-import { generateToken, generateOTP, sendOTP } from '../utils/auth.utils.js';
+import { generateToken, generateOTP, sendOTP, sendEmailOTP } from '../utils/auth.utils.js';
 
 const OTP_EXPIRY_MS = (parseInt(process.env.OTP_EXPIRY_MINUTES) || 5) * 60 * 1000;
 
@@ -101,6 +101,107 @@ export const verifyOTP = async (req, res) => {
     });
   } catch (err) {
     console.error('[verifyOTP]', err);
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// ──────────────────────────────────────────────────────────────
+// STEP 1 (Email OTP): Request OTP via Brevo SMTP
+// POST /api/auth/email-otp/request
+// ──────────────────────────────────────────────────────────────
+export const requestEmailOTP = async (req, res) => {
+  try {
+    const email = req.body.email?.trim().toLowerCase();
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+      return res.status(400).json({ success: false, message: 'Enter a valid email address.' });
+    }
+
+    let user = await User.findOne({ email });
+    if (!user) {
+      user = new User({
+        email,
+        name: email.split('@')[0] || 'Customer',
+        isVerified: false
+      });
+    }
+
+    const otp = generateOTP();
+    user.otp = {
+      code: otp,
+      expiresAt: new Date(Date.now() + OTP_EXPIRY_MS),
+      attempts: 0
+    };
+    await user.save();
+    const otpResult = await sendEmailOTP(email, otp);
+
+    return res.json({
+      success: true,
+      message: otpResult?.mock ? 'OTP sent (mock mode).' : 'OTP sent to your email address.',
+      mock: Boolean(otpResult?.mock),
+      isNewUser: !user.isVerified,
+      userId: user.userId
+    });
+  } catch (err) {
+    console.error('[requestEmailOTP]', err);
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// ──────────────────────────────────────────────────────────────
+// STEP 2 (Email OTP): Verify OTP
+// POST /api/auth/email-otp/verify
+// ──────────────────────────────────────────────────────────────
+export const verifyEmailOTP = async (req, res) => {
+  try {
+    const email = req.body.email?.trim().toLowerCase();
+    const { otp, name } = req.body;
+    if (!email || !otp) {
+      return res.status(400).json({ success: false, message: 'Email and OTP are required.' });
+    }
+
+    const user = await User.findOne({ email }).select('+otp');
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found. Request OTP first.' });
+    }
+
+    if (!user.otp?.code) {
+      return res.status(400).json({ success: false, message: 'No OTP requested. Please request a new OTP.' });
+    }
+
+    if (user.otp.attempts >= 5) {
+      return res.status(429).json({ success: false, message: 'Too many attempts. Request a new OTP.' });
+    }
+
+    if (new Date() > user.otp.expiresAt) {
+      return res.status(400).json({ success: false, message: 'OTP expired. Request a new one.' });
+    }
+
+    if (user.otp.code !== otp) {
+      user.otp.attempts += 1;
+      await user.save();
+      return res.status(400).json({ success: false, message: 'Invalid OTP.' });
+    }
+
+    user.isVerified = true;
+    if (name && name.trim()) user.name = name.trim();
+    user.otp = undefined;
+    await user.save();
+
+    const token = generateToken(user._id, user.role);
+    return res.json({
+      success: true,
+      message: 'Login successful.',
+      token,
+      user: {
+        userId: user.userId,
+        name: user.name,
+        phone: user.phone,
+        email: user.email,
+        role: user.role
+      }
+    });
+  } catch (err) {
+    console.error('[verifyEmailOTP]', err);
     return res.status(500).json({ success: false, message: err.message });
   }
 };
