@@ -20,22 +20,18 @@ export const generateOTP = () => {
 };
 
 /**
- * Send OTP via Brevo Transactional SMS API (or mock mode when configured)
+ * Send OTP via Brevo Transactional SMS API
  */
 export const sendOTP = async (phone, otp) => {
-  const brevoApiKey = process.env.BREVO_API_KEY?.trim();
-  const brevoSender = (process.env.BREVO_SMS_SENDER || 'HealthifyHt').trim().slice(0, 11);
-  const isMock = process.env.OTP_MOCK === 'true' || process.env.NODE_ENV === 'test';
-  const isDemoPhone = phone === '9898767698';
-
-  // Keep demo phone working in mock mode without consuming SMS credits
-  if (isMock && (isDemoPhone || !brevoApiKey)) {
-    console.log(`\n📱 [MOCK OTP] Phone: +91${phone}  OTP: ${otp}\n`);
-    return { success: true, mock: true, provider: 'mock' };
+  if (process.env.NODE_ENV === 'test') {
+    return { success: true, provider: 'test' };
   }
 
+  const brevoApiKey = process.env.BREVO_API_KEY?.trim();
+  const brevoSender = (process.env.BREVO_SMS_SENDER || 'HealthifyHt').trim().slice(0, 11);
+
   if (!brevoApiKey) {
-    throw new Error('Brevo SMS provider not configured. Add BREVO_API_KEY or set OTP_MOCK=true.');
+    throw new Error('Brevo SMS provider not configured. Add BREVO_API_KEY in server/.env.');
   }
 
   const expiryMinutes = parseInt(process.env.OTP_EXPIRY_MINUTES, 10) || 5;
@@ -66,18 +62,16 @@ export const sendOTP = async (phone, otp) => {
  * Send OTP via Brevo SMTP (smtp-relay.brevo.com:587)
  */
 export const sendEmailOTP = async (email, otp) => {
+  if (process.env.NODE_ENV === 'test') {
+    return { success: true, provider: 'test' };
+  }
+
   const smtpHost = (process.env.SMTP_HOST || 'smtp-relay.brevo.com').trim();
   const smtpPort = parseInt(process.env.SMTP_PORT, 10) || 587;
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
   const fromEmail = (process.env.SMTP_FROM_EMAIL || 'noreply@healthifyhaat.com').trim();
   const fromName = (process.env.SMTP_FROM_NAME || 'Healthify Haat').trim();
-  const isMock = process.env.OTP_MOCK === 'true' || process.env.NODE_ENV === 'test';
-
-  if ((!smtpUser || !smtpPass) && isMock) {
-    console.log(`\n📧 [MOCK EMAIL OTP] Email: ${email}  OTP: ${otp}\n`);
-    return { success: true, mock: true, provider: 'mock' };
-  }
 
   if (!smtpUser || !smtpPass) {
     throw new Error('Brevo SMTP not configured. Add SMTP_USER and SMTP_PASS in server/.env.');

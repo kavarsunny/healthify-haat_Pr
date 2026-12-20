@@ -47,7 +47,7 @@ const Login = ({ adminOnly = false }) => {
       const data = await res.json();
       if (!data.success) { setError(data.message); return; }
       setIsNewUser(data.isNewUser);
-      setSuccess(data.mock ? 'OTP sent! Check console (mock mode).' : 'OTP sent to your mobile via SMS!');
+      setSuccess('OTP sent to your mobile via SMS!');
       setStep(2);
     } catch {
       setError('Server error. Make sure the backend is running.');
@@ -96,7 +96,7 @@ const Login = ({ adminOnly = false }) => {
       const data = await res.json();
       if (!data.success) { setError(data.message); return; }
       setIsNewUser(data.isNewUser);
-      setSuccess(data.mock ? 'OTP sent! Check server console (mock mode).' : 'OTP sent to your email! Check your inbox.');
+      setSuccess('OTP sent to your email! Check your inbox.');
       setStep(2);
     } catch {
       setError('Server error. Make sure the backend is running.');
@@ -360,7 +360,7 @@ const Login = ({ adminOnly = false }) => {
                     className="otp-input"
                     autoFocus
                   />
-                  <span className="form-hint">🔧 In mock mode, check the server console for OTP</span>
+                  <span className="form-hint">Enter the 6-digit OTP sent to your mobile number</span>
                 </div>
 
                 <button id="verify-otp-btn" type="submit" className="login-btn" disabled={loading || otp.length !== 6}>

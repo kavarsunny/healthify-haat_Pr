@@ -20,21 +20,18 @@ export const requestOTP = async (req, res) => {
       user = new User({ phone, name: `User-${phone.slice(-4)}`, isVerified: false });
     }
 
-    const otp = (process.env.OTP_MOCK === 'true' && phone === '9898767698')
-      ? '123123'
-      : generateOTP();
+    const otp = generateOTP();
     user.otp = {
       code: otp,
       expiresAt: new Date(Date.now() + OTP_EXPIRY_MS),
       attempts: 0
     };
     await user.save();
-    const otpResult = await sendOTP(phone, otp);
+    await sendOTP(phone, otp);
 
     return res.json({
       success: true,
-      message: otpResult?.mock ? 'OTP sent (mock mode).' : 'OTP sent to your mobile number.',
-      mock: Boolean(otpResult?.mock),
+      message: 'OTP sent to your mobile number.',
       isNewUser: !user.isVerified,
       userId: user.userId
     });
@@ -132,12 +129,11 @@ export const requestEmailOTP = async (req, res) => {
       attempts: 0
     };
     await user.save();
-    const otpResult = await sendEmailOTP(email, otp);
+    await sendEmailOTP(email, otp);
 
     return res.json({
       success: true,
-      message: otpResult?.mock ? 'OTP sent (mock mode).' : 'OTP sent to your email address.',
-      mock: Boolean(otpResult?.mock),
+      message: 'OTP sent to your email address.',
       isNewUser: !user.isVerified,
       userId: user.userId
     });
