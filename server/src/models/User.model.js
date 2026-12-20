@@ -97,10 +97,5 @@ userSchema.methods.comparePassword = async function (candidatePwd) {
   return bcrypt.compare(candidatePwd, this.password);
 };
 
-// Indexes
-userSchema.index({ userId: 1 });
-userSchema.index({ phone: 1 });
-userSchema.index({ email: 1 });
-
 const User = mongoose.model('User', userSchema);
 export default User;

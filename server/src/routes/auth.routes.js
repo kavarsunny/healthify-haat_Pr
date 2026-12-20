@@ -7,7 +7,8 @@ const router = Router();
 
 const otpLimiter = rateLimit({
   windowMs: 10 * 60 * 1000, // 10 min
-  max: 5,
+  max: 15,
+  skipFailedRequests: true,
   message: { success: false, message: 'Too many OTP requests. Try after 10 minutes.' }
 });
 
