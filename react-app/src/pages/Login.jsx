@@ -47,7 +47,7 @@ const Login = ({ adminOnly = false }) => {
       const data = await res.json();
       if (!data.success) { setError(data.message); return; }
       setIsNewUser(data.isNewUser);
-      setSuccess('OTP sent! Check console (mock mode).');
+      setSuccess(data.mock ? 'OTP sent! Check console (mock mode).' : 'OTP sent to your mobile via SMS!');
       setStep(2);
     } catch {
       setError('Server error. Make sure the backend is running.');

@@ -29,11 +29,12 @@ export const requestOTP = async (req, res) => {
       attempts: 0
     };
     await user.save();
-    await sendOTP(phone, otp);
+    const otpResult = await sendOTP(phone, otp);
 
     return res.json({
       success: true,
-      message: 'OTP sent successfully.',
+      message: otpResult?.mock ? 'OTP sent (mock mode).' : 'OTP sent to your mobile number.',
+      mock: Boolean(otpResult?.mock),
       isNewUser: !user.isVerified,
       userId: user.userId
     });
