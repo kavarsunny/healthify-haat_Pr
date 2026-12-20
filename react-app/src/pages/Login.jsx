@@ -87,20 +87,28 @@ const Login = ({ adminOnly = false }) => {
   const handleRequestEmailOTP = async (e) => {
     e.preventDefault();
     setError(''); setLoading(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 25000);
     try {
       const res = await fetch(`${API}/auth/email-otp/request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
+        body: JSON.stringify({ email }),
+        signal: controller.signal
       });
       const data = await res.json();
-      if (!data.success) { setError(data.message); return; }
+      if (!data.success) { setError(data.message || 'Failed to send OTP.'); return; }
       setIsNewUser(data.isNewUser);
       setSuccess('OTP sent to your email! Check your inbox.');
       setStep(2);
-    } catch {
-      setError('Server error. Make sure the backend is running.');
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        setError('Request timed out. Please check server SMTP/Brevo settings or try again.');
+      } else {
+        setError('Server error. Make sure the backend is running.');
+      }
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   };

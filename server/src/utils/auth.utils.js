@@ -59,7 +59,8 @@ export const sendOTP = async (phone, otp) => {
 };
 
 /**
- * Send OTP via Brevo SMTP (smtp-relay.brevo.com:587)
+ * Send OTP via Brevo SMTP (smtp-relay.brevo.com:587) with timeouts,
+ * or Brevo Transactional Email HTTPS API (port 443) if BREVO_API_KEY is set.
  */
 export const sendEmailOTP = async (email, otp) => {
   if (process.env.NODE_ENV === 'test') {
@@ -70,18 +71,60 @@ export const sendEmailOTP = async (email, otp) => {
   const smtpPort = parseInt(process.env.SMTP_PORT, 10) || 587;
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
+  const brevoApiKey = process.env.BREVO_API_KEY?.trim();
   const fromEmail = (process.env.SMTP_FROM_EMAIL || 'noreply@healthifyhaat.com').trim();
   const fromName = (process.env.SMTP_FROM_NAME || 'Healthify Haat').trim();
+  const expiryMinutes = parseInt(process.env.OTP_EXPIRY_MINUTES, 10) || 5;
 
-  if (!smtpUser || !smtpPass) {
-    throw new Error('Brevo SMTP not configured. Add SMTP_USER and SMTP_PASS in server/.env.');
+  const subject = `${otp} is your Healthify Haat login OTP`;
+  const textContent = `Your Healthify Haat login OTP is ${otp}. Valid for ${expiryMinutes} minutes. Do not share it with anyone.`;
+  const htmlContent = `
+    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
+      <h2 style="color: #166534; margin: 0 0 12px;">Healthify Haat</h2>
+      <p style="color: #374151; font-size: 15px;">Use the OTP below to log in to your account:</p>
+      <div style="background: #f0fdf4; border: 1px dashed #16a34a; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0;">
+        <span style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #14532d;">${otp}</span>
+      </div>
+      <p style="color: #6b7280; font-size: 13px; margin: 0;">This OTP is valid for ${expiryMinutes} minutes. Do not share it with anyone.</p>
+    </div>
+  `;
+
+  // Prefer Brevo HTTPS API (port 443) when BREVO_API_KEY is available — never blocked by cloud firewalls
+  if (brevoApiKey) {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'api-key': brevoApiKey
+      },
+      body: JSON.stringify({
+        sender: { name: fromName, email: fromEmail },
+        to: [{ email }],
+        subject,
+        textContent,
+        htmlContent
+      }),
+      signal: AbortSignal.timeout(12000)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.message || `Brevo Email API failed (${res.status})`);
+    }
+    return { success: true, provider: 'brevo-api', messageId: data?.messageId };
   }
 
-  const expiryMinutes = parseInt(process.env.OTP_EXPIRY_MINUTES, 10) || 5;
+  if (!smtpUser || !smtpPass) {
+    throw new Error('Brevo SMTP not configured. Add SMTP_USER & SMTP_PASS (or BREVO_API_KEY) in environment.');
+  }
+
   const transporter = nodemailer.createTransport({
     host: smtpHost,
     port: smtpPort,
     secure: smtpPort === 465,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
     auth: {
       user: smtpUser,
       pass: smtpPass
@@ -91,21 +134,12 @@ export const sendEmailOTP = async (email, otp) => {
   const info = await transporter.sendMail({
     from: `"${fromName}" <${fromEmail}>`,
     to: email,
-    subject: `${otp} is your Healthify Haat login OTP`,
-    text: `Your Healthify Haat login OTP is ${otp}. Valid for ${expiryMinutes} minutes. Do not share it with anyone.`,
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
-        <h2 style="color: #166534; margin: 0 0 12px;">Healthify Haat</h2>
-        <p style="color: #374151; font-size: 15px;">Use the OTP below to log in to your account:</p>
-        <div style="background: #f0fdf4; border: 1px dashed #16a34a; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0;">
-          <span style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #14532d;">${otp}</span>
-        </div>
-        <p style="color: #6b7280; font-size: 13px; margin: 0;">This OTP is valid for ${expiryMinutes} minutes. Do not share it with anyone.</p>
-      </div>
-    `
+    subject,
+    text: textContent,
+    html: htmlContent
   });
 
-  return { success: true, mock: false, provider: 'brevo-smtp', messageId: info.messageId };
+  return { success: true, provider: 'brevo-smtp', messageId: info.messageId };
 };
 
 /**
